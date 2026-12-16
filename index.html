@@ -156,6 +156,7 @@ button{touch-action:manipulation}
 .timer-btn:hover{transform:translateY(-1px); filter:brightness(1.05)}
 .timer-btn.running{background:linear-gradient(135deg,#e69a2b,#f0b04a); box-shadow:0 10px 24px rgba(240,165,60,.28)}
 .timer-note{text-align:center; color:var(--muted); font-size:12px; margin-top:7px}
+.timer-note:empty{display:none}
 
 .rec-form{margin-top:15px; border-top:1px solid var(--line); padding-top:13px}
 .rec-form h4{font-size:13px; color:var(--muted); font-weight:600; margin-bottom:8px}
@@ -280,7 +281,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   <div class="panel">
     <h3><span class="k"></span>今天唯一动作</h3>
     <button class="timer-btn" id="timer">▶ 开始 25 分钟专注</button>
-    <div class="timer-note" id="timer-note">25 分钟只做一件事：资料分析 20 题，掐表。</div>
+    <div class="timer-note" id="timer-note"></div>
 
     <div class="rec-form">
       <h4>📥 记录粉笔做题（每次做完记一条）</h4>
