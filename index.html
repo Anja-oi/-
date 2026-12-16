@@ -141,8 +141,8 @@ button{touch-action:manipulation}
 .panel h3{font-size:clamp(14px,1.8vw,16px); font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px}
 .panel h3 .k{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--grad)}
 
-.chart{width:100%; height:clamp(150px,24vw,190px)}
-.chart svg{width:100%; height:100%; display:block}
+.chart{width:100%}
+.chart svg{width:100%; height:auto; display:block; overflow:visible}
 .grid-line{stroke:var(--line); stroke-width:1}
 .tline{stroke:var(--amber); stroke-width:1.4; stroke-dasharray:5 4; opacity:.85}
 .area{fill:url(#areaGrad)}
@@ -214,7 +214,6 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .topbar{justify-content:center}
   .pill{text-align:center}
   .panel{border-radius:18px}
-  .chart{height:160px}
 }
 @media(max-width:560px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
@@ -444,23 +443,22 @@ function renderChart(){
   const box=$("#chart");
   const ks = Object.keys(records).sort().filter(k=>records[k] && dayRate(k)!=null).slice(-30);
   if(!ks.length){ box.innerHTML='<span class="muted" style="font-size:13px">先记一次做题记录，这里会出现你的曲线。</span>'; return; }
-  const W=320,H=140,P=12,plotH=H-P*2, n=ks.length;
-  const pts = ks.map((k,i)=>{
-    const x = n===1 ? W/2 : P + i*(W-2*P)/(n-1);
-    const y = P + (100-dayRate(k))/100*plotH;
-    return {x,y};
-  });
+  const W = Math.max(280, Math.round(box.clientWidth || 320));
+  const H = Math.round(Math.max(150, Math.min(200, W * 0.22)));
+  const P = 14, plotH = H - P*2, n = ks.length;
+  const xAt = (i) => n === 1 ? W - P : P + i * (W - 2*P)/(n-1);
+  const pts = ks.map((k,i)=>({ x: xAt(i), y: P + (100-dayRate(k))/100*plotH }));
   const line = pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
   const area = n===1 ? "" : `M ${pts[0].x.toFixed(1)} ${H-P} L ${line.replace(/ /g," L ")} L ${pts[pts.length-1].x.toFixed(1)} ${H-P} Z`;
   const targetY = P + (100-72)/100*plotH;
-  let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="正确率曲线">`;
   svg+=`<defs><linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0"><stop class="stop1" offset="0"/><stop class="stop2" offset="1"/></linearGradient><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop class="stopA" offset="0"/><stop class="stopB" offset="1"/></linearGradient></defs>`;
   svg+=`<line class="grid-line" x1="${P}" y1="${P}" x2="${P}" y2="${H-P}"/>`;
   svg+=`<line class="grid-line" x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}"/>`;
   svg+=`<line class="tline" x1="${P}" y1="${targetY}" x2="${W-P}" y2="${targetY}"/>`;
   if(area) svg+=`<path class="area" d="${area}"/>`;
   if(pts.length>1) svg+=`<polyline class="path" points="${line}"/>`;
-  pts.forEach(p=> svg+=`<circle class="dot" cx="${p.x}" cy="${p.y}" r="3.5"/>`);
+  pts.forEach(p=> svg+=`<circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"/>`);
   svg+=`</svg>`;
   const last=ks[ks.length-1];
   box.innerHTML=svg+`<div class="chart-cap">最新：<b style="color:var(--brand)">${dayRate(last)}%</b>（${last}）· 虚线=目标 72</div>`;
@@ -560,6 +558,11 @@ function renderMeta(){
 
 renderStats(); renderChart(); renderEntries(); renderFocus(); renderMeta();
 setInterval(renderMeta, 60000);
+let chartResizeTimer = null;
+window.addEventListener("resize", ()=>{
+  clearTimeout(chartResizeTimer);
+  chartResizeTimer = setTimeout(renderChart, 120);
+});
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(()=>{}); });
