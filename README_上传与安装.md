@@ -3,7 +3,7 @@
 ## 包里有什么
 - `index.html`：精简版工作台（记录做题 / 正确率曲线 / 番茄钟 / 三主题 + 夜间模式）
 - `manifest.webmanifest`、`sw.js`：PWA 配置与离线缓存
-- `icons/`：主屏幕图标
+- `apple-touch-icon.png`、`icon-192.png`、`icon-512.png`：主屏幕图标（必须放在仓库根目录，不能漏传）
 
 > 已去掉「项目 / 收入档案」，三张插画仍内嵌在 HTML 中；做题数据只存在手机浏览器的 localStorage，不随页面服务器保存。
 

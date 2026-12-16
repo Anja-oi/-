@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c8761c">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="灰原哀">
@@ -121,9 +123,9 @@ button{touch-action:manipulation}
 .hero{display:flex; align-items:center; gap:clamp(14px,2.5vw,24px); background:var(--hero-bg); border:1px solid var(--line); border-radius:22px; padding:clamp(16px,2.5vw,24px) clamp(16px,2.5vw,26px); margin-bottom:14px; box-shadow:var(--shadow)}
 .hero-text{flex:1; min-width:0}
 .hero h1{font-size:clamp(26px,4vw,34px); font-weight:800; letter-spacing:1px; line-height:1.3; font-family:Georgia,"Songti SC","STSong","SimSun",serif}
-.hero .sub{color:var(--muted); font-size:clamp(12px,1.6vw,14px); margin-top:6px}
-.hero-text .pill{margin-top:12px}
-.pill{display:inline-block; font-size:12px; color:var(--brand); background:var(--pill-bg); border:1px solid var(--pill-border); padding:5px 12px; border-radius:999px; white-space:normal; line-height:1.5; max-width:100%; word-break:break-word}
+.hero .sub{color:var(--muted); font-size:clamp(12px,1.6vw,14px); margin-top:6px; letter-spacing:.3px}
+.hero-text .goal-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; max-width:100%}
+.pill{display:inline-flex; align-items:center; font-size:12px; color:var(--brand); background:var(--pill-bg); border:1px solid var(--pill-border); padding:5px 12px; border-radius:999px; white-space:nowrap; max-width:100%; line-height:1.45}
 .hero-art{width:clamp(150px,20vw,200px); flex:0 0 clamp(150px,20vw,200px)}
 .hero-art img{display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--line); box-shadow:0 12px 28px rgba(80,50,20,.2); background:var(--panel2)}
 [data-mode="dark"] .hero-art img{box-shadow:0 14px 32px rgba(0,0,0,.5)}
@@ -213,7 +215,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .hero-art{order:-1; width:150px; flex:0 0 auto}
   .hero-text{display:flex; flex-direction:column; align-items:center}
   .topbar{justify-content:center}
-  .pill{text-align:center}
+  .goal-row{justify-content:center}
   .panel{border-radius:18px}
 }
 @media(max-width:560px){
@@ -254,8 +256,11 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   <header class="hero">
     <div class="hero-text">
       <h1>灰原哀</h1>
-      <div class="sub" id="tagline">在二十一世纪，女人最性感的是大脑。</div>
-      <div class="pill" id="goal">北极星：编制 + 现金流副业 + 身体稳</div>
+      <div class="sub" id="tagline">在二十一世纪，女人最性感的是大脑</div>
+      <div class="goal-row">
+        <span class="pill">北极星：编制 + 现金流副业 + 身体稳</span>
+        <span class="pill" id="goal">距上半年事业编还有 — 天</span>
+      </div>
     </div>
     <div class="hero-art">
       <img id="heroImg" alt="灰原哀插画">
@@ -377,8 +382,8 @@ function applyMode(mode){
 
 /* ===== 每次打开随机显示一句台词 ===== */
 const TAGLINES = [
-  "在二十一世纪，女人最性感的是大脑。",
-  "不要逃避自己的命运。"
+  "在二十一世纪，女人最性感的是大脑",
+  "不要逃避自己的命运"
 ];
 (function initTagline(){
   const el = $("#tagline");
@@ -548,7 +553,7 @@ $("#file").addEventListener("change",()=>{
 function renderMeta(){
   const now=new Date(); const d=new Date(TARGET.date);
   const days=Math.ceil((d-now)/86400000);
-  $("#goal").textContent = `北极星：编制+现金流副业+身体稳 · 距 ${TARGET.label} 还有 ${days>=0?days:"—"} 天`;
+  $("#goal").textContent = `距${TARGET.label}还有 ${days>=0?days:"—"} 天`;
   const h=now.getHours()+now.getMinutes()/60;
   const sl=$("#sleep");
   if(h>=22.5){ sl.className="sleep red"; sl.textContent="🔴 已过 22:30，立刻去睡。今天到此为止。"; }
