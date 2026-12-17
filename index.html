@@ -164,7 +164,7 @@ button{touch-action:manipulation}
 .rec-form h4{font-size:13px; color:var(--muted); font-weight:600; margin-bottom:8px}
 .fgrid{display:grid; grid-template-columns:1fr 1fr auto; gap:9px; align-items:end}
 .field label{display:block; font-size:11px; color:var(--muted); margin-bottom:4px; font-weight:600}
-.field input{width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--ink); border-radius:11px; padding:10px 11px; font-size:16px; font-weight:600}
+.field input{width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--ink); border-radius:11px; padding:10px 11px; font-size:16px; font-weight:600; -webkit-user-select:text; user-select:text; -webkit-appearance:none; appearance:none}
 .field input:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(200,118,28,.16)}
 .add-btn{border:none; background:linear-gradient(135deg,#2ec796,#43d6a0); color:#083f2c; padding:11px 15px; border-radius:11px; cursor:pointer; font-weight:800; font-size:14px; white-space:nowrap; box-shadow:0 8px 18px rgba(47,191,143,.25)}
 .add-btn:hover{transform:translateY(-1px)}
@@ -291,8 +291,8 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
     <div class="rec-form">
       <h4>📥 记录粉笔做题（每次做完记一条）</h4>
       <div class="fgrid">
-        <div class="field"><label>共多少题</label><input type="number" id="total" min="1" value="20"></div>
-        <div class="field"><label>正确率 %</label><input type="number" id="rate-in" min="0" max="100" placeholder="例 65"></div>
+        <div class="field"><label for="total">共多少题</label><input type="text" inputmode="numeric" pattern="[0-9]*" id="total" value="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></div>
+        <div class="field"><label for="rate-in">正确率 %</label><input type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="rate-in" placeholder="例 65" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></div>
         <button class="add-btn" id="add">＋ 记录</button>
       </div>
     </div>
@@ -509,10 +509,34 @@ $("#timer").addEventListener("click",()=>{
   else { stopTimer(false); $("#timer-note").textContent="本轮未完成，没关系，重新开始即可。"; }
 });
 
+// 数字输入兼容：使用 type=text + inputmode，在 iOS/Android 上可靠唤起数字键盘
+document.querySelectorAll(".field input").forEach(inp=>{
+  inp.addEventListener("input", ()=>{
+    const allowDot = inp.id === "rate-in";
+    let v = inp.value;
+    v = allowDot ? v.replace(/[^\d.]/g, "") : v.replace(/[^\d]/g, "");
+    if(allowDot){
+      const parts = v.split(".");
+      v = parts.length > 1 ? parts[0] + "." + parts.slice(1).join("") : v;
+    }
+    if(inp.value !== v) inp.value = v;
+  });
+});
+document.querySelectorAll(".field").forEach(f=>{
+  f.addEventListener("click", e=>{
+    if(e.target.tagName === "INPUT") return;
+    const inp = f.querySelector("input");
+    if(inp) inp.focus();
+  });
+});
+$("#total").addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); $("#rate-in").focus(); } });
+$("#rate-in").addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); $("#add").click(); } });
+
 $("#add").addEventListener("click",()=>{
-  const total=+$("#total").value, rate=+$("#rate-in").value;
-  if(!total||total<=0){ toast("先填“共多少题”"); return; }
-  if(isNaN(rate)||rate<0||rate>100){ toast("先填正确率 %（0–100）"); return; }
+  const totalRaw=$("#total").value.trim(), rateRaw=$("#rate-in").value.trim();
+  if(!totalRaw || !/^\d+$/.test(totalRaw) || +totalRaw<=0){ toast("先填“共多少题”"); return; }
+  const total=parseInt(totalRaw,10), rate=parseFloat(rateRaw);
+  if(rateRaw==="" || isNaN(rate) || rate<0 || rate>100){ toast("先填正确率 %（0–100）"); return; }
   const d=todayKey();
   if(!records[d]) records[d]={entries:[]};
   records[d].entries.push({total, rate});
