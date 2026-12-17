@@ -169,6 +169,18 @@ button{touch-action:manipulation}
 .add-btn{border:none; background:linear-gradient(135deg,#2ec796,#43d6a0); color:#083f2c; padding:11px 15px; border-radius:11px; cursor:pointer; font-weight:800; font-size:14px; white-space:nowrap; box-shadow:0 8px 18px rgba(47,191,143,.25)}
 .add-btn:hover{transform:translateY(-1px)}
 
+.keypad[hidden]{display:none}
+.keypad{margin-top:12px; padding:12px; background:var(--panel2); border:1px solid var(--line); border-radius:14px}
+.kp-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; color:var(--muted); font-size:12px; font-weight:600}
+.kp-value{color:var(--ink); font-size:19px; font-weight:800; font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:60%}
+.kp-tip{font-size:11px; color:var(--muted); margin-bottom:9px}
+.kp-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.kp-key{-webkit-appearance:none; appearance:none; min-height:46px; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); font:inherit; font-size:21px; font-weight:700; line-height:1.2; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+.kp-key:active{transform:scale(.97); background:var(--panel2)}
+.kp-key:disabled{opacity:.3; cursor:default; transform:none}
+.kp-key.kp-action{font-size:13px; font-weight:600; color:var(--muted)}
+.kp-key.kp-done{background:var(--grad); color:#fff; border-color:transparent}
+
 .settle{margin-top:14px; padding:13px 15px; border-radius:14px; background:var(--settle-bg); border:1px solid var(--settle-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px}
 .settle .t{font-size:13px; color:var(--muted)}
 .settle .big{font-size:21px; font-weight:800; color:var(--green)}
@@ -294,6 +306,27 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
         <div class="field"><label for="total">共多少题</label><input type="text" inputmode="numeric" pattern="[0-9]*" id="total" value="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></div>
         <div class="field"><label for="rate-in">正确率 %</label><input type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" id="rate-in" placeholder="例 65" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></div>
         <button class="add-btn" id="add">＋ 记录</button>
+      </div>
+      <div class="keypad" id="keypad" hidden aria-label="页面内置数字键盘">
+        <div class="kp-head"><span id="kp-label">正在填写：共多少题</span><strong class="kp-value" id="kp-value">20</strong></div>
+        <div class="kp-tip">主屏幕里用下面的数字键盘输入（不会弹系统键盘）</div>
+        <div class="kp-grid">
+          <button type="button" class="kp-key" data-key="1">1</button>
+          <button type="button" class="kp-key" data-key="2">2</button>
+          <button type="button" class="kp-key" data-key="3">3</button>
+          <button type="button" class="kp-key" data-key="4">4</button>
+          <button type="button" class="kp-key" data-key="5">5</button>
+          <button type="button" class="kp-key" data-key="6">6</button>
+          <button type="button" class="kp-key" data-key="7">7</button>
+          <button type="button" class="kp-key" data-key="8">8</button>
+          <button type="button" class="kp-key" data-key="9">9</button>
+          <button type="button" class="kp-key" data-key="." aria-label="小数点">.</button>
+          <button type="button" class="kp-key" data-key="0">0</button>
+          <button type="button" class="kp-key" data-key="back" aria-label="退格">⌫</button>
+          <button type="button" class="kp-key kp-action" data-key="clear">清空</button>
+          <button type="button" class="kp-key kp-action" data-key="next">下一项</button>
+          <button type="button" class="kp-key kp-action kp-done" data-key="done">收起</button>
+        </div>
       </div>
     </div>
 
@@ -535,19 +568,91 @@ document.querySelectorAll(".field").forEach(f=>{
     if(inp) inp.focus();
   });
 });
+
+// iPhone 主屏幕 PWA（如 iOS 18）可能不弹系统键盘；两个数值字段改用页内数字键盘
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IS_IOS_STANDALONE = IS_IOS && (window.navigator.standalone === true || !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches));
+const FORCE_PAGE_KEYPAD = /(?:\?|&)keypad=1(?:&|$)/.test(location.search);
+const USE_PAGE_KEYPAD = IS_IOS_STANDALONE || FORCE_PAGE_KEYPAD;
+const keypad = $("#keypad");
+let keypadInput = null, keypadReplace = true;
+function updateKeypad(){
+  if(!keypadInput || !keypad) return;
+  $("#kp-label").textContent = "正在填写：" + (keypadInput.id === "total" ? "共多少题" : "正确率 %");
+  $("#kp-value").textContent = keypadInput.value || "—";
+  keypad.querySelector('[data-key="."]').disabled = keypadInput.id === "total";
+}
+function openKeypad(inp){
+  if(!USE_PAGE_KEYPAD || !keypad || !inp) return;
+  if(keypadInput !== inp) keypadReplace = true;
+  keypadInput = inp;
+  keypad.hidden = false;
+  updateKeypad();
+  setTimeout(()=>{ if(keypadInput === inp && !keypad.hidden) keypad.scrollIntoView({block:"nearest", behavior:"smooth"}); }, 80);
+}
+function closeKeypad(){
+  if(!keypad) return;
+  keypad.hidden = true;
+  if(keypadInput) keypadInput.blur();
+  keypadInput = null;
+}
+function pressKeypad(key){
+  if(!keypadInput) return;
+  if(key === "done"){ closeKeypad(); return; }
+  if(key === "next"){
+    (keypadInput.id === "total" ? $("#rate-in") : $("#total")).focus();
+    return;
+  }
+  if(key === "clear"){
+    keypadInput.value = "";
+    keypadReplace = false;
+  } else if(key === "back"){
+    keypadInput.value = keypadReplace ? "" : keypadInput.value.slice(0,-1);
+    keypadReplace = false;
+  } else {
+    if(key === "." && (keypadInput.id === "total" || (!keypadReplace && keypadInput.value.includes(".")))) return;
+    let v = keypadReplace ? "" : keypadInput.value;
+    if(key === "." && !v) v = "0";
+    keypadInput.value = v + key;
+    keypadReplace = false;
+  }
+  keypadInput.dispatchEvent(new Event("input", {bubbles:true}));
+  updateKeypad();
+}
+if(USE_PAGE_KEYPAD && keypad){
+  document.documentElement.classList.add("use-page-keypad");
+  document.querySelectorAll(".field input").forEach(inp=>{
+    inp.readOnly = true;
+    inp.setAttribute("inputmode", "none");
+    inp.addEventListener("focus", ()=>openKeypad(inp));
+  });
+  keypad.addEventListener("click", e=>{
+    const b = e.target.closest("button[data-key]");
+    if(b && !b.disabled) pressKeypad(b.dataset.key);
+  });
+}
 $("#total").addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); $("#rate-in").focus(); } });
 $("#rate-in").addEventListener("keydown", e=>{ if(e.key === "Enter"){ e.preventDefault(); $("#add").click(); } });
 
 $("#add").addEventListener("click",()=>{
   const totalRaw=$("#total").value.trim(), rateRaw=$("#rate-in").value.trim();
-  if(!totalRaw || !/^\d+$/.test(totalRaw) || +totalRaw<=0){ toast("先填“共多少题”"); return; }
+  if(!totalRaw || !/^\d+$/.test(totalRaw) || +totalRaw<=0){
+    toast("先填“共多少题”");
+    if(USE_PAGE_KEYPAD) $("#total").focus();
+    return;
+  }
   const total=parseInt(totalRaw,10), rate=parseFloat(rateRaw);
-  if(rateRaw==="" || isNaN(rate) || rate<0 || rate>100){ toast("先填正确率 %（0–100）"); return; }
+  if(rateRaw==="" || isNaN(rate) || rate<0 || rate>100){
+    toast("先填正确率 %（0–100）");
+    if(USE_PAGE_KEYPAD) $("#rate-in").focus();
+    return;
+  }
   const d=todayKey();
   if(!records[d]) records[d]={entries:[]};
   records[d].entries.push({total, rate});
   recalcDay(d); store.set("wb3_records", records);
   $("#rate-in").value="";
+  if(USE_PAGE_KEYPAD) updateKeypad();
   renderEntries(); renderStats(); renderChart(); renderFocus();
   toast("✅ 已记录，今日结算已更新，曲线往前走了一步。");
 });
