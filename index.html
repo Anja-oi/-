@@ -399,6 +399,12 @@ const TAGLINES = [
 })();
 
 const TARGET = {label:"上半年事业编", date:"2027-03-28"};
+function targetDaysLeft(now){
+  const [y,m,d]=TARGET.date.split("-").map(Number);
+  const targetDay=Date.UTC(y,m-1,d);
+  const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.round((targetDay-today)/86400000);
+}
 
 const records = store.get("wb3_records", {});
 const tomatoes = store.get("wb3_tomatoes", {});
@@ -575,8 +581,7 @@ $("#file").addEventListener("change",()=>{
 });
 
 function renderMeta(){
-  const now=new Date(); const d=new Date(TARGET.date);
-  const days=Math.ceil((d-now)/86400000);
+  const now=new Date(); const days=targetDaysLeft(now);
   $("#goal").textContent = `距${TARGET.label}还有 ${days>=0?days:"—"} 天`;
   const h=now.getHours()+now.getMinutes()/60;
   const sl=$("#sleep");
@@ -585,9 +590,21 @@ function renderMeta(){
   else { sl.className="sleep"; sl.textContent="🛏️ 红线：21:30 停笔 · 22:00 手机放客厅 · 22:30 上床"; }
 }
 
+let midnightTimer=null;
+function scheduleMidnightRender(){
+  clearTimeout(midnightTimer);
+  const now=new Date();
+  const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  midnightTimer=setTimeout(()=>{ renderMeta(); scheduleMidnightRender(); }, next-now+100);
+}
+document.addEventListener("visibilitychange", ()=>{
+  if(!document.hidden){ renderMeta(); scheduleMidnightRender(); }
+});
+
 
 renderStats(); renderChart(); renderEntries(); renderFocus(); renderMeta();
 setInterval(renderMeta, 60000);
+scheduleMidnightRender();
 let chartResizeTimer = null;
 window.addEventListener("resize", ()=>{
   clearTimeout(chartResizeTimer);
