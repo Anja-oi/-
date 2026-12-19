@@ -233,6 +233,11 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .field input{font-size:16px}
   .hero h1{font-size:28px}
   .hero .sub{font-size:12px}
+  .rv-grid.rv-grid-5{grid-template-columns:1.55fr 1fr .8fr .8fr .8fr; gap:4px}
+  .rv-grid-5 .field label{font-size:10px; letter-spacing:-.2px}
+  .rv-grid-5 .field input{padding:9px 4px; font-size:15px}
+  .rv-grid-5 .field input.rv-date{font-size:12px; padding-left:3px; padding-right:2px}
+  .rv-grid-5 .field input.rv-date::-webkit-calendar-picker-indicator{display:none}
 }
 @media(max-width:380px){
   .theme-thumb{width:36px; height:36px}
@@ -269,6 +274,8 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-section-label{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.3px; margin:10px 0 6px}
 .rv-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; align-items:end}
 .rv-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rv-grid.rv-grid-5{grid-template-columns:1.4fr 1fr .8fr .8fr .8fr; gap:7px}
+.rv-grid-5 .field label{white-space:nowrap}
 .rv-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rv-form .field{min-width:0}
 .rv-form .field input, .rv-select{min-width:0}
@@ -469,14 +476,12 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
             <div class="field"><label for="rvFullSingleTotal">单选题题量 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullSingleTotal" value="70" maxlength="3" autocomplete="off" data-kp-label="本卷单选题题量"></div>
           </div>
           <div class="rv-section-label">基本结果</div>
-          <div class="rv-grid rv-grid-4">
+          <div class="rv-grid rv-grid-5">
             <div class="field"><label for="rvFullDate">日期 <span class="rv-req">*</span></label><input class="rv-date" type="date" id="rvFullDate"></div>
+            <div class="field"><label for="rvFullTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvFullTime" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="整卷用时（分:秒）" data-kp-time="1"></div>
             <div class="field"><label for="rvFullTotal">总题量</label><input class="rv-num rv-locked" type="text" inputmode="numeric" id="rvFullTotal" value="100" readonly tabindex="-1" data-kp-label="整卷总题量"></div>
             <div class="field"><label for="rvFullCorrect">做对 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullCorrect" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷做对题数"></div>
             <div class="field"><label for="rvFullBlank">未做 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullBlank" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷未做题数"></div>
-          </div>
-          <div class="rv-grid rv-grid-4" style="margin-top:9px">
-            <div class="field"><label for="rvFullTime">用时（分:秒） <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvFullTime" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="整卷用时（分:秒）" data-kp-time="1"></div>
           </div>
           <div class="rv-grid rv-grid-3">
             <div class="field" id="rvJudgeCorrectField"><label for="rvFullJudge">判断正确 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullJudge" placeholder="≤20" maxlength="3" autocomplete="off" data-kp-label="判断正确数"></div>
