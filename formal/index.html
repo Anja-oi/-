@@ -241,11 +241,6 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .field input{font-size:16px}
   .hero h1{font-size:28px}
   .hero .sub{font-size:12px}
-  .rv-grid.rv-grid-5{grid-template-columns:1.55fr 1fr .8fr .8fr .8fr; gap:4px}
-  .rv-grid-5 .field label{font-size:10px; letter-spacing:-.2px}
-  .rv-grid-5 .field input{padding:9px 4px; font-size:15px}
-  .rv-grid-5 .field input.rv-date{font-size:12px; padding-left:3px; padding-right:2px}
-  .rv-grid-5 .field input.rv-date::-webkit-calendar-picker-indicator{display:none}
 }
 @media(max-width:380px){
   .theme-thumb{width:36px; height:36px}
@@ -269,7 +264,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-status-item .v{display:block; font-size:14px; font-weight:800; color:var(--ink); overflow-wrap:anywhere; line-height:1.45}
 .rv-status-item .v.brand{color:var(--brand)}
 .rv-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
-.rv-tab{border:1px solid var(--line); background:var(--panel2); color:var(--muted); padding:7px 13px; border-radius:999px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; touch-action:manipulation}
+.rv-tab{display:inline-flex; align-items:center; justify-content:center; min-height:36px; border:1px solid var(--line); background:var(--panel2); color:var(--muted); padding:7px 13px; border-radius:999px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; touch-action:manipulation}
 .rv-tab.active{color:#fff; background:var(--grad); border-color:transparent}
 .rv-pane[hidden]{display:none}
 .rv-h{font-size:14px; font-weight:700; margin:1px 0 5px; display:flex; align-items:center; gap:7px}
@@ -279,17 +274,31 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-form input.rv-locked{opacity:.72; cursor:not-allowed; background:var(--panel)}
 #rvLegacyQuick{display:none!important}
 .rv-redirect{font-size:12px;color:var(--muted);text-align:center;margin-top:7px}
-.rv-section-label{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.3px; margin:10px 0 6px}
+.rv-section-label{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.2px; margin:14px 0 7px}
+.rv-h + .rv-section-label{margin-top:8px}
+.rv-form{--rv-control-h:44px; --rv-form-gap:10px}
 .rv-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; align-items:end}
 .rv-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.rv-grid.rv-grid-5{grid-template-columns:1.4fr 1fr .8fr .8fr .8fr; gap:7px}
+.rv-grid.rv-grid-5{grid-template-columns:1.25fr 1fr .85fr .85fr .85fr; gap:var(--rv-form-gap,10px)}
 .rv-grid-5 .field label{white-space:nowrap}
 .rv-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rv-grid.rv-grid-5.rv-grid-module{grid-template-columns:1.5fr 1fr 1.6fr .9fr .9fr}
+.rv-grid-score{margin-top:12px}
+@media(min-width:761px){
+  .rv-grid-score>.field:nth-child(n+2){grid-column:span 2}
+}
 .rv-form .field{min-width:0}
 .rv-form .field input, .rv-select{min-width:0}
+.rv-body .field label{font-size:12px}
+.rv-form .field label{line-height:1.45; margin-bottom:6px}
+.rv-form .field input,.rv-form .rv-select{height:var(--rv-control-h,44px); line-height:1.4; padding-top:0; padding-bottom:0}
+.rv-grid + .rv-fold{margin-top:12px}
 .rv-req{color:var(--red); font-weight:700}
 .rv-opt{color:var(--muted); font-weight:400}
-.rv-select{width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--ink); border-radius:11px; padding:10px 11px; font:inherit; font-size:16px; font-weight:600; -webkit-appearance:none; appearance:none}
+.rv-select-wrap{position:relative; display:block}
+.rv-select{width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--ink); border-radius:11px; padding:0 36px 0 12px; font:inherit; font-size:16px; font-weight:600; -webkit-appearance:none; appearance:none; cursor:pointer; text-overflow:ellipsis}
+.rv-select-wrap::after{content:""; position:absolute; right:15px; top:50%; width:7px; height:7px; margin-top:-5px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); pointer-events:none}
+.rv-select option{background:var(--panel2); color:var(--ink)}
 .rv-select:focus{outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(200,118,28,.16)}
 .rv-preview{display:flex; flex-wrap:wrap; gap:5px 13px; margin-top:10px; padding:9px 11px; background:var(--focus-bg); border-left:3px solid var(--brand); border-radius:10px; font-size:12px; color:var(--muted); line-height:1.55}
 .rv-preview b{color:var(--ink); font-size:13px; font-weight:800}
@@ -405,12 +414,35 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-week-saved .rv-week-tags{color:var(--brand); font-weight:700}
 .rv-week-saved .rv-week-note{color:var(--ink); margin-top:2px}
 .rv-week-saved .rv-del{float:right}
+@media(max-width:760px){
+  .rv-form{--rv-control-h:46px; --rv-form-gap:8px}
+  .rv-form .rv-grid,
+  .rv-form .rv-grid.rv-grid-5,
+  .rv-form .rv-grid.rv-grid-3,
+  .rv-form .rv-grid.rv-grid-2{grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px 8px}
+  .rv-form .rv-grid-5 .field label{white-space:normal}
+  .rv-form .rv-grid-types>.field{grid-column:span 2}
+  .rv-form .rv-grid-results>.field{grid-column:span 2}
+  .rv-form .rv-grid-results>.field:nth-child(1){grid-column:span 4}
+  .rv-form .rv-grid-results>.field:nth-child(2){grid-column:span 2}
+  .rv-form .rv-grid-completion>.field{grid-column:span 3}
+  .rv-form .rv-grid-score>.field{grid-column:span 3}
+  .rv-form .rv-grid-score>.field:nth-child(3){grid-column:1/-1}
+  .rv-form .rv-grid-module>.field{grid-column:span 3}
+  .rv-form .rv-grid-module>.field:nth-child(1){grid-column:span 4}
+  .rv-form .rv-grid-module>.field:nth-child(2){grid-column:span 2}
+  .rv-form .rv-grid-module>.field:nth-child(3){grid-column:1/-1}
+}
 @media(max-width:620px){
   .rv-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rv-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rv-summary-state{float:none; display:block; padding-left:20px; margin-top:2px}
   .rv-trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+  .rv-tabs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+  .rv-tab{width:100%; min-height:44px; padding:8px 10px}
 }
 @media(max-width:380px){
   .rv-body{padding:12px 12px 14px}
@@ -478,38 +510,38 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
         <h4 class="rv-h">记录一次整卷</h4>
         <div class="rv-form" id="rvFullForm">
           <div class="rv-section-label">本卷题型题量（没有的题型填 0）</div>
-          <div class="rv-grid rv-grid-3">
+          <div class="rv-grid rv-grid-3 rv-grid-types">
             <div class="field"><label for="rvFullJudgeTotal">判断题题量 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullJudgeTotal" value="20" maxlength="3" autocomplete="off" data-kp-label="本卷判断题题量"></div>
             <div class="field"><label for="rvFullMultiTotal">多选题题量 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullMultiTotal" value="10" maxlength="3" autocomplete="off" data-kp-label="本卷多选题题量"></div>
             <div class="field"><label for="rvFullSingleTotal">单选题题量 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullSingleTotal" value="70" maxlength="3" autocomplete="off" data-kp-label="本卷单选题题量"></div>
           </div>
           <div class="rv-section-label">基本结果</div>
-          <div class="rv-grid rv-grid-5">
+          <div class="rv-grid rv-grid-5 rv-grid-results">
             <div class="field"><label for="rvFullDate">日期 <span class="rv-req">*</span></label><input class="rv-date" type="date" id="rvFullDate"></div>
             <div class="field"><label for="rvFullTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvFullTime" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="整卷用时（分:秒）" data-kp-time="1"></div>
             <div class="field"><label for="rvFullTotal">总题量</label><input class="rv-num rv-locked" type="text" inputmode="numeric" id="rvFullTotal" value="100" readonly tabindex="-1" data-kp-label="整卷总题量"></div>
             <div class="field"><label for="rvFullCorrect">做对 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullCorrect" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷做对题数"></div>
             <div class="field"><label for="rvFullBlank">未做 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullBlank" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷未做题数"></div>
           </div>
-          <div class="rv-grid rv-grid-3">
-            <div class="field" id="rvJudgeCorrectField"><label for="rvFullJudge">判断正确 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullJudge" placeholder="≤20" maxlength="3" autocomplete="off" data-kp-label="判断正确数"></div>
-            <div class="field" id="rvMultiCorrectField"><label for="rvFullMulti">多选正确 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullMulti" placeholder="≤10" maxlength="3" autocomplete="off" data-kp-label="多选正确数"></div>
-            <div class="field" id="rvSingleCorrectField"><label for="rvFullSingle">单选正确 · 自动算出</label><input class="rv-num rv-auto" type="text" inputmode="numeric" id="rvFullSingle" placeholder="自动" readonly tabindex="-1" autocomplete="off" data-kp-label="单选正确数"></div>
-          </div>
           <details class="rv-fold rv-completion-fold" id="rvCompletionFold" hidden><summary>整卷模块完成情况</summary>
-            <div class="rv-grid rv-grid-2">
+            <div class="rv-grid rv-grid-2 rv-grid-completion">
               <div class="field"><label for="rvFullDataDone">资料完成</label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullDataDone" placeholder="题数" maxlength="3" autocomplete="off" data-kp-label="资料完成题数"></div>
               <div class="field"><label for="rvFullMathDone">数学运算完成</label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullMathDone" placeholder="≤10" maxlength="2" autocomplete="off" data-kp-label="数学运算完成题数（≤10）"></div>
             </div>
             <div class="rv-note">有未做题：请填资料完成、数学运算完成的数量；不填会信息不足，不参与阶段。</div>
           </details>
+          <div class="rv-grid rv-grid-5 rv-grid-score">
+            <div class="field" id="rvJudgeCorrectField"><label for="rvFullJudge">判断正确 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullJudge" placeholder="≤20" maxlength="3" autocomplete="off" data-kp-label="判断正确数"></div>
+            <div class="field" id="rvMultiCorrectField"><label for="rvFullMulti">多选正确 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullMulti" placeholder="≤10" maxlength="3" autocomplete="off" data-kp-label="多选正确数"></div>
+            <div class="field" id="rvSingleCorrectField"><label for="rvFullSingle" title="自动算出，不用填">单选正确（自动）</label><input class="rv-num rv-auto" type="text" inputmode="numeric" id="rvFullSingle" placeholder="自动" readonly tabindex="-1" autocomplete="off" data-kp-label="单选正确数"></div>
+          </div>
           <details class="rv-fold rv-detail-fold"><summary>大模块明细 · 可选，用于周复盘</summary>
-            <div class="rv-detail-row rv-detail-head"><span>模块</span><span>题量</span><span>做对</span><span>未做</span><span>用时</span></div>
-            <div class="rv-detail-row"><span>常识应用</span><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Total" placeholder="30" value="30" maxlength="3" autocomplete="off" data-kp-label="常识应用题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="常识应用做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="常识应用未做" value="0"><input class="rv-num" type="text" inputmode="text" id="rvDet0Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="常识应用用时（分:秒）" data-kp-time="1"></div>
-            <div class="rv-detail-row"><span>言语理解</span><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Total" placeholder="20" value="20" maxlength="3" autocomplete="off" data-kp-label="言语理解题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="言语理解做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="言语理解未做" value="0"><input class="rv-num" type="text" inputmode="text" id="rvDet1Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="言语理解用时（分:秒）" data-kp-time="1"></div>
-            <div class="rv-detail-row"><span>数量关系</span><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Total" placeholder="15" value="15" maxlength="3" autocomplete="off" data-kp-label="数量关系题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="数量关系做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="数量关系未做" value="0"><input class="rv-num" type="text" inputmode="text" id="rvDet2Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="数量关系用时（分:秒）" data-kp-time="1"></div>
-            <div class="rv-detail-row"><span>判断推理</span><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Total" placeholder="25" value="25" maxlength="3" autocomplete="off" data-kp-label="判断推理题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="判断推理做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="判断推理未做" value="0"><input class="rv-num" type="text" inputmode="text" id="rvDet3Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="判断推理用时（分:秒）" data-kp-time="1"></div>
-            <div class="rv-detail-row"><span>资料分析</span><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Total" placeholder="10" value="10" maxlength="3" autocomplete="off" data-kp-label="资料分析题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="资料分析做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="资料分析未做" value="0"><input class="rv-num" type="text" inputmode="text" id="rvDet4Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="资料分析用时（分:秒）" data-kp-time="1"></div>
+            <div class="rv-detail-row rv-detail-head"><span>模块</span><span>用时</span><span>题量</span><span>做对</span><span>未做</span></div>
+            <div class="rv-detail-row"><span>常识应用</span><input class="rv-num" type="text" inputmode="text" id="rvDet0Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="常识应用用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Total" placeholder="30" value="30" maxlength="3" autocomplete="off" data-kp-label="常识应用题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="常识应用做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="常识应用未做" value="0"></div>
+            <div class="rv-detail-row"><span>言语理解</span><input class="rv-num" type="text" inputmode="text" id="rvDet1Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="言语理解用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Total" placeholder="20" value="20" maxlength="3" autocomplete="off" data-kp-label="言语理解题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="言语理解做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="言语理解未做" value="0"></div>
+            <div class="rv-detail-row"><span>数量关系</span><input class="rv-num" type="text" inputmode="text" id="rvDet2Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="数量关系用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Total" placeholder="15" value="15" maxlength="3" autocomplete="off" data-kp-label="数量关系题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="数量关系做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="数量关系未做" value="0"></div>
+            <div class="rv-detail-row"><span>判断推理</span><input class="rv-num" type="text" inputmode="text" id="rvDet3Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="判断推理用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Total" placeholder="25" value="25" maxlength="3" autocomplete="off" data-kp-label="判断推理题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="判断推理做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="判断推理未做" value="0"></div>
+            <div class="rv-detail-row"><span>资料分析</span><input class="rv-num" type="text" inputmode="text" id="rvDet4Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="资料分析用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Total" placeholder="10" value="10" maxlength="3" autocomplete="off" data-kp-label="资料分析题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="资料分析做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="资料分析未做" value="0"></div>
             <div class="rv-note">题量和未做已预填，可按本卷修改；不填明细或只填用时都可以。</div>
           </details>
           <div class="rv-preview" id="rvFullPreview"></div>
@@ -523,14 +555,12 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
       <section class="rv-pane" id="rvPaneModule" data-rv-pane="module" role="tabpanel" hidden>
         <h4 class="rv-h">记录一次模块训练</h4>
         <div class="rv-form" id="rvModuleForm">
-          <div class="rv-grid rv-grid-2">
+          <div class="rv-grid rv-grid-5 rv-grid-module">
             <div class="field"><label for="rvModDate">日期 <span class="rv-req">*</span></label><input class="rv-date" type="date" id="rvModDate"></div>
-            <div class="field"><label for="rvModName">模块</label><select class="rv-select" id="rvModName"><option value="">未分类</option><option value="常识应用">常识应用</option><option value="言语理解">言语理解</option><option value="数量关系">数量关系</option><option value="判断推理">判断推理</option><option value="资料分析">资料分析</option></select></div>
-          </div>
-          <div class="rv-grid rv-grid-3" style="margin-top:9px">
+            <div class="field"><label for="rvModTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvModTime" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="模块用时（分:秒）" data-kp-time="1"></div>
+            <div class="field"><label for="rvModName">模块</label><span class="rv-select-wrap"><select class="rv-select" id="rvModName"><option value="">未分类</option><option value="常识应用">常识应用</option><option value="言语理解">言语理解</option><option value="数量关系">数量关系</option><option value="判断推理">判断推理</option><option value="资料分析">资料分析</option></select></span></div>
             <div class="field"><label for="rvModTotal">总题量 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvModTotal" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="模块总题量"></div>
             <div class="field"><label for="rvModCorrect">做对 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvModCorrect" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="模块做对题数"></div>
-            <div class="field"><label for="rvModTime">用时（分:秒） <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvModTime" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="模块用时（分:秒）" data-kp-time="1"></div>
           </div>
           <div class="rv-preview" id="rvModPreview"></div>
           <div class="rv-actions"><button type="button" class="rv-btn rv-primary" id="rvSaveModule">保存模块记录</button><button type="button" class="rv-btn" id="rvClearModule">清空重填</button></div>
