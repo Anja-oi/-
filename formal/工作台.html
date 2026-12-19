@@ -100,7 +100,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,s
 .wrap{max-width:920px; margin:0 auto}
 .muted{color:var(--muted)}
 html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
-button{touch-action:manipulation}
+button{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
 
 .topbar{display:flex; align-items:center; justify-content:flex-end; gap:10px; margin:4px 2px 12px; flex-wrap:wrap}
 .controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
@@ -195,7 +195,9 @@ button{touch-action:manipulation}
 .sync-btn:hover{border-color:var(--brand); color:var(--brand)}
 
 details{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:14px 16px; margin-bottom:14px; box-shadow:var(--shadow)}
-summary{cursor:pointer; font-size:14px; color:var(--muted); font-weight:600}
+summary{cursor:pointer; font-size:14px; color:var(--muted); font-weight:600; touch-action:manipulation; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none}
+summary:focus{outline:none}
+summary:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:6px}
 .arch-table{width:100%; border-collapse:collapse; font-size:12px; margin-top:12px}
 .arch-table td,.arch-table th{padding:7px 9px; border-bottom:1px solid var(--line); text-align:left}
 .arch-table th{color:var(--muted); font-weight:600}
@@ -1514,7 +1516,6 @@ window.addEventListener("resize", ()=>{
             if(strongest) cards.push(moduleReviewCard(strongest));
             const notes=[];
             if(insights.length<5) notes.push(`还有${5-insights.length}个大模块没填明细，暂时不能判断。`);
-            if(focus) notes.push(`下次只改这一件事：先把${focus.m.name}这一项改好，再记下一套。`);
             detailHtml=`<div class="rv-review-list">${cards.join("")}</div>`+(notes.length?`<div class="rv-review-notes">${notes.map(x=>`<div class="rv-review-note">${esc(x)}</div>`).join("")}</div>`:"");
           } else {
             const unmet=[];
