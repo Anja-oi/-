@@ -356,9 +356,10 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-muted{color:var(--muted); font-size:12px; line-height:1.6}
 .rv-kp-host{min-height:0}
 .rv-trend-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
-.rv-sequence{display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:8px 0 2px; font-size:12px; color:var(--muted); line-height:1.8}
-.rv-sequence span{padding:2px 7px; border:1px solid var(--line); border-radius:999px; background:var(--panel2); white-space:nowrap}
-.rv-sequence span.latest{border-color:var(--brand); color:var(--brand); font-weight:700}
+.rv-sequence{display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px; margin:8px 0 2px; font-size:12px; color:var(--muted); line-height:1.8}
+.rv-sequence-step{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
+.rv-sequence-chip{padding:2px 7px; border:1px solid var(--line); border-radius:999px; background:var(--panel2); white-space:nowrap}
+.rv-sequence-chip.latest{border-color:var(--brand); color:var(--brand); font-weight:700}
 .rv-sequence i{font-style:normal; color:var(--muted)}
 .rv-stat{padding:9px 10px; background:var(--panel2); border:1px solid var(--line); border-radius:11px; min-width:0}
 .rv-stat .k{display:block; color:var(--muted); font-size:11px; margin-bottom:2px}
@@ -438,7 +439,9 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .rv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rv-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rv-summary-state{float:none; display:block; padding-left:20px; margin-top:2px}
-  .rv-trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .rv-trend-grid{grid-template-columns:1fr}
 }
 @media(max-width:430px){
   .rv-tabs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
@@ -1141,8 +1144,8 @@ if ("serviceWorker" in navigator) {
   function shortStage(state){ return state.stage==="base" ? `基础修复/专项限时·目标${state.target}分` : `${stageName(state.stage)}·阶段线${state.target}分`; }
   function modulePreset(name){ return SETTINGS.modules.find(m => m.name === name) || null; }
   function modulePace(p){ return p.minutes / p.total; }
-  function moduleAccuracyTarget(p){ return (rvState && rvState.stage === "sprint85") ? p.target85 : p.target80; }
-  function moduleTargetRate(p){ return moduleAccuracyTarget(p) / p.total * 100; }
+  function moduleAccuracyTarget(p){ if(!p) return null; return (rvState && rvState.stage === "sprint85") ? p.target85 : p.target80; }
+  function moduleTargetRate(p){ const target=moduleAccuracyTarget(p); return p && target!=null ? target / p.total * 100 : null; }
 
   /* ---------- 读取 / 清洗本机数据 ---------- */
   const asInt = v => (typeof v === "number" && Number.isInteger(v) && v >= 0) ? v : null;
@@ -1585,6 +1588,7 @@ if ("serviceWorker" in navigator) {
       const status=timeOK?"good":"bad", verdictClass=timeOK?"pass":"fail";
       const overall=timeOK?`配速达标 ✅${streak>=2?` · 连续${streak}次`:""}`:"超配速 ❌";
       host.innerHTML=`<div class="rv-verdict ${verdictClass}"><div class="rv-verdict-head"><span>${head}</span></div><div class="rv-score-row"><span class="rv-score">${pct(acc)}<small> 正确率（只展示）</small></span></div><div class="rv-overall">${badge(status,overall)}${badge(timeOK?"good":"bad",`配速 ${fmt(actualPace,2)}分钟/题 ${timeOK?"✅":"❌"}（目标≤${fmt(pace,2)}）`)}</div></div>`;
+      return;
     }
     const target=moduleAccuracyTarget(preset), targetRate=moduleTargetRate(preset), pace=modulePace(preset), allowed=rec.total*pace;
     const targetLabel=rvState.stage==="sprint85"?"冲85目标":"80分目标";
@@ -1704,7 +1708,7 @@ if ("serviceWorker" in navigator) {
         <div class="rv-stat"><span class="k">近${m}次平均</span><span class="v">${fmt(meanScore,2)}分</span></div>
         <div class="rv-stat"><span class="k">平均用时 / 未做</span><span class="v">${fmtDuration(meanTime)} / ${fmt(meanBlank,1)}题</span></div>
       </div>
-      <div class="rv-sequence">${recent.map((r,i)=>`<span${i===m-1?' class="latest"':''}>${esc(r.date.slice(5))} <b>${fmtScore(cs[i].score)}</b></span>`).join('<i>→</i>')}</div>`;
+      <div class="rv-sequence">${recent.map((r,i)=>`<span class="rv-sequence-step">${i?'<i aria-hidden="true">→</i>':''}<span class="rv-sequence-chip${i===m-1?' latest':''}">${esc(r.date.slice(5))} <b>${fmtScore(cs[i].score)}</b></span></span>`).join('')}</div>`;
     }
     $r("rvTrendBody").innerHTML=html;
 
