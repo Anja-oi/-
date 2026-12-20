@@ -13,10 +13,16 @@
 <meta name="apple-mobile-web-app-title" content="灰原哀正式版">
 <title>灰原哀 · 正式版</title>
 <style>
+:root{
+  --good-bg:rgba(46,158,122,.11); --good-line:rgba(46,158,122,.36);
+  --warn-bg:rgba(240,165,60,.11); --warn-line:rgba(240,165,60,.4);
+  --danger-bg:rgba(255,107,107,.1); --danger-line:rgba(255,107,107,.4);
+}
 [data-theme="warm"]{
   --bg1:#f8f1e5; --bg2:#f0e5d3; --panel:#fffdf8; --panel2:#f6eee0;
   --line:#e7dcc9; --ink:#2b231c; --muted:#8e7f6c;
   --brand:#b96e1c; --brand2:#e7a64a; --violet:#9a4f2c; --green:#2e9e7a; --amber:#c9821f; --red:#d9534f;
+  --good-ink:#1d7259; --warn-ink:#8a5410; --danger-ink:#a33a36;
   --grad:linear-gradient(135deg,#c8761c,#e7a64a);
   --shadow:0 12px 32px rgba(120,80,30,.09);
   --glow1:rgba(243,217,175,.85); --glow2:rgba(247,232,213,.7);
@@ -31,6 +37,7 @@
   --bg1:#15120f; --bg2:#0e0c0a; --panel:#1e1a16; --panel2:#27211b;
   --line:#3b3229; --ink:#f4ecdf; --muted:#ab9b87;
   --brand:#f0a83c; --brand2:#ffc978; --violet:#e07a3f; --green:#4ed3a3; --amber:#f5b24a; --red:#ff7a7a;
+  --good-ink:#4ed3a3; --warn-ink:#f5b24a; --danger-ink:#ff7a7a;
   --grad:linear-gradient(135deg,#e0902f,#f0b454);
   --shadow:0 14px 36px rgba(0,0,0,.38);
   --glow1:rgba(240,168,60,.12); --glow2:rgba(224,122,63,.08);
@@ -45,6 +52,7 @@
   --bg1:#fbf7f7; --bg2:#f4ebee; --panel:#fffdfd; --panel2:#f8eef1;
   --line:#efdee3; --ink:#2a2224; --muted:#8f7f84;
   --brand:#c9506b; --brand2:#f08fa3; --violet:#8a5a7a; --green:#2e9e7a; --amber:#d98a5f; --red:#d9534f;
+  --good-ink:#1d7259; --warn-ink:#944b35; --danger-ink:#a33842;
   --grad:linear-gradient(135deg,#d35d79,#f29aa8);
   --shadow:0 12px 32px rgba(150,70,90,.08);
   --glow1:rgba(248,210,220,.85); --glow2:rgba(238,225,232,.75);
@@ -59,6 +67,7 @@
   --bg1:#171214; --bg2:#0f0c0d; --panel:#211a1d; --panel2:#2a2125;
   --line:#3d3036; --ink:#f5ecf0; --muted:#b39fa6;
   --brand:#f08fa3; --brand2:#ffc0cc; --violet:#c58bb5; --green:#4ed3a3; --amber:#f2b07a; --red:#ff7a7a;
+  --good-ink:#4ed3a3; --warn-ink:#f2b07a; --danger-ink:#ff7a7a;
   --grad:linear-gradient(135deg,#e06b84,#f5a3b0);
   --shadow:0 14px 36px rgba(0,0,0,.4);
   --glow1:rgba(240,143,163,.12); --glow2:rgba(197,139,181,.08);
@@ -73,6 +82,7 @@
   --bg1:#f8f4e9; --bg2:#ece6d3; --panel:#fffdf6; --panel2:#f3eedd;
   --line:#e5dfca; --ink:#23241c; --muted:#7e7d68;
   --brand:#2f5a44; --brand2:#d9a441; --violet:#b58a2f; --green:#3f7a5c; --amber:#b9861f; --red:#c6554a;
+  --good-ink:#2c5d45; --warn-ink:#73560d; --danger-ink:#92382e;
   --grad:linear-gradient(135deg,#2f5a44,#8a6a1f);
   --shadow:0 12px 32px rgba(90,80,40,.09);
   --glow1:rgba(230,193,106,.6); --glow2:rgba(210,230,205,.6);
@@ -87,6 +97,7 @@
   --bg1:#141a15; --bg2:#0c100d; --panel:#1b231d; --panel2:#242e26;
   --line:#334033; --ink:#f2efe2; --muted:#a6ab92;
   --brand:#e6c16a; --brand2:#f5d88f; --violet:#c9a14a; --green:#5fcf9a; --amber:#e6c16a; --red:#ff7a7a;
+  --good-ink:#5fcf9a; --warn-ink:#e6c16a; --danger-ink:#ff7a7a;
   --grad:linear-gradient(135deg,#3f6b52,#b58a2f);
   --shadow:0 14px 36px rgba(0,0,0,.42);
   --glow1:rgba(230,193,106,.10); --glow2:rgba(95,207,154,.08);
@@ -138,7 +149,7 @@ button{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
 .stat .lbl{color:var(--muted); font-size:clamp(11px,1.3vw,12px); margin-top:2px}
 .stat.clickable{cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .12s}
 .stat.clickable:active{transform:scale(.97)}
-.num.b{color:var(--brand)} .num.g{color:var(--green)} .num.a{color:var(--amber)} .num.r{color:var(--red)}
+.num.b{color:var(--brand)} .num.g{color:var(--good-ink)} .num.a{color:var(--warn-ink)} .num.r{color:var(--danger-ink)}
 
 .panel{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:clamp(14px,2vw,20px); margin-bottom:14px; box-shadow:var(--shadow)}
 .panel h3{font-size:clamp(14px,1.8vw,16px); font-weight:700; margin-bottom:12px; display:flex; align-items:center; gap:8px}
@@ -184,19 +195,18 @@ button{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
 
 .settle{margin-top:14px; padding:13px 15px; border-radius:14px; background:var(--settle-bg); border:1px solid var(--settle-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px}
 .settle .t{font-size:13px; color:var(--muted)}
-.settle .big{font-size:21px; font-weight:800; color:var(--green)}
+.settle .big{font-size:21px; font-weight:800; color:var(--good-ink)}
 
 .entry-list{margin-top:12px}
 .entry{display:flex; align-items:center; gap:8px; font-size:13px; padding:9px 12px; background:var(--panel2); border-radius:11px; margin:7px 0}
 .entry .del{margin-left:auto; background:none; border:none; color:var(--muted); cursor:pointer; font-size:15px}
-.entry .del:hover{color:var(--red)}
+.entry .del:hover{color:var(--danger-ink)}
 
 .focus{border-left:4px solid var(--brand); background:var(--focus-bg); padding:12px 14px; border-radius:10px; font-size:14px; margin-top:12px}
 
-.sleep{font-size:13px; padding:11px 14px; border-radius:12px; background:rgba(46,158,122,.1); border:1px solid rgba(46,158,122,.3); margin:12px 0 14px}
-[data-mode="dark"] .sleep{background:rgba(78,211,163,.08); border-color:rgba(78,211,163,.25)}
-.sleep.warn{background:rgba(240,165,60,.12); border-color:rgba(240,165,60,.35)}
-.sleep.red{background:rgba(255,107,107,.12); border-color:rgba(255,107,107,.4)}
+.sleep{font-size:13px; padding:11px 14px; border-radius:12px; background:var(--good-bg); border:1px solid var(--good-line); margin:12px 0 14px}
+.sleep.warn{background:var(--warn-bg); border-color:var(--warn-line)}
+.sleep.red{background:var(--danger-bg); border-color:var(--danger-line)}
 
 .sync-row{display:flex; gap:8px; flex-wrap:wrap}
 .sync-btn{border:1px solid var(--line); background:var(--panel2); color:var(--ink); padding:9px 14px; border-radius:11px; cursor:pointer; font-size:13px; font-weight:600}
@@ -210,8 +220,8 @@ summary:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border
 .arch-table td,.arch-table th{padding:7px 9px; border-bottom:1px solid var(--line); text-align:left}
 .arch-table th{color:var(--muted); font-weight:600}
 .inc{font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); white-space:nowrap}
-.inc.yes{color:var(--green); border-color:rgba(46,158,122,.4); background:rgba(46,158,122,.08)}
-.inc.warn{color:var(--amber); border-color:rgba(240,165,60,.4); background:rgba(240,165,60,.08)}
+.inc.yes{color:var(--good-ink); border-color:var(--good-line); background:var(--good-bg)}
+.inc.warn{color:var(--warn-ink); border-color:var(--warn-line); background:var(--warn-bg)}
 .inc.no{color:var(--muted)}
 
 footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
@@ -293,7 +303,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-form .field label{line-height:1.45; margin-bottom:6px}
 .rv-form .field input,.rv-form .rv-select{height:var(--rv-control-h,44px); line-height:1.4; padding-top:0; padding-bottom:0}
 .rv-grid + .rv-fold{margin-top:12px}
-.rv-req{color:var(--red); font-weight:700}
+.rv-req{color:var(--danger-ink); font-weight:700}
 .rv-opt{color:var(--muted); font-weight:400}
 .rv-select-wrap{position:relative; display:block}
 .rv-select{width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--ink); border-radius:11px; padding:0 36px 0 12px; font:inherit; font-size:16px; font-weight:600; -webkit-appearance:none; appearance:none; cursor:pointer; text-overflow:ellipsis}
@@ -308,12 +318,12 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-btn:active{transform:scale(.98)}
 .rv-msg{margin-top:9px; padding:8px 10px; border-radius:10px; font-size:12px; line-height:1.55}
 .rv-msg[hidden]{display:none}
-.rv-msg.error{color:var(--red); background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.28)}
-.rv-msg.info{color:var(--green); background:rgba(46,158,122,.1); border:1px solid rgba(46,158,122,.28)}
+.rv-msg.error{color:var(--danger-ink); background:var(--danger-bg); border:1px solid var(--danger-line)}
+.rv-msg.info{color:var(--good-ink); background:var(--good-bg); border:1px solid var(--good-line)}
 .rv-verdict{margin-top:16px; padding:14px; background:var(--panel2); border:1px solid var(--line); border-radius:16px}
-.rv-verdict.pass{border-left:4px solid var(--green)}
-.rv-verdict.partial{border-left:4px solid var(--amber)}
-.rv-verdict.fail{border-left:4px solid var(--red)}
+.rv-verdict.pass{border-left:4px solid var(--good-ink)}
+.rv-verdict.partial{border-left:4px solid var(--warn-ink)}
+.rv-verdict.fail{border-left:4px solid var(--danger-ink)}
 .rv-verdict.neutral{border-left:4px solid var(--muted)}
 .rv-verdict-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted)}
 .rv-score-row{display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 14px; margin:5px 0 7px}
@@ -323,9 +333,9 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-metrics b{color:var(--ink)}
 .rv-overall{display:flex; align-items:center; flex-wrap:nowrap; overflow-x:auto; gap:6px; margin:5px 0 8px; padding-bottom:2px; font-size:14px; font-weight:700; scrollbar-width:thin}
 .rv-badge{display:inline-flex; align-items:center; gap:3px; flex:0 0 auto; white-space:nowrap; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--panel); font-size:12px; font-weight:700; line-height:1.45}
-.rv-badge.good{color:var(--green); border-color:rgba(46,158,122,.36); background:rgba(46,158,122,.11)}
-.rv-badge.warn{color:var(--amber); border-color:rgba(240,165,60,.4); background:rgba(240,165,60,.11)}
-.rv-badge.bad{color:var(--red); border-color:rgba(255,107,107,.4); background:rgba(255,107,107,.1)}
+.rv-badge.good{color:var(--good-ink); border-color:var(--good-line); background:var(--good-bg)}
+.rv-badge.warn{color:var(--warn-ink); border-color:var(--warn-line); background:var(--warn-bg)}
+.rv-badge.bad{color:var(--danger-ink); border-color:var(--danger-line); background:var(--danger-bg)}
 .rv-badge.neutral{color:var(--muted); background:var(--panel)}
 .rv-badges{display:flex; flex-wrap:wrap; gap:6px; margin:7px 0}
 .rv-callout{font-size:13px; line-height:1.6; margin-top:7px}
@@ -342,19 +352,47 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-module-review-head{display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px}
 .rv-module-review-head strong{font-size:14px; color:var(--ink)}
 .rv-review-tag{font-size:11px; font-weight:700; line-height:1.45; padding:2px 7px; border-radius:999px; border:1px solid var(--line); background:var(--panel2)}
-.rv-review-tag.bad{color:var(--red); border-color:rgba(255,107,107,.4); background:rgba(255,107,107,.1)}
-.rv-review-tag.warn{color:var(--amber); border-color:rgba(240,165,60,.4); background:rgba(240,165,60,.11)}
-.rv-review-tag.good{color:var(--green); border-color:rgba(46,158,122,.36); background:rgba(46,158,122,.11)}
+.rv-review-tag.bad{color:var(--danger-ink); border-color:var(--danger-line); background:var(--danger-bg)}
+.rv-review-tag.warn{color:var(--warn-ink); border-color:var(--warn-line); background:var(--warn-bg)}
+.rv-review-tag.good{color:var(--good-ink); border-color:var(--good-line); background:var(--good-bg)}
 .rv-module-review-metrics{display:flex; flex-wrap:wrap; gap:3px 12px; margin-top:4px; color:var(--muted); font-size:12px; line-height:1.55}
 .rv-module-review-metrics b{color:var(--ink)}
 .rv-module-review-metrics small{font-size:11px; color:var(--muted); margin-left:3px}
 .rv-module-review-advice{margin-top:4px; font-size:12.5px; line-height:1.6; color:var(--ink)}
 .rv-review-notes{display:grid; gap:5px; margin-top:7px; color:var(--muted); font-size:12px; line-height:1.6}
 .rv-review-note{padding-left:2px}
-.rv-auto-note{margin-top:9px; padding:8px 10px; border-radius:10px; background:rgba(46,158,122,.1); border:1px solid rgba(46,158,122,.25); color:var(--ink); font-size:12px; font-weight:600; line-height:1.55}
+.rv-auto-note{margin-top:9px; padding:8px 10px; border-radius:10px; background:var(--good-bg); border:1px solid var(--good-line); color:var(--ink); font-size:12px; font-weight:600; line-height:1.55}
 .rv-subhead{font-size:13px; font-weight:700; margin:16px 0 6px}
 .rv-muted{color:var(--muted); font-size:12px; line-height:1.6}
 .rv-kp-host{min-height:0}
+html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) + 28px + env(safe-area-inset-bottom,0px))}
+#rvKeypad.keypad-dock:not([hidden]){position:fixed; left:50%; bottom:0; transform:translateX(-50%); width:min(100%,600px); max-height:min(74vh,480px); overflow-y:auto; overscroll-behavior:contain; margin:0; z-index:100; border-radius:22px 22px 0 0; padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px)); background:var(--panel); box-shadow:0 -12px 38px rgba(0,0,0,.22); animation:rvDockIn .18s ease-out}
+#rvKeypad.keypad-dock:not([hidden])::before{content:""; display:block; width:36px; height:4px; margin:0 auto 9px; border-radius:99px; background:var(--line)}
+#rvKeypad .kp-head{color:var(--ink); font-size:13px; font-weight:700; margin-bottom:3px}
+#rvKeypad .kp-tip{margin-bottom:10px}
+#rvKeypad .kp-key:disabled{visibility:hidden}
+@keyframes rvDockIn{from{opacity:.35; transform:translate(-50%,18px)} to{opacity:1; transform:translate(-50%,0)}}
+@media(min-width:600px){#rvKeypad.keypad-dock:not([hidden]){bottom:12px; width:min(560px,calc(100vw - 24px)); border:1px solid var(--line); border-radius:22px}}
+@media(prefers-reduced-motion:reduce){#rvKeypad.keypad-dock:not([hidden]){animation:none}}
+.rv-form input[data-kp-time="1"]{font-variant-numeric:tabular-nums; letter-spacing:.04em}
+.rv-form .rv-detail-row input[data-kp-time="1"]{font-variant-numeric:normal; letter-spacing:0}
+.rv-form .field input[data-kp-time="1"]::placeholder{color:var(--muted); opacity:.68; font-weight:500}
+.rv-data-warning{margin-top:9px; padding:9px 11px; border:1px solid var(--warn-line); border-radius:10px; background:var(--warn-bg); color:var(--ink); font-size:12px; line-height:1.6}
+.rv-data-warning b{color:var(--warn-ink); font-weight:700}
+.rv-audit-detail{margin-top:4px}
+.rv-audit-line{line-height:1.7}
+.rv-audit-action{margin-top:6px; color:var(--ink); font-size:12px; line-height:1.6}
+.rv-preview.rv-preview-invalid{display:block; background:var(--warn-bg); border-left-color:var(--warn-ink); color:var(--ink); line-height:1.6}
+.rv-preview.rv-preview-invalid .rv-preview-audit b{display:block; color:var(--warn-ink); font-size:12px; font-weight:700}
+.rv-preview.rv-preview-invalid .rv-audit-line{font-size:12px}
+.rv-verdict.pending{border-left:4px solid var(--warn-ink)}
+.rv-verdict-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+.rv-btn.rv-btn-small{min-height:44px; padding:8px 13px; font-size:12px; border-radius:11px}
+.rv-edit{cursor:pointer; touch-action:manipulation; border:1px solid var(--line); background:var(--panel2); color:var(--ink); font:inherit; font-size:11px; font-weight:700; line-height:1.5; border-radius:9px; padding:5px 9px}
+.rv-edit:hover,.rv-edit:focus-visible{border-color:var(--brand); color:var(--brand)}
+.rv-btn.rv-edit{font-size:12px; font-weight:700; min-height:44px; padding:8px 13px; border-radius:11px}
+.rv-history-actions{display:inline-flex; align-items:center; gap:4px; margin-left:auto; flex:0 0 auto}
+.rv-history-top .rv-history-actions .rv-del{margin-left:0}
 .rv-trend-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
 .rv-sequence{display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px; margin:8px 0 2px; font-size:12px; color:var(--muted); line-height:1.8}
 .rv-sequence-step{display:inline-flex; align-items:center; gap:5px; white-space:nowrap}
@@ -364,7 +402,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-stat{padding:9px 10px; background:var(--panel2); border:1px solid var(--line); border-radius:11px; min-width:0}
 .rv-stat .k{display:block; color:var(--muted); font-size:11px; margin-bottom:2px}
 .rv-stat .v{display:block; color:var(--ink); font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
-.rv-stat .v.good{color:var(--green)}
+.rv-stat .v.good{color:var(--good-ink)}
 .rv-stat .v.brand{color:var(--brand)}
 .rv-note{margin-top:9px; padding:9px 11px; background:var(--panel); border:1px dashed var(--line); border-radius:10px; font-size:12px; color:var(--muted); line-height:1.6}
 .rv-module-row{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:8px 10px; margin:6px 0; background:var(--panel2); border-radius:10px; font-size:12px}
@@ -383,7 +421,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-history-review-text{margin-top:5px; line-height:1.65; color:var(--ink)}
 .rv-history-small,.rv-history-legacy{font-size:11px; color:var(--muted); line-height:1.6; margin-top:4px}
 .rv-del{margin-left:auto; border:none; background:none; color:var(--muted); cursor:pointer; font-size:15px; padding:5px 7px; touch-action:manipulation}
-.rv-del:hover{color:var(--red)}
+.rv-del:hover{color:var(--danger-ink)}
 .rv-fold{margin-top:10px; padding:9px 11px; background:var(--panel2); border:1px solid var(--line); border-radius:12px; box-shadow:none}
 .rv-fold>summary{font-size:12px; color:var(--muted); font-weight:700}
 .rv-fold[open]>summary{margin-bottom:6px}
@@ -405,8 +443,8 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-week-table th:first-child,.rv-week-table td:first-child{text-align:left}
 .rv-week-table td{padding:7px 4px; text-align:right; border-bottom:1px solid var(--line); color:var(--ink); font-variant-numeric:tabular-nums}
 .rv-week-table td:first-child{font-weight:700}
-.rv-week-table td.week-good{color:var(--green); font-weight:700}
-.rv-week-table td.week-bad{color:var(--red); font-weight:700}
+.rv-week-table td.week-good{color:var(--good-ink); font-weight:700}
+.rv-week-table td.week-bad{color:var(--danger-ink); font-weight:700}
 .rv-tag-list{display:flex; flex-wrap:wrap; gap:6px}
 .rv-tag{display:inline-flex; align-items:center; gap:4px; padding:6px 9px; border:1px solid var(--line); border-radius:999px; background:var(--panel2); font-size:12px; color:var(--ink); cursor:pointer; user-select:none}
 .rv-tag input{accent-color:var(--brand); width:14px; height:14px; margin:0}
@@ -438,6 +476,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .rv-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rv-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rv-overall{flex-wrap:wrap; overflow-x:visible}
   .rv-summary-state{float:none; display:block; padding-left:20px; margin-top:2px}
 }
 @media(max-width:680px){
@@ -451,6 +490,8 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .rv-body{padding:12px 12px 14px}
   .rv-score{font-size:26px}
   .rv-grid-3{gap:6px}
+  .rv-detail-row{grid-template-columns:50px repeat(4,minmax(0,1fr)); gap:2px}
+  .rv-detail-row input{padding-left:1px; padding-right:1px; font-size:14px}
 }
 
 </style>
@@ -521,7 +562,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
           <div class="rv-section-label">基本结果</div>
           <div class="rv-grid rv-grid-5 rv-grid-results">
             <div class="field"><label for="rvFullDate">日期 <span class="rv-req">*</span></label><input class="rv-date" type="date" id="rvFullDate"></div>
-            <div class="field"><label for="rvFullTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvFullTime" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="整卷用时（分:秒）" data-kp-time="1"></div>
+            <div class="field"><label for="rvFullTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvFullTime" placeholder="分:秒" maxlength="8" autocomplete="off" data-kp-label="整卷用时（分:秒）" data-kp-time="1"></div>
             <div class="field"><label for="rvFullTotal">总题量</label><input class="rv-num rv-locked" type="text" inputmode="numeric" id="rvFullTotal" value="100" readonly tabindex="-1" data-kp-label="整卷总题量"></div>
             <div class="field"><label for="rvFullCorrect">做对 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullCorrect" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷做对题数"></div>
             <div class="field"><label for="rvFullBlank">未做 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullBlank" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷未做题数"></div>
@@ -540,11 +581,11 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
           </div>
           <details class="rv-fold rv-detail-fold"><summary>大模块明细 · 可选，用于周复盘</summary>
             <div class="rv-detail-row rv-detail-head"><span>模块</span><span>用时</span><span>题量</span><span>做对</span><span>未做</span></div>
-            <div class="rv-detail-row"><span>常识应用</span><input class="rv-num" type="text" inputmode="text" id="rvDet0Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="常识应用用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Total" placeholder="30" value="30" maxlength="3" autocomplete="off" data-kp-label="常识应用题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="常识应用做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="常识应用未做" value="0"></div>
-            <div class="rv-detail-row"><span>言语理解</span><input class="rv-num" type="text" inputmode="text" id="rvDet1Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="言语理解用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Total" placeholder="20" value="20" maxlength="3" autocomplete="off" data-kp-label="言语理解题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="言语理解做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="言语理解未做" value="0"></div>
-            <div class="rv-detail-row"><span>数量关系</span><input class="rv-num" type="text" inputmode="text" id="rvDet2Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="数量关系用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Total" placeholder="15" value="15" maxlength="3" autocomplete="off" data-kp-label="数量关系题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="数量关系做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="数量关系未做" value="0"></div>
-            <div class="rv-detail-row"><span>判断推理</span><input class="rv-num" type="text" inputmode="text" id="rvDet3Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="判断推理用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Total" placeholder="25" value="25" maxlength="3" autocomplete="off" data-kp-label="判断推理题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="判断推理做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="判断推理未做" value="0"></div>
-            <div class="rv-detail-row"><span>资料分析</span><input class="rv-num" type="text" inputmode="text" id="rvDet4Time" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="资料分析用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Total" placeholder="10" value="10" maxlength="3" autocomplete="off" data-kp-label="资料分析题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="资料分析做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="资料分析未做" value="0"></div>
+            <div class="rv-detail-row"><span>常识应用</span><input class="rv-num" type="text" inputmode="text" id="rvDet0Time" placeholder="—" maxlength="8" autocomplete="off" data-kp-label="常识应用用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Total" placeholder="30" value="30" maxlength="3" autocomplete="off" data-kp-label="常识应用题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="常识应用做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="常识应用未做" value="0"></div>
+            <div class="rv-detail-row"><span>言语理解</span><input class="rv-num" type="text" inputmode="text" id="rvDet1Time" placeholder="—" maxlength="8" autocomplete="off" data-kp-label="言语理解用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Total" placeholder="20" value="20" maxlength="3" autocomplete="off" data-kp-label="言语理解题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="言语理解做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="言语理解未做" value="0"></div>
+            <div class="rv-detail-row"><span>数量关系</span><input class="rv-num" type="text" inputmode="text" id="rvDet2Time" placeholder="—" maxlength="8" autocomplete="off" data-kp-label="数量关系用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Total" placeholder="15" value="15" maxlength="3" autocomplete="off" data-kp-label="数量关系题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="数量关系做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet2Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="数量关系未做" value="0"></div>
+            <div class="rv-detail-row"><span>判断推理</span><input class="rv-num" type="text" inputmode="text" id="rvDet3Time" placeholder="—" maxlength="8" autocomplete="off" data-kp-label="判断推理用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Total" placeholder="25" value="25" maxlength="3" autocomplete="off" data-kp-label="判断推理题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="判断推理做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet3Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="判断推理未做" value="0"></div>
+            <div class="rv-detail-row"><span>资料分析</span><input class="rv-num" type="text" inputmode="text" id="rvDet4Time" placeholder="—" maxlength="8" autocomplete="off" data-kp-label="资料分析用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Total" placeholder="10" value="10" maxlength="3" autocomplete="off" data-kp-label="资料分析题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="资料分析做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet4Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="资料分析未做" value="0"></div>
             <div class="rv-note">题量和未做已预填，可按本卷修改；不填明细或只填用时都可以。</div>
           </details>
           <div class="rv-preview" id="rvFullPreview"></div>
@@ -560,7 +601,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
         <div class="rv-form" id="rvModuleForm">
           <div class="rv-grid rv-grid-5 rv-grid-module">
             <div class="field"><label for="rvModDate">日期 <span class="rv-req">*</span></label><input class="rv-date" type="date" id="rvModDate"></div>
-            <div class="field"><label for="rvModTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvModTime" placeholder="18:35" maxlength="8" autocomplete="off" data-kp-label="模块用时（分:秒）" data-kp-time="1"></div>
+            <div class="field"><label for="rvModTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvModTime" placeholder="分:秒" maxlength="8" autocomplete="off" data-kp-label="模块用时（分:秒）" data-kp-time="1"></div>
             <div class="field"><label for="rvModName">模块</label><span class="rv-select-wrap"><select class="rv-select" id="rvModName"><option value="">未分类</option><option value="常识应用">常识应用</option><option value="言语理解">言语理解</option><option value="数量关系">数量关系</option><option value="判断推理">判断推理</option><option value="资料分析">资料分析</option></select></span></div>
             <div class="field"><label for="rvModTotal">总题量 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvModTotal" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="模块总题量"></div>
             <div class="field"><label for="rvModCorrect">做对 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvModCorrect" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="模块做对题数"></div>
@@ -603,9 +644,9 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
         <details class="rv-fold"><summary>判定口径与初始基线</summary><div class="rv-rules" id="rvRules"></div></details>
       </section>
 
-      <div class="keypad" id="rvKeypad" hidden aria-label="复盘卡页面数字键盘">
-        <div class="kp-head"><span id="rvKpLabel">正在填写：整卷做对题数</span><strong class="kp-value" id="rvKpValue">—</strong></div>
-        <div class="kp-tip">主屏幕里用下面的数字键盘输入（不会弹系统键盘）</div>
+      <div class="keypad keypad-dock" id="rvKeypad" hidden aria-label="复盘卡页面数字键盘">
+        <div class="kp-head"><span id="rvKpLabel">正在填写：整卷做对题数</span></div>
+        <div class="kp-tip">点数字键输入，完成后收起</div>
         <div class="kp-grid">
           <button type="button" class="kp-key" data-rkey="1">1</button><button type="button" class="kp-key" data-rkey="2">2</button><button type="button" class="kp-key" data-rkey="3">3</button>
           <button type="button" class="kp-key" data-rkey="4">4</button><button type="button" class="kp-key" data-rkey="5">5</button><button type="button" class="kp-key" data-rkey="6">6</button>
@@ -1123,6 +1164,7 @@ if ("serviceWorker" in navigator) {
     return decimalOf(s);
   }
   const fmtDuration = min => { if(min==null||!Number.isFinite(min)) return "—"; const sec=Math.round(min*60),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60; if(!h&&!s) return m+"分钟"; if(h) return h+"小时"+(m?m+"分":"")+(s?s+"秒":""); return (m?m+"分":"")+s+"秒"; };
+  const fmtTimeInput = min => { if(min==null||!Number.isFinite(min)) return ""; const sec=Math.max(0,Math.round(min*60)),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60,p=n=>String(n).padStart(2,"0"); return h?`${h}:${p(m)}:${p(s)}`:`${m}:${p(s)}`; };
   const asNum = v => (typeof v === "number" && Number.isFinite(v) && v >= 0) ? v : null;
   const pad2 = n => String(n).padStart(2,"0");
   const localDate = (d=new Date()) => `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
@@ -1234,9 +1276,40 @@ if ("serviceWorker" in navigator) {
   let rvAnn = new Map();
   let rvLastReport = null;
   let rvReportCache = new Map();
+  let rvEditingFullId = null;
 
   function sortRecords(list){
     return list.slice().sort((a,b)=> a.date < b.date ? -1 : a.date > b.date ? 1 : ((a.createdAt||0)-(b.createdAt||0)) || String(a.id).localeCompare(String(b.id)));
+  }
+  // 五类明细齐备时，核对它们能否共同解释整卷合计；不一致就不拿它做模块结论或“丢分最多”。
+  function moduleDetailAudit(rec){
+    const details=Array.isArray(rec.moduleDetails)?rec.moduleDetails:[], completeAll=details.length===SETTINGS.modules.length, issues=[];
+    const withCorrect=details.filter(d=>d.correct!=null), withTime=details.filter(d=>d.time!=null);
+    if(completeAll){
+      const sumTotal=details.reduce((a,d)=>a+(d.total||0),0);
+      if(sumTotal!==rec.total) issues.push(`大模块明细里的「题量」合计为 ${sumTotal} 题，整卷的「总题量」填的是 ${rec.total} 题，两边相差 ${Math.abs(sumTotal-rec.total)} 题`);
+      if(withCorrect.length===details.length){
+        const sumCorrect=withCorrect.reduce((a,d)=>a+d.correct,0);
+        if(sumCorrect!==rec.correct) issues.push(`大模块明细里的「做对」合计为 ${sumCorrect} 题，整卷的「做对」填的是 ${rec.correct} 题，两边相差 ${Math.abs(sumCorrect-rec.correct)} 题`);
+        if(details.every(d=>d.blank!=null)){
+          const sumBlank=details.reduce((a,d)=>a+d.blank,0);
+          if(sumBlank!==rec.blank) issues.push(`大模块明细里的「未做」合计为 ${sumBlank} 题，整卷的「未做」填的是 ${rec.blank} 题，两边相差 ${Math.abs(sumBlank-rec.blank)} 题`);
+        }
+      }
+      if(withTime.length===details.length && rec.time!=null){
+        const sumTime=withTime.reduce((a,d)=>a+d.time,0);
+        if(Math.abs(sumTime-rec.time)>0.02) issues.push(`大模块明细里的「用时」合计为 ${fmtDuration(sumTime)}，整卷的「用时」填的是 ${fmtDuration(rec.time)}，两边相差 ${fmtDuration(Math.abs(sumTime-rec.time))}`);
+      }
+    }
+    return {details,completeAll,issues,usable:details.length>0&&issues.length===0,lossUsable:completeAll&&withCorrect.length===details.length&&issues.length===0,withCorrectCount:withCorrect.length};
+  }
+  function moduleDetailIssueTitle(audit){
+    const issues=audit.issues||[];
+    if(issues.some(x=>x.includes("「题量」合计"))) return "整卷题型题量与大模块明细合计不一致";
+    if(issues.some(x=>x.includes("「做对」合计"))) return "整卷做对题数与大模块明细合计不一致";
+    if(issues.some(x=>x.includes("「未做」合计"))) return "整卷未做题数与大模块明细合计不一致";
+    if(issues.some(x=>x.includes("「用时」合计"))) return "整卷用时与大模块明细合计不一致";
+    return "";
   }
 
   /* ---------- 公式：只有事实字段在算 ---------- */
@@ -1255,8 +1328,9 @@ if ("serviceWorker" in navigator) {
       if(rec.dataDone == null) missing.push("资料完成题数");
       if(rec.mathDone == null) missing.push("数学运算完成题数");
     }
-    const eligible = missing.length === 0;
-    return {actual,wrong,score,rawWeighted,maxWeighted,answerRate,quantityRate,missing,eligible,hasJudge:rec.judgeTotal>0,hasMulti:rec.multiTotal>0};
+    const detailIssues = moduleDetailAudit(rec).issues;
+    const eligible = missing.length === 0 && detailIssues.length === 0;
+    return {actual,wrong,score,rawWeighted,maxWeighted,answerRate,quantityRate,missing,detailIssues,eligible,hasJudge:rec.judgeTotal>0,hasMulti:rec.multiTotal>0};
   }
 
   function evaluateFull(rec, calc, target){
@@ -1391,11 +1465,21 @@ if ("serviceWorker" in navigator) {
   function aggregateReviewConclusion(insights,passed){
     const lowAcc=insights.filter(x=>x.accOK===false), slow=insights.filter(x=>x.timeOK===false);
     const knownAcc=insights.filter(x=>x.accOK!=null), knownTime=insights.filter(x=>x.timeOK!=null);
-    if(lowAcc.length&&slow.length) return `整体看，这次“做不对”和“做不快”同时存在：${lowAcc.length}个模块正确率没达标，${slow.length}个模块超时。先补准确率，再练限时和取舍。`;
-    if(lowAcc.length) return `整体看，这次时间基本够用，主要问题是准确率：${lowAcc.length}个模块没做对。先对照解析补概念、审题和计算。`;
+    const scope=insights.length<5?`已填明细的${insights.length}个模块中，`:`已填明细里，`;
+    const lowNames=lowAcc.map(x=>x.m.name).join("、"), slowNames=slow.map(x=>x.m.name).join("、");
+    if(lowAcc.length&&slow.length){
+      if(passed) return `整体看，这次已经达标；但${scope}有${lowAcc.length}个模块正确率未达目标（${lowNames}）、${slow.length}个模块用时超预算（${slowNames}），属于达标后的优化项。先补准确率，再练限时和取舍。`;
+      return `整体看，这次“做不对”和“做不快”同时存在：${lowAcc.length}个模块正确率没达标（${lowNames}），${slow.length}个模块超时（${slowNames}）。先补准确率，再练限时和取舍。`;
+    }
+    if(lowAcc.length){
+      if(passed) return `这次已经达标${knownTime.length===insights.length?"，时间也够用":""}；不过${scope}有${lowAcc.length}个模块正确率还低于目标：${lowNames}。这属于达标后的提升项，先对照解析补概念、审题和计算。`;
+      return `整体看，这次时间基本够用，主要问题是准确率：${lowNames}这${lowAcc.length}个模块没做对。先对照解析补概念、审题和计算。`;
+    }
     if(slow.length){
-      if(knownAcc.length&&knownAcc.length===insights.length) return `整体看，正确率表现可以，主要问题是速度：${slow.length}个模块超时。接下来练限时和果断跳题。`;
-      return `整体看，主要问题是时间：${slow.length}个模块超时。${knownAcc.length?"部分模块的正确率还没填，先别急着下准确率结论；":"这次没填做对，准确率还不能下结论；"}先练限时。`;
+      const accKnown=knownAcc.length===insights.length, accOK=accKnown?(insights.length<5?`已填明细的${insights.length}个模块正确率都达标`:"正确率整体表现可以"):"";
+      if(passed) return accKnown?`这次已经达标，${accOK}；但${scope}有${slow.length}个模块用时超预算：${slowNames}。这属于效率提升项，接下来练限时和果断跳题。`:`这次已经达标；${scope}有${slow.length}个模块用时超预算：${slowNames}。${knownAcc.length?"部分模块没填做对，准确率暂不下结论；":"做对没填，准确率暂不下结论；"}先练限时和果断跳题。`;
+      if(accKnown) return `整体看，${accOK}，主要问题是速度：${slowNames}这${slow.length}个模块超时。接下来练限时和果断跳题。`;
+      return `整体看，主要问题是时间：${slowNames}这${slow.length}个模块超时。${knownAcc.length?"部分模块的正确率还没填，先别急着下准确率结论；":"这次没填做对，准确率还不能下结论；"}先练限时。`;
     }
     const missingAcc=insights.length-knownAcc.length, missingTime=insights.length-knownTime.length;
     if(missingAcc||missingTime){
@@ -1454,8 +1538,17 @@ if ("serviceWorker" in navigator) {
       const rec=(targetId&&sorted.find(r=>r.id===targetId))||sorted[sorted.length-1], c=computeFull(rec), head=`最近整卷：${esc(rec.date)} ｜ 用时 ${fmtDuration(rec.time)}/${SETTINGS.full.timeLimit}分钟`;
       const warnNote=rec.warnings && rec.warnings.length ? `<div class="rv-note">保存时人工确认过：${rec.warnings.map(esc).join("；")}</div>` : "";
       const recIndex=sorted.findIndex(r=>r.id===rec.id);
-      let prevReport=null; for(let pi=recIndex-1;pi>=0;pi--){ const pr=rvReportCache.get(sorted[pi].id); if(pr&&pr.overall!=="incomplete"){prevReport=pr;break;} }
-      if(!c.eligible){
+      let prevReport=null; for(let pi=recIndex-1;pi>=0;pi--){ const pr=rvReportCache.get(sorted[pi].id); if(pr&&!pr.needsFix&&pr.overall!=="incomplete"){prevReport=pr;break;} }
+      const detailAudit=moduleDetailAudit(rec);
+      if(detailAudit.issues.length){
+        const issueTitle=moduleDetailIssueTitle(detailAudit), issueDetail=detailAudit.issues.join("；");
+        rvLastReport={recordId:rec.id,capturedAt:Date.now(),needsFix:true,issueTitle,issueDetail,issueLines:detailAudit.issues.slice(),overall:"needsFix",conclusion:`${issueTitle}。请核对并修改本卷；核对前暂不生成判定、结论和复盘内容。`};
+        html=`<div class="rv-verdict pending rv-verdict-audit">
+          <div class="rv-verdict-head"><span>最近整卷：${esc(rec.date)}</span><span>待核对</span></div>
+          <div class="rv-data-warning"><b>${esc(issueTitle)}</b><div class="rv-audit-detail">${detailAudit.issues.map(x=>`<div class="rv-audit-line">• ${esc(x)}</div>`).join("")}</div><div class="rv-audit-action">请点“修改本卷”核对并保存；保存前暂不生成判定、结论和复盘内容。</div></div>
+          <div class="rv-verdict-actions"><button type="button" class="rv-btn rv-btn-small rv-edit" data-rv-edit="full" data-id="${esc(rec.id)}">修改本卷</button></div>
+        </div>`;
+      } else if(!c.eligible){
         rvLastReport={recordId:rec.id,capturedAt:Date.now(),score:c.score,target:rvState.target,overall:"incomplete",topHint:"",lossModule:"",lossPoints:null,focusModule:"",conclusion:`信息不足，未参与阶段：缺少${c.missing.join("、")}。`,time:rec.time,blank:rec.blank,correct:rec.correct};
         html=`<div class="rv-verdict neutral"><div class="rv-verdict-head"><span>${head}</span></div><div class="rv-score-row"><span class="rv-score">折算分 ${fmtScore(c.score)}</span></div><div class="rv-metrics">作答正确率 <b>${pct(c.answerRate)}</b> ｜ 题量正确率 <b>${pct(c.quantityRate)}</b> ｜ 实际作答 <b>${c.actual}</b></div><div class="rv-overall">${badge("neutral","信息不足 · 不参与阶段")}</div><div class="rv-callout"><strong>缺少：</strong>${c.missing.map(esc).join("、")}。补填后才参与阶段。</div>${warnNote}</div>`;
       } else {
@@ -1502,11 +1595,11 @@ if ("serviceWorker" in navigator) {
           gains.sort((a,b)=>b.gain-a.gain||b.tie-a.tie);
           const top=rootIssues[0]||gains[0]||(!ann.scoreOK?{key:"accuracy",hint:"先把正确率提上来，少做错"}:null);
           const topHint=top?top.hint:"";
-          const lossInfo=moduleLossBreakdown(rec,c), worstLoss=lossInfo.losses[0]||null;
+          const lossInfo=detailAudit.lossUsable?moduleLossBreakdown(rec,c):{losses:[]}, worstLoss=lossInfo.losses[0]||null;
           const lossHint=worstLoss?`丢分最多：${worstLoss.name} · 约${fmtScore(worstLoss.pts)}分`:"";
           const scoreGap=ann.target-c.score;
           let conclusion="",detailHtml="";
-          const insights=moduleReviewInsights(rec,ann.target), badIns=insights.filter(x=>x.isBad).sort((a,b)=>b.severity-a.severity), goodIns=insights.filter(x=>!x.isBad);
+          const insights=detailAudit.usable?moduleReviewInsights(rec,ann.target):[], badIns=insights.filter(x=>x.isBad).sort((a,b)=>b.severity-a.severity), goodIns=insights.filter(x=>!x.isBad);
           const strongest=goodIns.find(x=>x.type==="strong")||goodIns[0]||null;
           let focus=null;
           if(top&&top.key==="time") focus=insights.filter(x=>x.timeOver>0).sort((a,b)=>b.timeOver-a.timeOver)[0]||null;
@@ -1568,6 +1661,7 @@ if ("serviceWorker" in navigator) {
             <div class="rv-metrics">答对 <b>${rec.correct}</b> 题 ｜ 做错 <b>${c.wrong}</b> 题 ｜ 未做 <b>${rec.blank}</b> 题</div>
             <div class="rv-conclusion"><span class="rv-conclusion-label">复盘结论：</span>${recurrenceText?`<strong class="rv-repeat">${esc(recurrenceText)}</strong>`:""}<span class="rv-conclusion-text">${esc(conclusion)}</span></div>
             <details class="rv-review-fold"><summary>详细复盘 · 点开看各模块</summary>${detailHtml}</details>
+            <div class="rv-verdict-actions"><button type="button" class="rv-btn rv-btn-small rv-edit" data-rv-edit="full" data-id="${esc(rec.id)}">修改本卷</button></div>
             ${auto}${warnNote}
           </div>`;
         }
@@ -1689,14 +1783,14 @@ if ("serviceWorker" in navigator) {
   }
 
   function renderTrend(){
-    const formal=sortRecords(rvFull).filter(r=>computeFull(r).eligible), n=formal.length;
+    const allFull=sortRecords(rvFull), pendingCount=allFull.filter(r=>moduleDetailAudit(r).issues.length).length, formal=allFull.filter(r=>computeFull(r).eligible), n=formal.length;
     let html=`<div class="rv-trend-grid">
       <div class="rv-stat"><span class="k">当前阶段</span><span class="v brand">${esc(stageName(rvState.stage))}${rvState.achieved?" · 已达成":""}</span></div>
       <div class="rv-stat"><span class="k">阶段线 / 连续达标</span><span class="v">${rvState.target}分 · ${Math.min(rvState.streak,3)}/3</span></div>
       <div class="rv-stat"><span class="k">离目标85分</span><span class="v">${n?gapText(computeFull(formal[n-1]).score):"—"}</span></div>
     </div>`;
     if(!n){
-      html+=`<div class="rv-note">还没有完整有效的整卷。样本少于3次只展示原始记录，不标“稳定”或“退步”。</div>`;
+      html+=pendingCount?`<div class="rv-note">有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前暂不计入阶段、均值和走势。</div>`:`<div class="rv-note">还没有完整有效的整卷。样本少于3次只展示原始记录，不标“稳定”或“退步”。</div>`;
     } else {
       const recent=formal.slice(-5), cs=recent.map(computeFull), m=recent.length, last=recent[m-1], lastCalc=cs[m-1];
       const meanScore=avg(cs.map(x=>x.score)), meanTime=avg(recent.map(r=>r.time)), meanBlank=avg(recent.map(r=>r.blank));
@@ -1710,6 +1804,7 @@ if ("serviceWorker" in navigator) {
       </div>
       <div class="rv-sequence">${recent.map((r,i)=>`<span class="rv-sequence-step">${i?'<i aria-hidden="true">→</i>':''}<span class="rv-sequence-chip${i===m-1?' latest':''}">${esc(r.date.slice(5))} <b>${fmtScore(cs[i].score)}</b></span></span>`).join('')}</div>`;
     }
+    if(n&&pendingCount) html+=`<div class="rv-data-warning">另有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前暂不计入阶段、均值和走势。</div>`;
     $r("rvTrendBody").innerHTML=html;
 
     // 模块训练趋势只保留一张三列表：最近3次正确率、配速达标率；口径折叠。
@@ -1735,11 +1830,12 @@ if ("serviceWorker" in navigator) {
     const full=sortRecords(rvFull).reverse();
     const reports=rvReportCache;
     $r("rvFullHistory").innerHTML=full.length?full.map(rec=>{
-      const rep=reports.get(rec.id), del=`<button type="button" class="rv-del" data-rv-del="full" data-id="${esc(rec.id)}" aria-label="删除这条整卷记录">✕</button>`;
-      if(!rep) return `<div class="rv-history-card"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span>${del}</div><div class="rv-history-legacy">这条记录暂时无法生成复盘。</div></div>`;
+      const rep=reports.get(rec.id), del=`<button type="button" class="rv-del" data-rv-del="full" data-id="${esc(rec.id)}" aria-label="删除这条整卷记录">✕</button>`, edit=`<button type="button" class="rv-edit" data-rv-edit="full" data-id="${esc(rec.id)}" aria-label="修改这条整卷记录">修改</button>`, actions=`<span class="rv-history-actions">${edit}${del}</span>`;
+      if(!rep) return `<div class="rv-history-card"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span>${actions}</div><div class="rv-history-legacy">这条记录暂时无法生成复盘。</div></div>`;
+      if(rep.needsFix){const issueLines=(rep.issueLines&&rep.issueLines.length?rep.issueLines:[rep.issueDetail]).filter(Boolean).map(x=>`<div class="rv-audit-line">• ${esc(x)}</div>`).join("");return `<div class="rv-history-card rv-history-pending"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge warn">待核对</span>${actions}</div><div class="rv-data-warning"><b>${esc(rep.issueTitle||"整卷与大模块明细合计不一致")}</b><div class="rv-audit-detail">${issueLines}</div><div class="rv-audit-action">请点“修改”核对并保存；保存前暂不生成判定、结论和复盘。</div></div></div>`;}
       const map={pass:["good","达标✅"],partial:["warn","部分达标⚠️"],fail:["bad","不达标❌"],incomplete:["neutral","信息不足"]}, st=map[rep.overall]||["neutral",rep.overall];
       const nums=[]; if(rep.correct!=null) nums.push(`答对 ${rep.correct} 题`); if(rep.blank!=null) nums.push(`未做 ${rep.blank} 题`); if(rep.time!=null) nums.push(`用时 ${fmtDuration(rep.time)}`);
-      return `<div class="rv-history-card"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge ${st[0]}">${st[1]}</span><span class="rv-history-score">折算 ${fmtScore(rep.score)} 分${rep.target!=null?` · 当时目标 ${rep.target} 分`:""}</span>${del}</div>${rep.topHint?`<div class="rv-history-focus"><b>当时主攻：</b>${esc(rep.topHint)}</div>`:""}${rep.lossModule?`<div class="rv-history-focus"><b>丢分最多：</b>${esc(rep.lossModule)} · 约${fmtScore(rep.lossPoints)}分</div>`:""}<details class="rv-history-review"><summary>看当时复盘</summary><div class="rv-history-review-text">${esc(rep.conclusion)}</div>${rep.focusModule?`<div class="rv-history-small">下次只盯：${esc(rep.focusModule)}</div>`:""}${nums.length?`<div class="rv-history-small">当时关键数字：${nums.join(" ｜ ")}</div>`:""}</details></div>`;
+      return `<div class="rv-history-card"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge ${st[0]}">${st[1]}</span><span class="rv-history-score">折算 ${fmtScore(rep.score)} 分${rep.target!=null?` · 当时目标 ${rep.target} 分`:""}</span>${actions}</div>${rep.topHint?`<div class="rv-history-focus"><b>当时主攻：</b>${esc(rep.topHint)}</div>`:""}${rep.lossModule?`<div class="rv-history-focus"><b>丢分最多：</b>${esc(rep.lossModule)} · 约${fmtScore(rep.lossPoints)}分</div>`:""}<details class="rv-history-review"><summary>看当时复盘</summary><div class="rv-history-review-text">${esc(rep.conclusion)}</div>${rep.focusModule?`<div class="rv-history-small">下次只盯：${esc(rep.focusModule)}</div>`:""}${nums.length?`<div class="rv-history-small">当时关键数字：${nums.join(" ｜ ")}</div>`:""}</details></div>`;
     }).join(""):'<div class="rv-note">暂无整卷历史。</div>';
     const mods=sortRecords(rvModules).reverse();
     $r("rvModuleHistory").innerHTML=mods.length?mods.map(rec=>{
@@ -1766,7 +1862,7 @@ if ("serviceWorker" in navigator) {
        <b>自动阶段：</b>基础阶段小目标65→70→75，每个连续3次达标自动升一档；75分连续3次达标自动进入“稳定80训练”，稳定80连续3次≥80进入“冲85”，冲85连续3次≥85标为已达成。非基础阶段连续2次掉线，或一次未做>15／资料整块放弃，自动回退上一阶段。<br>
        <b>模块训练：</b>只保留五大模块：常识应用、言语理解、数量关系、判断推理、资料分析。正确率＝做对÷实际总题量；按每题配速：本次允许用时＝实际题量×（考场用时÷整卷题量），实际配速≤目标配速算配速达标。五模块标准：${esc(moduleRules)}。模块名留空＝未分类，也判配速：按整卷平均90÷100＝0.90分钟/题，正确率只展示。冲85阶段比较档案85正确率目标，其余阶段用80目标；模块不触发阶段。<br>
        <b>数据：</b>整卷/模块用复盘本地键保存并随新版JSON导出；番茄钟仍用原键。顶部统计、连续学习天数、正确率曲线现在由新版整卷＋模块记录自动派生，旧版遗留快速记录作为历史一并计入。阶段状态由复盘记录自动派生，删除或导入后自动重算。<br>
-       <b>大模块明细与周复盘：</b>整卷里的“大模块明细”完全可选，不参与整卷判定和阶段。题量、未做已按标准预填且可改；只填用时或不填都可以。五个大模块的做对全填时，总做对自动等于五项之和；单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35），也兼容直接填分钟数；周复盘固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在周复盘里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多、要盯的模块、结论）。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
+        <b>大模块明细与周复盘：</b>整卷里的“大模块明细”完全可选，只填部分有把握的模块也可以；明细本身不改变分数权重。题量、未做已按标准预填且可改。五个大模块的做对全填时，总做对自动等于五项之和。只要大模块明细里至少填了一个有效用时，整卷用时就直接等于已填模块用时之和并锁定；五个都填时是整卷总用时，只填部分时会标明“按已填X/5个模块合计”并在保存前提示确认，全部清空后才恢复手填。五个大模块都填了明细时，题量、做对、未做、用时各自合计必须与整卷对应数值一致，否则不保存。旧记录或新记录若整卷题型题量与大模块明细合计不一致（或其他对应合计不一致），只显示“整卷题型题量与大模块明细合计不一致”等待核对项，暂不生成判定、结论、模块卡、丢分最多，也不计入阶段、趋势、顶部统计和周复盘；在“整卷复盘档案”点“修改”纠正并保存后，最近整卷、趋势和阶段会一起重算恢复。单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35）或时:分:秒，也兼容直接填分钟数；周复盘固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在周复盘里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多、要盯的模块、结论）。结论会直接点名哪些模块正确率未达目标、哪些模块用时超预算，历史“看当时复盘”不展开详细卡片也能知道具体模块。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
   }
 
   /* ---------- 顶部统计/曲线：现在由新版整卷＋模块记录自动派生（旧快速记录只作历史并入） ---------- */
@@ -1783,7 +1879,7 @@ if ("serviceWorker" in navigator) {
         for(const e of day.entries){ const total=Number(e.total), rate=Number(e.rate); if(Number.isFinite(total)&&total>0&&Number.isFinite(rate)) add(date,total,total*rate/100); }
       }
     }
-    for(const rec of rvFull){ const c=computeFull(rec); if(c.actual>0) add(rec.date,c.actual,rec.correct); } // 整卷按实际作答计入“做了多少题”
+    for(const rec of rvFull){ const c=computeFull(rec); if(c.eligible&&c.actual>0) add(rec.date,c.actual,rec.correct); } // 待核对的整卷不计入统计/曲线，修改为一致后自动恢复
     for(const rec of rvModules) add(rec.date,rec.total,rec.correct); // 模块总题量含未做/放弃，按实际总题量计
     return map;
   }
@@ -1843,17 +1939,20 @@ if ("serviceWorker" in navigator) {
   function renderWeekly(){
     const body=$r("rvWeeklyBody"); if(!body) return;
     const {recent,total}=currentWeekWindow();
+    const pendingCount=sortRecords(rvFull).filter(r=>moduleDetailAudit(r).issues.length).length;
     let html="";
     if(!recent.length){
-      html='<div class="rv-note">还没有有效整卷。先记完整套卷，每满5套生成一次小复盘。明细未填不会算0，只标样本不足。</div>';
+      html=pendingCount?`<div class="rv-note">有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前暂不计入周复盘。</div>`:'<div class="rv-note">还没有有效整卷。先记完整套卷，每满5套生成一次小复盘。明细未填不会算0，只标样本不足。</div>';
     } else {
       const n=recent.length, scores=recent.map(r=>computeFull(r).score), meanScore=avg(scores), meanTime=avg(recent.map(r=>r.time)), totalBlank=recent.reduce((a,r)=>a+r.blank,0);
+      const detailValid=recent.filter(r=>moduleDetailAudit(r).usable);
       html+=`<div class="rv-note"><strong>${n===5?"最近5套小结":`最近${n}套 · 还差${5-n}套凑满一结`}</strong> ｜ ${esc(recent[0].date)} → ${esc(recent[n-1].date)}</div>`;
       html+=`<div class="rv-trend-grid" style="margin-top:8px"><div class="rv-stat"><span class="k">平均折算分</span><span class="v brand">${fmt(meanScore,2)}分</span></div><div class="rv-stat"><span class="k">平均用时</span><span class="v">${fmtDuration(meanTime)}</span></div><div class="rv-stat"><span class="k">未做合计</span><span class="v">${totalBlank}题</span></div></div>`;
+      if(!detailValid.length) html+=`<div class="rv-note">最近${n}套还没有可汇总的大模块明细，暂不生成模块均值；上方整卷平均分、用时和阶段判定不受影响。</div>`;
       let rows="";
       for(const m of SETTINGS.modules){
         let timeSum=0,timeCount=0,correctSum=0,actualSum=0,blankSum=0,blankCount=0,perfCount=0;
-        for(const rec of recent){
+        for(const rec of detailValid){
           const d=(rec.moduleDetails||[]).find(x=>x.name===m.name); if(!d) continue;
           if(d.time!=null){ timeSum+=d.time; timeCount++; }
           if(d.blank!=null){ blankSum+=d.blank; blankCount++; }
@@ -1864,11 +1963,14 @@ if ("serviceWorker" in navigator) {
         const accCls=acc==null?"":acc+1e-9>=tgtRate?" week-good":acc+1e-9<tgtRate-0.05?" week-bad":"";
         rows+=`<tr><td>${m.name}</td><td>${timeCount?fmtDuration(timeSum/timeCount):"—"}</td><td class="${accCls}">${acc==null?"—":pct(acc,1)}</td><td>${blankCount?blankSum+"题":"—"}</td></tr>`;
       }
-      html+=`<table class="rv-week-table"><thead><tr><th>大模块</th><th>平均用时</th><th>正确率</th><th>未做</th></tr></thead><tbody>${rows}</tbody></table>`;
-      const timeSamples=recent.filter(rec=>(rec.moduleDetails||[]).some(d=>d.time!=null)).length;
-      const accSamples=recent.filter(rec=>(rec.moduleDetails||[]).some(d=>d.correct!=null&&d.blank!=null)).length;
-      const blankSamples=recent.filter(rec=>(rec.moduleDetails||[]).some(d=>d.blank!=null)).length;
-      html+=`<div class="rv-note">按整卷里的大模块明细汇总。用时 ${timeSamples}/${n} 套有数据；正确率 ${accSamples}/${n} 套；未做 ${blankSamples}/${n} 套。正确率＝做对÷实际作答；没填的模块显示“—”，不算0。${timeSamples===0?"<br>记录整卷时展开「大模块明细」，只填有把握的部分即可。":""}</div>`;
+      if(detailValid.length){
+        html+=`<table class="rv-week-table"><thead><tr><th>大模块</th><th>平均用时</th><th>正确率</th><th>未做</th></tr></thead><tbody>${rows}</tbody></table>`;
+        const timeSamples=detailValid.filter(rec=>(rec.moduleDetails||[]).some(d=>d.time!=null)).length;
+        const accSamples=detailValid.filter(rec=>(rec.moduleDetails||[]).some(d=>d.correct!=null&&d.blank!=null)).length;
+        const blankSamples=detailValid.filter(rec=>(rec.moduleDetails||[]).some(d=>d.blank!=null)).length;
+        html+=`<div class="rv-note">按整卷里的大模块明细汇总。用时 ${timeSamples}/${n} 套有数据；正确率 ${accSamples}/${n} 套；未做 ${blankSamples}/${n} 套。正确率＝做对÷实际作答；没填的模块显示“—”，不算0。${timeSamples===0?"<br>记录整卷时展开「大模块明细」，只填有把握的部分即可。":""}</div>`;
+      }
+      if(pendingCount) html+=`<div class="rv-data-warning">另有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前未计入周复盘。</div>`;
     }
     body.innerHTML=html;
     const key=recent.map(r=>r.id).join("|");
@@ -1928,6 +2030,24 @@ if ("serviceWorker" in navigator) {
       if(correct!=null&&j!=null&&m!=null&&correct-j-m>=0) value=String(correct-j-m);
     }
     single.value=value; single.readOnly=true; single.classList.add("rv-auto");
+    const time=$r("rvFullTime"); let timeSum=0, timeCount=0, timeInvalid=false;
+    for(let i=0;i<SETTINGS.modules.length;i++){
+      const raw=$r(`rvDet${i}Time`).value.trim();
+      if(raw==="") continue;
+      timeCount++;
+      const value=parseTimeInput(raw);
+      if(value==null){ timeInvalid=true; break; }
+      timeSum+=value;
+    }
+    if(timeCount>0&&!timeInvalid){
+      time.value=fmtTimeInput(timeSum); time.readOnly=true; time.classList.add("rv-auto");
+      time.title=timeCount===SETTINGS.modules.length?"已由五个大模块的用时自动合计":`已按填写的${timeCount}个大模块用时合计，还有${SETTINGS.modules.length-timeCount}个模块未填用时`;
+      rvTimeWasAuto=true; rvTimeAutoInfo={active:true,count:timeCount,sum:timeSum};
+    } else {
+      if(rvTimeWasAuto) time.value="";
+      rvTimeWasAuto=false; time.readOnly=false; time.classList.remove("rv-auto"); time.title="";
+      rvTimeAutoInfo={active:false,count:timeCount,sum:null,invalid:timeInvalid};
+    }
   }
   function readFullModuleDetails(){
     const items=[],errs=[],hard=[];
@@ -1961,7 +2081,7 @@ if ("serviceWorker" in navigator) {
     $r("rvFullJudge").placeholder=judgeOff?"":`≤${a.jt}`; $r("rvFullMulti").placeholder=multiOff?"":`≤${a.mt}`; $r("rvFullSingle").placeholder=singleOff?"":`≤${a.st}`;
     updateFullPreview();
   }
-  let rvCompletionWasNeeded=false;
+  let rvCompletionWasNeeded=false, rvTimeWasAuto=false, rvTimeAutoInfo={active:false,count:0,sum:null,invalid:false};
   function updateCompletionVisibility(){
     const fold=$r("rvCompletionFold"); if(!fold) return;
     const blank=intOf($r("rvFullBlank").value), need=blank!=null&&blank>0;
@@ -1976,6 +2096,16 @@ if ("serviceWorker" in navigator) {
     updateCompletionVisibility();
     const a=readPaperStructure(), f=SETTINGS.full, w=SETTINGS.weights;
     const total=a.ok?a.jt+a.mt+a.st:null, correct=intOf($r("rvFullCorrect").value), blank=intOf($r("rvFullBlank").value);
+    if(a.ok&&correct!=null&&blank!=null){
+      const detailCheck=readFullModuleDetails(), liveAudit=moduleDetailAudit({moduleDetails:detailCheck.items,total,correct,blank,time:parseTimeInput($r("rvFullTime").value)});
+      if(!detailCheck.errs.length&&!detailCheck.hard.length&&liveAudit.issues.length){
+        const issueTitle=moduleDetailIssueTitle(liveAudit);
+        host.classList.add("rv-preview-invalid");
+        host.innerHTML=`<div class="rv-preview-audit"><b>${esc(issueTitle)}</b>${liveAudit.issues.map(x=>`<div class="rv-audit-line">• ${esc(x)}</div>`).join("")}<div class="rv-audit-action">请先核对并修改上面不一致的数字；修正前不出折算预览、判定和复盘。</div></div>`;
+        return;
+      }
+    }
+    host.classList.remove("rv-preview-invalid");
     const actual=total!=null&&blank!=null?total-blank:null, wrong=actual!=null&&correct!=null?actual-correct:null;
     const answered=actual!=null&&correct!=null&&actual>0?correct/actual*100:null, quantity=total!=null&&correct!=null&&total>0?correct/total*100:null;
     let html=fmtPreviewItem("实际作答",actual!=null&&actual>=0?actual:"—")+fmtPreviewItem("做错",wrong!=null&&wrong>=0?wrong:"—");
@@ -1984,6 +2114,10 @@ if ("serviceWorker" in navigator) {
     const raw=(j!=null&&m!=null&&s!=null)?j*w.judge+m*w.multi+s*w.single:null, max=a.ok?a.jt*w.judge+a.mt*w.multi+a.st*w.single:null;
     const score=raw!=null&&max>0?raw/max*100:null;
     html+=fmtPreviewItem("折算分",score!=null?fmtScore(score):"—");
+    if(rvTimeAutoInfo.active&&rvTimeAutoInfo.count<SETTINGS.modules.length){
+      const timeSource=`已填 ${rvTimeAutoInfo.count}/${SETTINGS.modules.length} 个模块，用时自动合计 ${fmtTimeInput(rvTimeAutoInfo.sum)}；还有 ${SETTINGS.modules.length-rvTimeAutoInfo.count} 个模块未填用时`;
+      html+=fmtPreviewItem("用时来源",timeSource);
+    }
     host.innerHTML=html+fmtPreviewItem("作答正确率",pct(answered))+fmtPreviewItem("题量正确率",pct(quantity));
   }
   function updateModulePreview(){
@@ -2016,10 +2150,47 @@ if ("serviceWorker" in navigator) {
     $r("rvFullDate").value=localDate();
     for(const id of ["rvFullCorrect","rvFullBlank","rvFullTime","rvFullJudge","rvFullMulti","rvFullSingle","rvFullDataDone","rvFullMathDone"]) $r(id).value="";
     SETTINGS.modules.forEach((m,i)=>{ $r(`rvDet${i}Total`).value=String(m.total); $r(`rvDet${i}Correct`).value=""; $r(`rvDet${i}Blank`).value="0"; $r(`rvDet${i}Time`).value=""; });
+    rvTimeWasAuto=false;
+    rvTimeAutoInfo={active:false,count:0,sum:null,invalid:false};
     updateStructureUI();
   }
   function resetModuleForm(){
     $r("rvModDate").value=localDate(); $r("rvModName").value=""; for(const id of ["rvModTotal","rvModCorrect","rvModTime"]) $r(id).value=""; updateModulePreview();
+  }
+  function updateFullFormMode(){
+    $r("rvSaveFull").textContent=rvEditingFullId?"保存修改":"保存并判定";
+    $r("rvClearFull").textContent=rvEditingFullId?"取消修改":"清空重填";
+  }
+  function editFullRecord(id){
+    const rec=rvFull.find(r=>r.id===id); if(!rec) return;
+    closeRvKeypad(); hideMsg("rvFullMsg");
+    rvEditingFullId=id;
+    resetFullForm(); updateFullFormMode();
+    $r("rvFullJudgeTotal").value=String(rec.judgeTotal); $r("rvFullMultiTotal").value=String(rec.multiTotal); $r("rvFullSingleTotal").value=String(rec.singleTotal);
+    $r("rvFullDate").value=rec.date; $r("rvFullBlank").value=String(rec.blank); $r("rvFullTime").value=fmtTimeInput(rec.time); $r("rvFullCorrect").value=String(rec.correct);
+    $r("rvFullJudge").value=rec.judgeTotal>0&&rec.judgeCorrect!=null?String(rec.judgeCorrect):"";
+    $r("rvFullMulti").value=rec.multiTotal>0&&rec.multiCorrect!=null?String(rec.multiCorrect):"";
+    $r("rvFullDataDone").value=rec.dataDone!=null?String(rec.dataDone):""; $r("rvFullMathDone").value=rec.mathDone!=null?String(rec.mathDone):"";
+    SETTINGS.modules.forEach((m,i)=>{
+      const d=(rec.moduleDetails||[]).find(x=>x.name===m.name);
+      $r(`rvDet${i}Total`).value=String(d?d.total:m.total);
+      $r(`rvDet${i}Correct`).value=d&&d.correct!=null?String(d.correct):"";
+      $r(`rvDet${i}Blank`).value=String(d&&d.blank!=null?d.blank:0);
+      $r(`rvDet${i}Time`).value=d&&d.time!=null?fmtTimeInput(d.time):"";
+    });
+    rvTimeWasAuto=false;
+    updateStructureUI();
+    $r("rvFullForm").querySelector(".rv-detail-fold").open=(rec.moduleDetails||[]).length>0;
+    if(rec.blank>0) $r("rvCompletionFold").open=true;
+    updateFullPreview();
+    switchTab("full");
+    showMsg("rvFullMsg",`正在修改 ${rec.date} 的整卷。保存修改后，最近整卷、趋势、阶段和周复盘会一起重算。`,"info");
+    const form=$r("rvFullForm"); if(form&&form.scrollIntoView) requestAnimationFrame(()=>form.scrollIntoView({block:"start",behavior:"smooth"}));
+  }
+  function clearFullFormAction(){
+    closeRvKeypad(); hideMsg("rvFullMsg");
+    if(rvEditingFullId){ rvEditingFullId=null; updateFullFormMode(); resetFullForm(); showMsg("rvFullMsg","已取消修改，原记录没有变化。","info"); }
+    else resetFullForm();
   }
 
   function saveFull(){
@@ -2056,20 +2227,30 @@ if ("serviceWorker" in navigator) {
     if(dataDone!=null&&dataDone>total) hard.push("资料完成题数不能大于总题量");
     if(mathDone!=null&&mathDone>f.mathTotal) hard.push(`数学运算部分共${f.mathTotal}题，完成题数不能大于${f.mathTotal}`);
     if(hard.length){ showMsg("rvFullMsg","没有保存："+hard.join("；")+"。"); return; }
+    const detailAudit=moduleDetailAudit({moduleDetails:detailResult.items,total,correct,blank,time});
+    if(detailAudit.issues.length){ showMsg("rvFullMsg","没有保存："+detailAudit.issues.join("；")+"。请把两边改成一致后再保存；也可以只填写部分大模块，留空其余项。"); return; }
     const sumCorrect=(judge||0)+(multi||0)+(single||0);
     if(sumCorrect!==correct) warnings.push(`判断＋多选＋单选正确数＝${sumCorrect}，与做对${correct}不一致`);
     if(a.jt>0&&judge>a.jt) warnings.push(`判断正确${judge}>判断题量${a.jt}`);
     if(a.mt>0&&multi>a.mt) warnings.push(`多选正确${multi}>多选题量${a.mt}`);
     if(a.st>0&&single>a.st) warnings.push(`单选正确${single}>单选题量${a.st}`);
+    const timeDetailCount=detailResult.items.filter(d=>d.time!=null).length;
+    if(timeDetailCount>0&&timeDetailCount<SETTINGS.modules.length) warnings.push(`大模块明细只填了${timeDetailCount}/${SETTINGS.modules.length}个模块的用时；整卷用时按已填模块自动合计为${fmtDuration(time)}`);
     if(warnings.length){
       const ok=window.confirm(`请核对，数据不一致：\n• ${warnings.join("\n• ")}\n\n确认这些数字无误并仍要保存吗？`);
       if(!ok){ showMsg("rvFullMsg","已取消保存，请先核对上面的数字。","info"); return; }
     }
-    const rec={id:newId("full"),kind:"full",date,createdAt:Date.now(),total,correct,blank,time,judgeTotal:a.jt,multiTotal:a.mt,singleTotal:a.st,judgeCorrect:judge,multiCorrect:multi,singleCorrect:single,dataDone,mathDone,moduleDetails:detailResult.items,warnings};
-    rvFull.push(rec); if(!writeJSON(KEY_FULL,rvFull)){ rvFull.pop(); showMsg("rvFullMsg","本机保存失败，请检查浏览器存储空间。"); return; }
-    resetFullForm(); renderReviewUI();
-    showMsg("rvFullMsg",warnings.length?"已保存整卷（含人工确认项），本次判定已更新。":"已保存整卷，本次判定已更新。","info");
-    if(typeof toast==="function") toast("已保存整卷，判定已更新");
+    const original=rvEditingFullId?rvFull.find(r=>r.id===rvEditingFullId):null;
+    const rec={id:original?original.id:newId("full"),kind:"full",date,createdAt:original?original.createdAt:Date.now(),total,correct,blank,time,judgeTotal:a.jt,multiTotal:a.mt,singleTotal:a.st,judgeCorrect:judge,multiCorrect:multi,singleCorrect:single,dataDone,mathDone,moduleDetails:detailResult.items,warnings};
+    if(original){
+      const idx=rvFull.findIndex(r=>r.id===original.id), old=rvFull[idx]; rvFull[idx]=rec;
+      if(!writeJSON(KEY_FULL,rvFull)){ rvFull[idx]=old; showMsg("rvFullMsg","本机保存失败，请检查浏览器存储空间。"); return; }
+    } else {
+      rvFull.push(rec); if(!writeJSON(KEY_FULL,rvFull)){ rvFull.pop(); showMsg("rvFullMsg","本机保存失败，请检查浏览器存储空间。"); return; }
+    }
+    rvEditingFullId=null; updateFullFormMode(); resetFullForm(); renderReviewUI();
+    showMsg("rvFullMsg",original?(warnings.length?"已保存修改（含人工确认项），最近整卷、趋势和周复盘已更新。":"已保存修改，最近整卷、趋势和周复盘已更新。"):(warnings.length?"已保存整卷（含人工确认项），本次判定已更新。":"已保存整卷，本次判定已更新。"),"info");
+    if(typeof toast==="function") toast(original?"修改已保存，复盘已更新":"已保存整卷，判定已更新");
     const verdict=$r("rvLatestVerdict"); if(verdict&&verdict.scrollIntoView) setTimeout(()=>verdict.scrollIntoView({block:"nearest",behavior:"smooth"}),120);
   }
 
@@ -2102,26 +2283,40 @@ if ("serviceWorker" in navigator) {
   function rvPadMeta(inp){ return {label:inp.dataset.kpLabel||"数字", decimal:inp.dataset.kpDecimal==="1", time:inp.dataset.kpTime==="1"}; }
   function updateRvKeypad(){
     if(!rvPadInput||!rvKp) return;
-    const meta=rvPadMeta(rvPadInput); $r("rvKpLabel").textContent="正在填写："+meta.label; $r("rvKpValue").textContent=rvPadInput.value||"—";
+    const meta=rvPadMeta(rvPadInput); $r("rvKpLabel").textContent="正在填写："+meta.label;
     const dot=rvKp.querySelector('[data-rkey="."]'); if(dot){ dot.disabled=!(meta.decimal||meta.time); dot.textContent=meta.time?":":"."; dot.setAttribute("aria-label",meta.time?"冒号":"小数点"); }
+  }
+  function fitRvKeypadDock(){
+    if(!rvKp||rvKp.hidden) return;
+    document.documentElement.style.setProperty("--keypad-dock-height",Math.ceil(rvKp.getBoundingClientRect().height)+"px");
+  }
+  function revealRvPadInput(){
+    if(!rvPadInput||rvKp.hidden) return;
+    const kpH=rvKp.getBoundingClientRect().height, topGap=10, bottomEdge=window.innerHeight-kpH-12;
+    const r=rvPadInput.getBoundingClientRect();
+    if(r.top<topGap||r.bottom>bottomEdge-8){
+      const targetY=topGap+(bottomEdge-topGap)/2;
+      window.scrollBy({top:(r.top+r.height/2)-targetY,behavior:"smooth"});
+    }
   }
   function openRvKeypad(inp){
     if(!USE_PAGE_KEYPAD||!rvKp||!inp) return;
     if(inp.id==="rvFullTotal"||inp.classList.contains("rv-auto")) return;
     if(typeof closeKeypad==="function") closeKeypad();
     if(rvPadInput!==inp) rvPadReplace=true;
-    rvPadInput=inp; const pane=inp.closest(".rv-pane"), host=pane?pane.querySelector(".rv-kp-host"):null; if(host&&rvKp.parentNode!==host) host.appendChild(rvKp);
-    rvKp.hidden=false; updateRvKeypad();
-    setTimeout(()=>{ if(rvPadInput===inp&&!rvKp.hidden) rvKp.scrollIntoView({block:"nearest",behavior:"smooth"}); },80);
+    rvPadInput=inp;
+    if(rvKp.parentNode!==document.body) document.body.appendChild(rvKp);
+    rvKp.hidden=false; document.documentElement.classList.add("keypad-dock-open"); updateRvKeypad(); fitRvKeypadDock();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(rvPadInput===inp&&!rvKp.hidden) revealRvPadInput(); }));
   }
-  function closeRvKeypad(){ if(!rvKp) return; rvKp.hidden=true; if(rvPadInput) rvPadInput.blur(); rvPadInput=null; rvPadReplace=true; }
+  function closeRvKeypad(){ if(!rvKp) return; rvKp.hidden=true; document.documentElement.classList.remove("keypad-dock-open"); document.documentElement.style.removeProperty("--keypad-dock-height"); if(rvPadInput) rvPadInput.blur(); rvPadInput=null; rvPadReplace=true; }
   window.closeRvKeypad=closeRvKeypad;
   function pressRvKey(key){
     if(!rvPadInput) return;
     if(key==="done"){ closeRvKeypad(); return; }
     if(key==="next"){
       const pane=rvPadInput.closest(".rv-pane");
-      const inputs=[...pane.querySelectorAll(".rv-num")].filter(i=>i.id!=="rvFullTotal" && !i.classList.contains("rv-auto") && !i.closest("[hidden]") && i.offsetParent!==null);
+      const inputs=[...pane.querySelectorAll(".rv-num")].filter(i=>i.id!=="rvFullTotal" && !i.classList.contains("rv-auto") && !i.closest("[hidden]") && !i.closest("details:not([open])") && i.getClientRects().length>0);
       const i=inputs.indexOf(rvPadInput); if(inputs.length) inputs[(i+1)%inputs.length].focus(); return;
     }
     const meta=rvPadMeta(rvPadInput);
@@ -2174,15 +2369,17 @@ if ("serviceWorker" in navigator) {
   function initReview(){
     writeJSON(KEY_SETTINGS,SETTINGS);
     writeJSON(KEY_FULL,rvFull); writeJSON(KEY_MODULE,rvModules); writeJSON(KEY_WEEKLY,rvWeeklies);
-    resetFullForm(); resetModuleForm(); hideMsg("rvFullMsg"); hideMsg("rvModMsg");
+    resetFullForm(); resetModuleForm(); updateFullFormMode(); hideMsg("rvFullMsg"); hideMsg("rvModMsg");
     document.querySelectorAll("[data-rv-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.rvTab)));
     const review=$r("reviewCard");
     review.addEventListener("toggle",()=>{ if(!review.open) closeRvKeypad(); });
     review.addEventListener("click",e=>{
+      const editBtn=e.target.closest("[data-rv-edit='full']"); if(editBtn){ editFullRecord(editBtn.dataset.id); return; }
       const del=e.target.closest("[data-rv-del]"); if(!del) return;
       const kind=del.dataset.rvDel, id=del.dataset.id;
       if(!window.confirm("确定删除这条记录吗？删除后连续达标、阶段和趋势会重新计算。")) return;
       closeRvKeypad();
+      if(kind==="full"&&rvEditingFullId===id){ rvEditingFullId=null; updateFullFormMode(); resetFullForm(); }
       if(kind==="full"){ rvFull=rvFull.filter(r=>r.id!==id); writeJSON(KEY_FULL,rvFull); }
       else if(kind==="module"){ rvModules=rvModules.filter(r=>r.id!==id); writeJSON(KEY_MODULE,rvModules); }
       else if(kind==="weekly"){ rvWeeklies=rvWeeklies.filter(w=>w.id!==id); writeJSON(KEY_WEEKLY,rvWeeklies); }
@@ -2201,6 +2398,8 @@ if ("serviceWorker" in navigator) {
         if(inp.closest("#rvFullForm")) updateFullPreview(); else updateModulePreview();
       });
     });
+    $r("rvFullForm").addEventListener("input",()=>hideMsg("rvFullMsg"));
+    $r("rvFullForm").addEventListener("change",()=>hideMsg("rvFullMsg"));
     for(const id of ["rvFullTotal","rvFullCorrect","rvFullBlank","rvFullTime","rvFullJudge","rvFullMulti","rvFullSingle","rvFullDataDone","rvFullMathDone"]) $r(id).addEventListener("input",updateFullPreview);
     for(const id of ["rvFullJudgeTotal","rvFullMultiTotal","rvFullSingleTotal"]) $r(id).addEventListener("input",updateStructureUI);
     $r("rvModName").addEventListener("change",updateModulePreview);
@@ -2208,9 +2407,11 @@ if ("serviceWorker" in navigator) {
       if(!USE_PAGE_KEYPAD) return;
       inp.readOnly=true; inp.setAttribute("inputmode","none"); inp.addEventListener("focus",()=>openRvKeypad(inp));
     });
+    window.addEventListener("resize",()=>{ if(rvKp.hidden) return; fitRvKeypadDock(); if(rvPadInput) requestAnimationFrame(revealRvPadInput); });
+    rvKp.addEventListener("mousedown",e=>{ if(e.target.closest("button[data-rkey]")) e.preventDefault(); });
     rvKp.addEventListener("click",e=>{ const b=e.target.closest("button[data-rkey]"); if(b&&!b.disabled) pressRvKey(b.dataset.rkey); });
     $r("rvSaveFull").addEventListener("click",saveFull);
-    $r("rvClearFull").addEventListener("click",()=>{ closeRvKeypad(); resetFullForm(); hideMsg("rvFullMsg"); });
+    $r("rvClearFull").addEventListener("click",clearFullFormAction);
     $r("rvSaveModule").addEventListener("click",saveModule);
     $r("rvClearModule").addEventListener("click",()=>{ closeRvKeypad(); resetModuleForm(); hideMsg("rvModMsg"); });
     $r("rvSaveWeekly").addEventListener("click",saveWeekly);
@@ -2221,7 +2422,7 @@ if ("serviceWorker" in navigator) {
       if(target.id==="rvWeekNote"){ e.preventDefault(); saveWeekly(); return; }
       const form=target.closest(".rv-form"); if(!form||target.type==="checkbox") return;
       e.preventDefault();
-      const fields=[...form.querySelectorAll("input,select")].filter(x=>!x.disabled&&x.offsetParent!==null&&x.id!=="rvFullTotal"&&!x.classList.contains("rv-auto")&&x.type!=="checkbox"&&x.type!=="hidden");
+      const fields=[...form.querySelectorAll("input,select")].filter(x=>!x.disabled&&x.getClientRects().length>0&&!x.closest("details:not([open])")&&x.id!=="rvFullTotal"&&!x.classList.contains("rv-auto")&&x.type!=="checkbox"&&x.type!=="hidden");
       const i=fields.indexOf(target);
       if(i>=0&&i<fields.length-1){ fields[i+1].focus(); return; }
       if(form.id==="rvFullForm") saveFull(); else if(form.id==="rvModuleForm") saveModule();
