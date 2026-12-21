@@ -375,6 +375,16 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
 .rv-audit-detail{margin-top:4px}
 .rv-audit-line{line-height:1.7}
 .rv-audit-action{margin-top:6px; color:var(--ink); font-size:12px; line-height:1.6}
+.rv-goal-check{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; margin-top:9px; padding:8px 10px; border:1px solid var(--line); border-left:3px solid var(--muted); border-radius:10px; background:var(--panel); color:var(--ink); font-size:12px; line-height:1.55}
+.rv-goal-check.good{border-color:var(--good-line); border-left-color:var(--good-ink); background:var(--good-bg)}
+.rv-goal-check.warn{border-color:var(--warn-line); border-left-color:var(--warn-ink); background:var(--warn-bg)}
+.rv-goal-label{font-weight:700; color:var(--ink)}
+.rv-goal-target{font-weight:700; color:var(--ink)}
+.rv-goal-arrow{color:var(--muted)}
+.rv-goal-result{font-weight:800; color:var(--muted)}
+.rv-goal-check.good .rv-goal-result{color:var(--good-ink)}
+.rv-goal-check.warn .rv-goal-result{color:var(--warn-ink)}
+.rv-goal-actual{color:var(--ink)}
 .rv-preview.rv-preview-invalid{display:block; background:var(--warn-bg); border-left-color:var(--warn-ink); color:var(--ink); line-height:1.6}
 .rv-preview.rv-preview-invalid .rv-preview-audit b{display:block; color:var(--warn-ink); font-size:12px; font-weight:700}
 .rv-preview.rv-preview-invalid .rv-audit-line{font-size:12px}
@@ -1627,6 +1637,33 @@ window.addEventListener("resize", ()=>{
     $r("rvStatus").innerHTML=cells.map(([k,v,brand])=>`<div class="rv-status-item"><span class="k">${k}</span><strong class="v${brand?" brand":""}">${v}</strong></div>`).join("");
   }
 
+  function buildNextGoal(rec,calc,ann,topKey){
+    const f=SETTINGS.full, key=topKey||"";
+    if(ann.overall==="pass") return {type:"pass",text:`继续保持整套达标（按下一套当时的阶段线与过程硬条件）`};
+    if(key==="time") return {type:"time",text:`总用时≤${f.timeLimit}分钟`};
+    if(key==="blank") return {type:"blank",text:`未做≤${f.maxBlank}题`};
+    if(key==="data") return {type:"data",text:`资料完成≥${f.minDataDone}题`};
+    if(key==="multi") return {type:"multi",text:`本套有多选时：多选正确≥${ann.multiNeed}题`};
+    if(key==="math") return {type:"math",text:`数学运算完成≥${f.minMathDone}题`};
+    return {type:"accuracy",text:`折算分达到本套阶段线 ${ann.target} 分`,target:ann.target};
+  }
+  function verifyGoal(goal,rec,calc,ann){
+    if(!goal) return null;
+    const result=(status,statusLabel,detail)=>({text:goal.text,status,statusLabel,detail});
+    if(goal.type==="pass") return ann.overall==="pass"?result("met","已达成",`本次继续保持整套达标（折算分${fmtScore(calc.score)}分）`):result("miss","未达成",`本次综合判定${ann.overall==="partial"?"部分达标":"不达标"}（折算分${fmtScore(calc.score)}分）`);
+    if(goal.type==="time") return ann.timeOK?result("met","已达成",`本次用时${fmtDuration(rec.time)}`):result("miss","未达成",`本次用时${fmtDuration(rec.time)}，超${fmtDuration(rec.time-SETTINGS.full.timeLimit)}`);
+    if(goal.type==="blank") return ann.blankOK?result("met","已达成",`本次未做${rec.blank}题`):result("miss","未达成",`本次未做${rec.blank}题（上限${SETTINGS.full.maxBlank}题）`);
+    if(goal.type==="data"){ if(rec.blank===0) return result("na","不适用","本套未做0题，无需资料完成保底"); return ann.dataOK?result("met","已达成",`本次资料完成${rec.dataDone}题`):result("miss","未达成",`本次资料完成${rec.dataDone==null?"—":rec.dataDone}题（目标≥${SETTINGS.full.minDataDone}题）`); }
+    if(goal.type==="multi"){ if(!ann.multiApplicable) return result("na","不适用","本套没有多选题"); return ann.multiOK?result("met","已达成",`本次多选正确${rec.multiCorrect}题`):result("miss","未达成",`本次多选正确${rec.multiCorrect}题（目标≥${ann.multiNeed}题）`); }
+    if(goal.type==="math"){ if(rec.blank===0) return result("na","不适用","本套未做0题，未触发数学运算保底"); return ann.mathOK?result("met","已达成",`本次数学运算完成${rec.mathDone}题`):result("miss","未达成",`本次数学运算完成${rec.mathDone}题（目标≥${SETTINGS.full.minMathDone}题）`); }
+    const pass=calc.score+1e-9>=goal.target;
+    return pass?result("met","已达成",`本次折算分${fmtScore(calc.score)}分`):result("miss","未达成",`本次折算分${fmtScore(calc.score)}分（目标≥${goal.target}分）`);
+  }
+  function goalCheckHtml(g){
+    if(!g) return "";
+    const cls=g.status==="met"?"good":g.status==="miss"?"warn":"neutral";
+    return `<div class="rv-goal-check ${cls}" role="status"><span class="rv-goal-label">上次目标</span><span class="rv-goal-target">${esc(g.text)}</span><span class="rv-goal-arrow" aria-hidden="true">→</span><strong class="rv-goal-result">${esc(g.statusLabel)}</strong><span class="rv-goal-actual">${esc(g.detail)}</span></div>`;
+  }
   function renderLatestVerdict(targetId){
     const host=$r("rvLatestVerdict");
     const sorted=sortRecords(rvFull);
@@ -1647,7 +1684,7 @@ window.addEventListener("resize", ()=>{
           <div class="rv-verdict-actions"><button type="button" class="rv-btn rv-btn-small rv-edit" data-rv-edit="full" data-id="${esc(rec.id)}">修改本卷</button></div>
         </div>`;
       } else if(!c.eligible){
-        rvLastReport={recordId:rec.id,capturedAt:Date.now(),score:c.score,target:rvState.target,overall:"incomplete",topHint:"",lossModule:"",lossPoints:null,focusModule:"",conclusion:`信息不足，未参与阶段：缺少${c.missing.join("、")}。`,time:rec.time,blank:rec.blank,correct:rec.correct};
+        rvLastReport={recordId:rec.id,capturedAt:Date.now(),score:c.score,target:rvState.target,overall:"incomplete",topHint:"",lossModule:"",lossPoints:null,focusModule:"",conclusion:`信息不足，未参与阶段：缺少${c.missing.join("、")}。`,time:rec.time,blank:rec.blank,correct:rec.correct,goalCheck:null,nextGoal:null};
         html=`<div class="rv-verdict neutral"><div class="rv-verdict-head"><span>${head}</span></div><div class="rv-score-row"><span class="rv-score">折算分 ${fmtScore(c.score)}</span></div><div class="rv-metrics">作答正确率 <b>${pct(c.answerRate)}</b> ｜ 题量正确率 <b>${pct(c.quantityRate)}</b> ｜ 实际作答 <b>${c.actual}</b></div><div class="rv-overall">${badge("neutral","信息不足 · 不参与阶段")}</div><div class="rv-callout"><strong>缺少：</strong>${c.missing.map(esc).join("、")}。补填后才参与阶段。</div>${warnNote}</div>`;
       } else {
         const ann=rvAnn.get(rec.id);
@@ -1751,12 +1788,15 @@ window.addEventListener("resize", ()=>{
             if(unmet.length) lines.push("下次把「大模块明细」里的做对和用时填上，才能定位到具体模块。");
             detailHtml=`<div class="rv-review-notes">${lines.map(x=>`<div class="rv-review-note">• ${esc(x)}</div>`).join("")}</div>`;
           }
-          rvLastReport={recordId:rec.id,capturedAt:Date.now(),score:c.score,target:ann.target,overall:ann.overall,topHint,lossModule:worstLoss?worstLoss.name:"",lossPoints:worstLoss&&lossInfo.pointReliable?worstLoss.pts:null,lossCount:worstLoss?worstLoss.missed:null,focusModule:focus?focus.m.name:"",topKey:top?top.key:"",focusType:focus?focus.type:"",recurrenceText,baseConclusion:conclusion,conclusion:recurrenceText+conclusion,time:rec.time,blank:rec.blank,correct:rec.correct};
+          const goalCheck=prevReport&&prevReport.nextGoal?verifyGoal(prevReport.nextGoal,rec,c,ann):null;
+          const nextGoal=buildNextGoal(rec,c,ann,top?top.key:"");
+          rvLastReport={recordId:rec.id,capturedAt:Date.now(),score:c.score,target:ann.target,overall:ann.overall,topHint,lossModule:worstLoss?worstLoss.name:"",lossPoints:worstLoss&&lossInfo.pointReliable?worstLoss.pts:null,lossCount:worstLoss?worstLoss.missed:null,focusModule:focus?focus.m.name:"",topKey:top?top.key:"",focusType:focus?focus.type:"",recurrenceText,baseConclusion:conclusion,conclusion:recurrenceText+conclusion,time:rec.time,blank:rec.blank,correct:rec.correct,goalCheck,nextGoal};
           html=`<div class="rv-verdict ${overallClass}">
             <div class="rv-verdict-head"><span>${head}</span><span>判定线 ${ann.target}分</span></div>
             <div class="rv-score-row"><span class="rv-score">折算分 ${fmtScore(c.score)}</span></div>
             <div class="rv-overall">${badge(overallStatus,overallBadge)}${!ann.scoreOK?badge(overallStatus,`离目标还差 ${fmtScore(ann.target-c.score)} 分`):""}${topHint?badge(overallStatus,topHint):""}${lossHint?badge(overallStatus==="good"?"warn":overallStatus,lossHint):""}</div>
             <div class="rv-metrics">答对 <b>${rec.correct}</b> 题 ｜ 做错 <b>${c.wrong}</b> 题 ｜ 未做 <b>${rec.blank}</b> 题</div>
+            ${goalCheckHtml(goalCheck)}
             <div class="rv-conclusion"><span class="rv-conclusion-label">复盘结论：</span>${recurrenceText?`<strong class="rv-repeat">${esc(recurrenceText)}</strong>`:""}<span class="rv-conclusion-text">${esc(conclusion)}</span></div>
             <details class="rv-review-fold"><summary>详细复盘 · 点开看各模块</summary>${detailHtml}</details>
             <div class="rv-verdict-actions"><button type="button" class="rv-btn rv-btn-small rv-edit" data-rv-edit="full" data-id="${esc(rec.id)}">修改本卷</button></div>
@@ -1934,7 +1974,7 @@ window.addEventListener("resize", ()=>{
       if(rep.needsFix){const issueLines=(rep.issueLines&&rep.issueLines.length?rep.issueLines:[rep.issueDetail]).filter(Boolean).map(x=>`<div class="rv-audit-line">• ${esc(x)}</div>`).join("");return `<div class="rv-history-card rv-history-pending"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge warn">待核对</span>${actions}</div><div class="rv-data-warning"><b>${esc(rep.issueTitle||"整卷与大模块明细合计不一致")}</b><div class="rv-audit-detail">${issueLines}</div><div class="rv-audit-action">请点“修改”核对并保存；保存前暂不生成判定、结论和复盘。</div></div></div>`;}
       const map={pass:["good","达标✅"],partial:["warn","部分达标⚠️"],fail:["bad","不达标❌"],incomplete:["neutral","信息不足"]}, st=map[rep.overall]||["neutral",rep.overall];
       const nums=[]; if(rep.correct!=null) nums.push(`答对 ${rep.correct} 题`); if(rep.blank!=null) nums.push(`未做 ${rep.blank} 题`); if(rep.time!=null) nums.push(`用时 ${fmtDuration(rep.time)}`);
-      return `<div class="rv-history-card"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge ${st[0]}">${st[1]}</span><span class="rv-history-score">折算 ${fmtScore(rep.score)} 分${rep.target!=null?` · 当时目标 ${rep.target} 分`:""}</span>${actions}</div>${rep.topHint?`<div class="rv-history-focus"><b>当时主攻：</b>${esc(rep.topHint)}</div>`:""}${rep.lossModule?`<div class="rv-history-focus"><b>${rep.lossPoints!=null?"丢分最多":"错题最多"}：</b>${esc(rep.lossModule)} ${rep.lossPoints!=null?`· 约${fmtScore(rep.lossPoints)}分`:`· ${rep.lossCount}题`}</div>`:""}<details class="rv-history-review"><summary>看当时复盘</summary><div class="rv-history-review-text">${esc(rep.conclusion)}</div>${rep.focusModule?`<div class="rv-history-small">下次只盯：${esc(rep.focusModule)}</div>`:""}${nums.length?`<div class="rv-history-small">当时关键数字：${nums.join(" ｜ ")}</div>`:""}</details></div>`;
+      return `<div class="rv-history-card"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge ${st[0]}">${st[1]}</span><span class="rv-history-score">折算 ${fmtScore(rep.score)} 分${rep.target!=null?` · 当时目标 ${rep.target} 分`:""}</span>${actions}</div>${rep.topHint?`<div class="rv-history-focus"><b>当时主攻：</b>${esc(rep.topHint)}</div>`:""}${rep.lossModule?`<div class="rv-history-focus"><b>${rep.lossPoints!=null?"丢分最多":"错题最多"}：</b>${esc(rep.lossModule)} ${rep.lossPoints!=null?`· 约${fmtScore(rep.lossPoints)}分`:`· ${rep.lossCount}题`}</div>`:""}<details class="rv-history-review"><summary>看当时复盘</summary><div class="rv-history-review-text">${esc(rep.conclusion)}</div>${rep.goalCheck?`<div class="rv-history-small"><b>上次目标验证：</b>${esc(rep.goalCheck.text)} → ${esc(rep.goalCheck.statusLabel)}（${esc(rep.goalCheck.detail)}）</div>`:""}${rep.nextGoal?`<div class="rv-history-small"><b>当时给下一套定的目标：</b>${esc(rep.nextGoal.text)}</div>`:""}${rep.focusModule?`<div class="rv-history-small">下次只盯：${esc(rep.focusModule)}</div>`:""}${nums.length?`<div class="rv-history-small">当时关键数字：${nums.join(" ｜ ")}</div>`:""}</details></div>`;
     }).join(""):'<div class="rv-note">暂无整卷历史。</div>';
     const mods=sortRecords(rvModules).reverse();
     $r("rvModuleHistory").innerHTML=mods.length?mods.map(rec=>{
@@ -1961,7 +2001,7 @@ window.addEventListener("resize", ()=>{
        <b>自动阶段：</b>基础阶段小目标65→70→75，每个连续3次达标自动升一档；75分连续3次达标自动进入“稳定80训练”，稳定80连续3次≥80进入“冲85”，冲85连续3次≥85标为已达成。非基础阶段连续2次未达当前阶段线，或一次未做>15／资料整块放弃，自动回退上一阶段。<br>
        <b>模块训练：</b>只保留五大模块：常识应用、言语理解、数量关系、判断推理、资料分析。正确率＝做对÷实际总题量；按每题配速：本次允许用时＝实际题量×（考场用时÷整卷题量），实际配速≤目标配速算配速达标。五模块标准：${esc(moduleRules)}。模块名留空＝未分类，也判配速：按整卷平均90÷100＝0.90分钟/题，正确率只展示。模块目标是“用标准卷交接目标题数÷标准题量”换算出的固定正确率基准：80档（常识83.3%、言语85%、数量66.7%、判断80%、资料80%），85档（90%、85%、80%、92%、90%）。即使你按本卷实际模块题量填写明细，也沿用这同一组正确率基准，不按实际题量重算目标题数。每条模块训练记录保存当时的80/85档目标，历史按当时的档位判定；旧记录没有字段的按80档处理。模块不触发阶段。<br>
        <b>数据：</b>整卷/模块用复盘本地键保存并随新版JSON导出；番茄钟仍用原键。顶部统计、连续学习天数、正确率曲线现在由新版整卷＋模块记录自动派生，旧版遗留快速记录作为历史一并计入。阶段状态由复盘记录自动派生，删除或导入后自动重算。<br>
-        <b>大模块明细与5套小结：</b>整卷里的“大模块明细”完全可选，只填部分有把握的模块也可以；明细本身不改变分数权重。题量、未做已按标准预填且可改。五个大模块的做对全填时，总做对自动等于五项之和。只有五个大模块的用时都填写有效时，整卷用时才自动等于五项之和并锁定；只填部分时只提示“明细已填X/5，尚不能代替整卷用时”，绝不把部分和当成整卷用时，整卷用时仍需手填；全部清空后才恢复手填。修改旧记录如自动合计与原先手填不同，预览和保存前都会明确提示将如何改变判定。五个大模块都填了明细时，题量、做对、未做、用时各自合计必须与整卷对应数值一致，否则不保存。旧记录或新记录若整卷题型题量与大模块明细合计不一致（或其他对应合计不一致），只显示“整卷题型题量与大模块明细合计不一致”等待核对项，暂不生成判定、结论、模块卡、丢分最多，也不计入阶段、趋势、顶部统计和5套小结；在“整卷复盘档案”点“修改”纠正并保存后，最近整卷、趋势和阶段会一起重算恢复。单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35）或时:分:秒，也支持整数分钟（如18）；不接受小数点分钟，输入18.35会按18:35理解；5套小结固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在5套小结里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多或错题最多、要盯的模块、结论）。结论会直接点名哪些模块正确率未达目标、哪些模块用时超预算，历史“看当时复盘”不展开详细卡片也能知道具体模块。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
+        <b>大模块明细与5套小结：</b>整卷里的“大模块明细”完全可选，只填部分有把握的模块也可以；明细本身不改变分数权重。题量、未做已按标准预填且可改。五个大模块的做对全填时，总做对自动等于五项之和。只有五个大模块的用时都填写有效时，整卷用时才自动等于五项之和并锁定；只填部分时只提示“明细已填X/5，尚不能代替整卷用时”，绝不把部分和当成整卷用时，整卷用时仍需手填；全部清空后才恢复手填。修改旧记录如自动合计与原先手填不同，预览和保存前都会明确提示将如何改变判定。五个大模块都填了明细时，题量、做对、未做、用时各自合计必须与整卷对应数值一致，否则不保存。旧记录或新记录若整卷题型题量与大模块明细合计不一致（或其他对应合计不一致），只显示“整卷题型题量与大模块明细合计不一致”等待核对项，暂不生成判定、结论、模块卡、丢分最多，也不计入阶段、趋势、顶部统计和5套小结；在“整卷复盘档案”点“修改”纠正并保存后，最近整卷、趋势和阶段会一起重算恢复。单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35）或时:分:秒，也支持整数分钟（如18）；不接受小数点分钟，输入18.35会按18:35理解；5套小结固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在5套小结里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>上次目标验证：</b>每套有效整卷复盘后，系统自动为下一套定一个可检查的目标：整套达标时是“继续保持整套达标”；否则按本轮第一优先项定“总用时≤90分钟／未做≤10题／资料完成≥8题／多选正确≥7题／数学运算完成≥6题／折算分达到本套阶段线”。下次录入有效整卷后，最近判定卡直接显示“上次目标→已达成/未达成/不适用”，并给出本次实际值；目标验证只反馈上一轮行动，不改变本次达标、阶段或趋势。缺失类型数据的旧记录会跳过；不把待核对或信息不足的整卷当“本次验证”。历史“看当时复盘”同时保留该套给下一套定的目标与它收到的上次验证。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多或错题最多、要盯的模块、结论）。结论会直接点名哪些模块正确率未达目标、哪些模块用时超预算，历史“看当时复盘”不展开详细卡片也能知道具体模块。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
   }
 
   /* ---------- 顶部统计/曲线：现在由新版整卷＋模块记录自动派生（旧快速记录只作历史并入） ---------- */
