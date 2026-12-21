@@ -159,6 +159,7 @@ button{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
 .chart svg{width:100%; height:auto; display:block; overflow:visible}
 .grid-line{stroke:var(--line); stroke-width:1}
 .tline{stroke:var(--amber); stroke-width:1.4; stroke-dasharray:5 4; opacity:.85}
+.tlabel{fill:var(--amber); font-size:11px; font-weight:700}
 .area{fill:url(#areaGrad)}
 .path{fill:none; stroke:url(#lineGrad); stroke-width:2.6; stroke-linejoin:round; stroke-linecap:round}
 .dot{fill:var(--panel); stroke:var(--brand); stroke-width:2}
@@ -530,12 +531,12 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
       <div class="ic">📈</div><div class="num b" id="s-rate">--</div><div class="lbl" id="s-rate-label">近 7 天正确率 ⇄</div>
     </div>
     <div class="stat"><div class="ic">🔥</div><div class="num g" id="s-streak">0</div><div class="lbl">连续学习天数</div></div>
-    <div class="stat"><div class="ic">📚</div><div class="num a" id="s-totalq">0</div><div class="lbl">总做题数</div></div>
-    <div class="stat"><div class="ic">✍️</div><div class="num r" id="s-q">0</div><div class="lbl">今日总题数</div></div>
+    <div class="stat"><div class="ic">📚</div><div class="num a" id="s-totalq">0</div><div class="lbl">累计题量</div></div>
+    <div class="stat"><div class="ic">✍️</div><div class="num r" id="s-q">0</div><div class="lbl">今日题量</div></div>
   </div>
 
   <div class="panel">
-    <h3><span class="k"></span>正确率曲线（这是你每天打开它的理由）</h3>
+    <h3><span class="k"></span>折算分曲线（虚线=当前阶段目标）</h3>
     <div class="chart" id="chart"></div>
   </div>
 
@@ -546,7 +547,7 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
       <div class="rv-tabs" role="tablist" aria-label="复盘内容">
         <button type="button" class="rv-tab active" data-rv-tab="full" role="tab" aria-selected="true">整卷判定</button>
         <button type="button" class="rv-tab" data-rv-tab="module" role="tab" aria-selected="false">模块训练</button>
-        <button type="button" class="rv-tab" data-rv-tab="weekly" role="tab" aria-selected="false">周复盘</button>
+        <button type="button" class="rv-tab" data-rv-tab="weekly" role="tab" aria-selected="false">5套小结</button>
         <button type="button" class="rv-tab" data-rv-tab="trend" role="tab" aria-selected="false">趋势与阶段</button>
       </div>
 
@@ -561,7 +562,7 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
           </div>
           <div class="rv-section-label">基本结果</div>
           <div class="rv-grid rv-grid-5 rv-grid-results">
-            <div class="field"><label for="rvFullDate">日期 <span class="rv-req">*</span></label><input class="rv-date" type="date" id="rvFullDate"></div>
+            <div class="field"><label for="rvFullDate">考试日期 <span class="rv-req">*</span></label><input class="rv-date" type="text" id="rvFullDate" readonly aria-label="考试日期（首次录入时自动确定）" title="这套卷子第一次录入时的日期；之后修改内容不会改变这个日期"></div>
             <div class="field"><label for="rvFullTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvFullTime" placeholder="分:秒" maxlength="8" autocomplete="off" data-kp-label="整卷用时（分:秒）" data-kp-time="1"></div>
             <div class="field"><label for="rvFullTotal">总题量</label><input class="rv-num rv-locked" type="text" inputmode="numeric" id="rvFullTotal" value="100" readonly tabindex="-1" data-kp-label="整卷总题量"></div>
             <div class="field"><label for="rvFullCorrect">做对 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullCorrect" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷做对题数"></div>
@@ -579,7 +580,7 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
             <div class="field" id="rvMultiCorrectField"><label for="rvFullMulti">多选正确 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullMulti" placeholder="≤10" maxlength="3" autocomplete="off" data-kp-label="多选正确数"></div>
             <div class="field" id="rvSingleCorrectField"><label for="rvFullSingle" title="自动算出，不用填">单选正确（自动）</label><input class="rv-num rv-auto" type="text" inputmode="numeric" id="rvFullSingle" placeholder="自动" readonly tabindex="-1" autocomplete="off" data-kp-label="单选正确数"></div>
           </div>
-          <details class="rv-fold rv-detail-fold"><summary>大模块明细 · 可选，用于周复盘</summary>
+          <details class="rv-fold rv-detail-fold"><summary>大模块明细 · 可选，用于5套小结</summary>
             <div class="rv-detail-row rv-detail-head"><span>模块</span><span>用时</span><span>题量</span><span>做对</span><span>未做</span></div>
             <div class="rv-detail-row"><span>常识应用</span><input class="rv-num" type="text" inputmode="text" id="rvDet0Time" placeholder="—" maxlength="8" autocomplete="off" data-kp-label="常识应用用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Total" placeholder="30" value="30" maxlength="3" autocomplete="off" data-kp-label="常识应用题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="常识应用做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet0Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="常识应用未做" value="0"></div>
             <div class="rv-detail-row"><span>言语理解</span><input class="rv-num" type="text" inputmode="text" id="rvDet1Time" placeholder="—" maxlength="8" autocomplete="off" data-kp-label="言语理解用时（分:秒）" data-kp-time="1"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Total" placeholder="20" value="20" maxlength="3" autocomplete="off" data-kp-label="言语理解题量"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Correct" placeholder="对" maxlength="3" autocomplete="off" data-kp-label="言语理解做对"><input class="rv-num" type="text" inputmode="numeric" id="rvDet1Blank" placeholder="未" maxlength="3" autocomplete="off" data-kp-label="言语理解未做" value="0"></div>
@@ -615,9 +616,9 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
       </section>
 
       <section class="rv-pane" id="rvPaneWeekly" data-rv-pane="weekly" role="tabpanel" hidden>
-        <h4 class="rv-h">周复盘 · 每5套一结</h4>
+        <h4 class="rv-h">5套小结 · 每5套一结</h4>
         <div id="rvWeeklyBody"></div>
-        <div class="rv-section-label">这次的主要错因 · 只在周复盘里选</div>
+        <div class="rv-section-label">这次的主要错因 · 只在5套小结里选</div>
         <div class="rv-tag-list" id="rvWeekTags">
           <label class="rv-tag"><input type="checkbox" name="rvWeekTag" value="知识没记住"><span>知识没记住</span></label>
           <label class="rv-tag"><input type="checkbox" name="rvWeekTag" value="概念混淆"><span>概念混淆</span></label>
@@ -629,9 +630,9 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
           <label class="rv-tag"><input type="checkbox" name="rvWeekTag" value="时间不够"><span>时间不够</span></label>
         </div>
         <div class="field" style="margin-top:9px"><label for="rvWeekNote">下次只改一件事 · 可选</label><input type="text" id="rvWeekNote" maxlength="120" placeholder="例如：资料每篇最多4分钟，先做资料再做判断" autocomplete="off"></div>
-        <div class="rv-actions"><button type="button" class="rv-btn rv-primary" id="rvSaveWeekly">保存这次周复盘</button><button type="button" class="rv-btn" id="rvClearWeekly">清空选择</button></div>
+        <div class="rv-actions"><button type="button" class="rv-btn rv-primary" id="rvSaveWeekly">保存这次5套小结</button><button type="button" class="rv-btn" id="rvClearWeekly">清空选择</button></div>
         <div class="rv-msg" id="rvWeekMsg" role="status" hidden></div>
-        <details class="rv-fold"><summary>已保存的周复盘（可删）</summary><div class="rv-history-list" id="rvWeekHistory"></div></details>
+        <details class="rv-fold"><summary>已保存的5套小结（可删）</summary><div class="rv-history-list" id="rvWeekHistory"></div></details>
       </section>
 
       <section class="rv-pane" id="rvPaneTrend" data-rv-pane="trend" role="tabpanel" hidden>
@@ -659,7 +660,7 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
   </details>
 
   <div class="panel">
-    <h3><span class="k"></span>今天唯一动作</h3>
+    <h3><span class="k"></span>专注计时（可选）</h3>
     <button class="timer-btn" id="timer">▶ 开始 25 分钟专注</button>
     <div class="timer-note" id="timer-note"></div>
     <p class="rv-redirect">这里只负责专注计时；做题记录去上方「整卷 / 模块复盘」。</p>
@@ -713,7 +714,16 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
       <button class="sync-btn" id="import">⬆ 导入数据</button>
       <input type="file" id="file" accept=".json" style="display:none">
     </div>
-    <p class="muted" style="font-size:12px;margin-top:9px">电脑导出 .json → 传到手机 → 手机打开本页点「导入」。按日期合并，不会重复。</p>
+    <p class="muted" style="font-size:12px;margin-top:9px">电脑导出 .json → 传到手机 → 手机打开本页点「导入」。导入会按修改时间安全合并：较新版本生效，旧备份不覆盖本机较新内容，已删除记录会单独询问是否恢复。</p>
+    <details style="margin-top:10px">
+      <summary>目标日期与口径（预计日期可修改）</summary>
+      <div class="sync-row" style="margin-top:9px;align-items:end">
+        <div class="field"><label for="targetDateInput">预计考试日期</label><input type="date" id="targetDateInput"></div>
+        <button type="button" class="sync-btn" id="saveTargetDate">保存目标日期</button>
+        <button type="button" class="sync-btn" id="resetTargetDate">恢复默认</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:9px">默认 2027-03-28 是备考预测，不是广东省官方公告日期；正式公告发布后请在这里改成官方日期。题型分值（判断0.75、多选1.5、单选1；90分钟100题）来自历年第三方备考口径，官方公告正文未列此明细，折算分只是估算，不是官方成绩。</p>
+    </details>
   </div>
 
   <footer>数据只存在本机浏览器 localStorage（不联网、不上传） · <a href="../lite/index.html" class="edition-switch" style="color:inherit;font-weight:700;text-decoration:underline">切到精简版</a></footer>
@@ -797,7 +807,14 @@ const TAGLINES = [
   });
 })();
 
-const TARGET = {label:"上半年事业编", date:"2027-03-28"};
+const TARGET_DATE_DEFAULT = "2027-03-28";
+function validTargetDate(s){
+  if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y,m,d]=s.split("-").map(Number), t=new Date(y,m-1,d);
+  return t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d;
+}
+const savedTargetDate = store.get("wb_target_date_v1", "");
+const TARGET = {label:"上半年事业编（预计）", date: validTargetDate(savedTargetDate) ? savedTargetDate : TARGET_DATE_DEFAULT};
 function targetDaysLeft(now){
   const [y,m,d]=TARGET.date.split("-").map(Number);
   const targetDay=Date.UTC(y,m-1,d);
@@ -861,18 +878,16 @@ function renderChart(){
   const pts = ks.map((k,i)=>({ x: xAt(i), y: P + (100-dayRate(k))/100*plotH }));
   const line = pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
   const area = n===1 ? "" : `M ${pts[0].x.toFixed(1)} ${H-P} L ${line.replace(/ /g," L ")} L ${pts[pts.length-1].x.toFixed(1)} ${H-P} Z`;
-  const targetY = P + (100-72)/100*plotH;
   let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="正确率曲线">`;
   svg+=`<defs><linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0"><stop class="stop1" offset="0"/><stop class="stop2" offset="1"/></linearGradient><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop class="stopA" offset="0"/><stop class="stopB" offset="1"/></linearGradient></defs>`;
   svg+=`<line class="grid-line" x1="${P}" y1="${P}" x2="${P}" y2="${H-P}"/>`;
   svg+=`<line class="grid-line" x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}"/>`;
-  svg+=`<line class="tline" x1="${P}" y1="${targetY}" x2="${W-P}" y2="${targetY}"/>`;
   if(area) svg+=`<path class="area" d="${area}"/>`;
   if(pts.length>1) svg+=`<polyline class="path" points="${line}"/>`;
   pts.forEach(p=> svg+=`<circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"/>`);
   svg+=`</svg>`;
   const last=ks[ks.length-1];
-  box.innerHTML=svg+`<div class="chart-cap">最新：<b style="color:var(--brand)">${dayRate(last)}%</b>（${last}）· 虚线=目标 72</div>`;
+  box.innerHTML=svg+`<div class="chart-cap">最新：<b style="color:var(--brand)">${dayRate(last)}%</b>（${last}）· 正确率=做对÷题量（含未做）</div>`;
 }
 
 function renderEntries(){
@@ -1038,16 +1053,37 @@ $("#import").addEventListener("click",()=> $("#file").click());
 $("#file").addEventListener("change",()=>{
   const f = $("#file").files[0]; if(!f) return;
   const reader = new FileReader();
-  reader.onload = ()=>{
+reader.onload = ()=>{
     try{
       const d = JSON.parse(reader.result);
-      if(d.review && window.importReviewData) window.importReviewData(d.review);
-      if(d.records) Object.keys(d.records).forEach(k=>{ records[k]=d.records[k]; });
-      if(d.tomatoes) Object.keys(d.tomatoes).forEach(k=>{ tomatoes[k]=d.tomatoes[k]; });
+      let report=(d.review && window.importReviewData) ? window.importReviewData(d.review) : {added:0,updated:0,keptNewer:0,same:0,skippedDeleted:0,removedByDelete:0,equalConflicts:0,deletedCandidates:[]};
+      if(report.deletedCandidates&&report.deletedCandidates.length){
+        const restore=window.confirm(`导入文件里有 ${report.deletedCandidates.length} 条记录曾在本机删除。\n\n“确定”：恢复这些旧记录。\n“取消”：保持删除，不让旧备份复活它们。`);
+        if(restore){
+          const ids=new Set(report.deletedCandidates.map(x=>x.kind+"|"+x.id)), restored=window.importReviewData(d.review,{restoreIds:ids});
+          report=Object.assign({},report,{added:report.added+restored.added,updated:report.updated+restored.updated,skippedDeleted:report.skippedDeleted-restored.added,deletedCandidates:restored.deletedCandidates});
+        }
+      }
+      let legacyAdded=0, legacyKept=0, legacyUpdated=0;
+      if(d.records && typeof d.records==="object"){
+        const conflicts=Object.keys(d.records).filter(k=>records[k]&&JSON.stringify(records[k])!==JSON.stringify(d.records[k]));
+        const overwrite=conflicts.length>0 && window.confirm(`导入文件里的旧快速记录有 ${conflicts.length} 个日期与本机不同。\n\n“确定”：用导入文件覆盖这些日期的旧快速记录。\n“取消”：保留本机旧记录，只补本机没有的日期。`);
+        Object.keys(d.records).forEach(k=>{
+          if(!records[k]){ records[k]=d.records[k]; legacyAdded++; }
+          else if(overwrite && conflicts.includes(k)){ records[k]=d.records[k]; legacyUpdated++; }
+          else if(conflicts.includes(k)) legacyKept++;
+        });
+      }
+      if(d.tomatoes && typeof d.tomatoes==="object") Object.keys(d.tomatoes).forEach(k=>{ tomatoes[k]=Math.max(Number(tomatoes[k])||0,Number(d.tomatoes[k])||0); });
       store.set("wb3_records", records); store.set("wb3_tomatoes", tomatoes);
       renderStats(); renderChart(); renderEntries(); renderFocus();
       if(window.renderReviewUI) window.renderReviewUI();
-      toast("导入成功，数据已合并");
+      const lines=[`复盘记录：新增 ${report.added} 条，采用导入的较新版本 ${report.updated} 条，保留本机较新 ${report.keptNewer} 条，相同 ${report.same} 条。`];
+      if(report.skippedDeleted||report.removedByDelete) lines.push(`已删除保护：跳过旧备份里的已删除记录 ${report.skippedDeleted} 条，按删除标记移除本机旧副本 ${report.removedByDelete} 条。`);
+      if(report.equalConflicts) lines.push(`有 ${report.equalConflicts} 条修改时间相同但内容不同，已保留本机版本。`);
+      if(legacyAdded||legacyKept||legacyUpdated) lines.push(`旧快速记录：补入 ${legacyAdded} 个日期，保留本机 ${legacyKept} 个，按确认覆盖 ${legacyUpdated} 个。`);
+      window.alert("导入完成，数据已安全合并\n\n"+lines.join("\n"));
+      toast(report.updated||legacyUpdated?"导入完成，已合并较新版本":"导入完成，数据已合并");
     }catch(e){ toast("导入失败：文件不是有效数据"); }
   };
   reader.readAsText(f);
@@ -1072,6 +1108,15 @@ function renderMeta(){
   else phase={cls:"sleep red",msg:"22:30到了：立刻去睡，今天到此为止。"};
   sl.className=phase.cls; sl.textContent=`${clock} · ${phase.msg}`;
 }
+const targetDateInput=document.getElementById("targetDateInput");
+if(targetDateInput) targetDateInput.value=TARGET.date;
+document.getElementById("saveTargetDate").addEventListener("click",()=>{
+  if(!validTargetDate(targetDateInput.value)){ alert("请填写有效的预计考试日期。"); return; }
+  TARGET.date=targetDateInput.value; store.set("wb_target_date_v1",TARGET.date); renderMeta(); scheduleMidnightRender(); toast("目标日期已更新为预计 "+TARGET.date);
+});
+document.getElementById("resetTargetDate").addEventListener("click",()=>{
+  TARGET.date=TARGET_DATE_DEFAULT; targetDateInput.value=TARGET.date; store.set("wb_target_date_v1",TARGET.date); renderMeta(); scheduleMidnightRender(); toast("已恢复默认预计日期 "+TARGET_DATE_DEFAULT);
+});
 
 let midnightTimer=null;
 function scheduleMidnightRender(){
@@ -1115,6 +1160,7 @@ if ("serviceWorker" in navigator) {
   const KEY_SETTINGS = "wb_review_settings_v1";
   const KEY_STATE = "wb_review_state_v1";
   const KEY_WEEKLY = "wb_review_weekly_v1";
+  const KEY_DELETED = "wb_review_deleted_v1";
   const WEEK_REASON_TAGS = ["知识没记住","概念混淆","审题漏字","计算粗心","方法慢","不会做","猜错","时间不够"];
 
   // v3：所有完整的事业编整卷都计入阶段；没有判断题/多选题的卷子按实际题型结构折算百分制。模块只分五大模块。
@@ -1125,7 +1171,7 @@ if ("serviceWorker" in navigator) {
     stage: { baseTargets: [65, 70, 75], stable80: 80, sprint85: 85, goal85: 85 },
     full: { total:100, timeLimit: 90, maxBlank: 10, minDataDone: 8, mathTotal: 10, minMathDone: 6, minMultiCorrect: 7, judgeDefault:20, multiDefault:10, singleDefault:70 },
     // 只保留试卷的五大模块；minutes 是该大模块在90分钟考场里的建议目标用时。
-    // target80 / target85 是交接档案里分模块目标“做对题数”，不是统一的80%。
+    // target80 / target85 是标准卷交接目标“做对题数”；运行时用它们除以这里指定的标准题量，得到固定模块正确率基准。自定义本卷模块题量不改变该基准。
     modules: [
       { name:"常识应用", total:30, minutes:20, target80:25, target85:27 },
       { name:"言语理解", total:20, minutes:17, target80:17, target85:17 },
@@ -1161,7 +1207,7 @@ if ("serviceWorker" in navigator) {
       else { h=parseInt(parts[0],10); m=parseInt(parts[1],10); sec=parseInt(parts[2],10); if(m>=60||sec>=60) return null; }
       const total=h*60+m+sec/60; return Number.isFinite(total)&&total>=0?total:null;
     }
-    return decimalOf(s);
+    return /^\d+$/.test(s) ? parseInt(s,10) : null;
   }
   const fmtDuration = min => { if(min==null||!Number.isFinite(min)) return "—"; const sec=Math.round(min*60),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60; if(!h&&!s) return m+"分钟"; if(h) return h+"小时"+(m?m+"分":"")+(s?s+"秒":""); return (m?m+"分":"")+s+"秒"; };
   const fmtTimeInput = min => { if(min==null||!Number.isFinite(min)) return ""; const sec=Math.max(0,Math.round(min*60)),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60,p=n=>String(n).padStart(2,"0"); return h?`${h}:${p(m)}:${p(s)}`:`${m}:${p(s)}`; };
@@ -1186,8 +1232,9 @@ if ("serviceWorker" in navigator) {
   function shortStage(state){ return state.stage==="base" ? `基础修复/专项限时·目标${state.target}分` : `${stageName(state.stage)}·阶段线${state.target}分`; }
   function modulePreset(name){ return SETTINGS.modules.find(m => m.name === name) || null; }
   function modulePace(p){ return p.minutes / p.total; }
-  function moduleAccuracyTarget(p){ if(!p) return null; return (rvState && rvState.stage === "sprint85") ? p.target85 : p.target80; }
-  function moduleTargetRate(p){ const target=moduleAccuracyTarget(p); return p && target!=null ? target / p.total * 100 : null; }
+  function moduleTierOf(rec){ return rec&&rec.targetTier===85?85:80; }
+  function moduleAccuracyTarget(p,tier){ const t=tier==null?((rvState&&rvState.stage==="sprint85")?85:80):(tier===85?85:80); return p?(t===85?p.target85:p.target80):null; }
+  function moduleTargetRate(p,tier){ const target=moduleAccuracyTarget(p,tier); return p && target!=null ? target / p.total * 100 : null; }
 
   /* ---------- 读取 / 清洗本机数据 ---------- */
   const asInt = v => (typeof v === "number" && Number.isInteger(v) && v >= 0) ? v : null;
@@ -1214,12 +1261,14 @@ if ("serviceWorker" in navigator) {
   }
   function sanitizeFull(raw){
     if(!raw || typeof raw !== "object" || raw.kind !== "full") return null;
-    if(!validDate(raw.date)) return null;
     const base = {}; for(const k of ["total","correct","blank"]){ const n=asInt(raw[k]); if(n==null) return null; base[k]=n; }
     const time=asNum(raw.time); if(time==null) return null; base.time=time;
     if(base.total <= 0 || base.correct + base.blank > base.total) return null;
     const id = (typeof raw.id === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(raw.id)) ? raw.id : newId("full");
     const createdAt = (typeof raw.createdAt === "number" && Number.isFinite(raw.createdAt)) ? raw.createdAt : 0;
+    const updatedAt = (typeof raw.updatedAt === "number" && Number.isFinite(raw.updatedAt) && raw.updatedAt > 0) ? raw.updatedAt : createdAt;
+    const enteredDate=(typeof raw.enteredDate==="string"&&validDate(raw.enteredDate))?raw.enteredDate:(createdAt>0?localDate(new Date(createdAt)):raw.date);
+    if(!validDate(enteredDate)) return null;
     let jt,mt,st,jc,mc,sc;
     if(asInt(raw.judgeTotal)!=null && asInt(raw.multiTotal)!=null && asInt(raw.singleTotal)!=null){
       jt=asInt(raw.judgeTotal); mt=asInt(raw.multiTotal); st=asInt(raw.singleTotal);
@@ -1248,7 +1297,7 @@ if ("serviceWorker" in navigator) {
     if(dataDone != null && dataDone > base.total) return null;
     if(mathDone != null && mathDone > SETTINGS.full.mathTotal){ if(raw.paperType == null) mathDone=null; else return null; }
     const warnings = Array.isArray(raw.warnings) ? raw.warnings.map(x=>String(x).slice(0,160)).slice(0,10) : [];
-    return Object.assign({id,kind:"full",date:raw.date,createdAt}, base, {dataDone,mathDone,moduleDetails:sanitizeModuleDetails(raw.moduleDetails),warnings});
+    return Object.assign({id,kind:"full",date:enteredDate,enteredDate,createdAt,updatedAt}, base, {dataDone,mathDone,moduleDetails:sanitizeModuleDetails(raw.moduleDetails),warnings});
   }
   function sanitizeModule(raw){
     if(!raw || typeof raw !== "object" || raw.kind !== "module") return null;
@@ -1256,8 +1305,10 @@ if ("serviceWorker" in navigator) {
     if(total==null || correct==null || time==null || total<=0 || correct>total || !validDate(raw.date)) return null;
     const id = (typeof raw.id === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(raw.id)) ? raw.id : newId("mod");
     const createdAt = (typeof raw.createdAt === "number" && Number.isFinite(raw.createdAt)) ? raw.createdAt : 0;
+    const updatedAt = (typeof raw.updatedAt === "number" && Number.isFinite(raw.updatedAt) && raw.updatedAt > 0) ? raw.updatedAt : createdAt;
     const module = typeof raw.module === "string" ? raw.module.slice(0,60) : "";
-    return {id,kind:"module",date:raw.date,createdAt,module,total,correct,time};
+    const targetTier=(raw.targetTier===85||raw.targetTier==="85")?85:80;
+    return {id,kind:"module",date:raw.date,createdAt,updatedAt,targetTier,module,total,correct,time};
   }
   let rvFull = (()=>{ const raw=readJSON(KEY_FULL,[]); return Array.isArray(raw) ? raw.map(sanitizeFull).filter(Boolean) : []; })();
   let rvModules = (()=>{ const raw=readJSON(KEY_MODULE,[]); return Array.isArray(raw) ? raw.map(sanitizeModule).filter(Boolean) : []; })();
@@ -1269,9 +1320,21 @@ if ("serviceWorker" in navigator) {
     const createdAt=(typeof raw.createdAt==="number"&&Number.isFinite(raw.createdAt))?raw.createdAt:Date.now();
     const tags=Array.isArray(raw.tags)?[...new Set(raw.tags.filter(x=>WEEK_REASON_TAGS.includes(x)))]:[];
     const note=typeof raw.note==="string"?raw.note.trim().slice(0,240):"";
-    return {id,createdAt,windowIds,tags,note};
+    const updatedAt=(typeof raw.updatedAt==="number"&&Number.isFinite(raw.updatedAt)&&raw.updatedAt>0)?raw.updatedAt:createdAt;
+    return {id,createdAt,updatedAt,windowIds,tags,note};
   }
   let rvWeeklies = (()=>{ const raw=readJSON(KEY_WEEKLY,[]); return Array.isArray(raw) ? raw.map(sanitizeWeekly).filter(Boolean) : []; })();
+  function sanitizeDeleted(raw){
+    if(!Array.isArray(raw)) return [];
+    const map=new Map();
+    for(const x of raw){
+      if(!x||typeof x!=="object"||!["full","module","weekly"].includes(x.kind)||typeof x.id!=="string"||!/^[A-Za-z0-9_-]{1,100}$/.test(x.id)||!Number.isFinite(x.deletedAt)||x.deletedAt<=0) continue;
+      const k=x.kind+"|"+x.id, old=map.get(k);
+      if(!old||x.deletedAt>old.deletedAt) map.set(k,{kind:x.kind,id:x.id,deletedAt:x.deletedAt});
+    }
+    return [...map.values()];
+  }
+  let rvDeleted = sanitizeDeleted(readJSON(KEY_DELETED,[]));
   let rvState = null;
   let rvAnn = new Map();
   let rvLastReport = null;
@@ -1285,6 +1348,15 @@ if ("serviceWorker" in navigator) {
   function moduleDetailAudit(rec){
     const details=Array.isArray(rec.moduleDetails)?rec.moduleDetails:[], completeAll=details.length===SETTINGS.modules.length, issues=[];
     const withCorrect=details.filter(d=>d.correct!=null), withTime=details.filter(d=>d.time!=null);
+    if(rec.judgeTotal>0&&rec.judgeCorrect>rec.judgeTotal) issues.push(`整卷的「判断正确」填的是 ${rec.judgeCorrect} 题，但「判断题量」只有 ${rec.judgeTotal} 题`);
+    if(rec.multiTotal>0&&rec.multiCorrect>rec.multiTotal) issues.push(`整卷的「多选正确」填的是 ${rec.multiCorrect} 题，但「多选题量」只有 ${rec.multiTotal} 题`);
+    if(rec.singleTotal>0&&rec.singleCorrect>rec.singleTotal) issues.push(`整卷的「单选正确」填的是 ${rec.singleCorrect} 题，但「单选题量」只有 ${rec.singleTotal} 题`);
+    const typedCorrectSum=(rec.judgeTotal>0?(rec.judgeCorrect||0):0)+(rec.multiTotal>0?(rec.multiCorrect||0):0)+(rec.singleTotal>0?(rec.singleCorrect||0):0);
+    const typedReady=(rec.judgeTotal>0?rec.judgeCorrect!=null:true)&&(rec.multiTotal>0?rec.multiCorrect!=null:true)&&(rec.singleTotal>0?rec.singleCorrect!=null:true);
+    if(typedReady&&(rec.judgeTotal>0||rec.multiTotal>0||rec.singleTotal>0)&&typedCorrectSum!==rec.correct) issues.push(`整卷的「做对」填的是 ${rec.correct} 题，但三类题型正确数合计为 ${typedCorrectSum} 题`);
+    const dataModule=details.find(d=>d.name==="资料分析"), quantityModule=details.find(d=>d.name==="数量关系");
+    if(dataModule&&rec.dataDone!=null&&rec.dataDone>dataModule.total) issues.push(`整卷的「资料完成」填的是 ${rec.dataDone} 题，但大模块明细里的「资料分析」题量只有 ${dataModule.total} 题，完成数不能超过该模块题量`);
+    if(quantityModule&&rec.mathDone!=null&&rec.mathDone>quantityModule.total) issues.push(`整卷的「数学运算完成」填的是 ${rec.mathDone} 题，但大模块明细里的「数量关系」题量只有 ${quantityModule.total} 题，完成数不能超过该模块题量`);
     if(completeAll){
       const sumTotal=details.reduce((a,d)=>a+(d.total||0),0);
       if(sumTotal!==rec.total) issues.push(`大模块明细里的「题量」合计为 ${sumTotal} 题，整卷的「总题量」填的是 ${rec.total} 题，两边相差 ${Math.abs(sumTotal-rec.total)} 题`);
@@ -1305,6 +1377,12 @@ if ("serviceWorker" in navigator) {
   }
   function moduleDetailIssueTitle(audit){
     const issues=audit.issues||[];
+    if(issues.some(x=>x.includes("「判断正确」填的是"))) return "整卷判断正确数超过判断题量";
+    if(issues.some(x=>x.includes("「多选正确」填的是"))) return "整卷多选正确数超过多选题量";
+    if(issues.some(x=>x.includes("「单选正确」填的是"))) return "整卷单选正确数超过单选题量";
+    if(issues.some(x=>x.includes("三类题型正确数合计"))) return "整卷做对数与题型正确数合计不一致";
+    if(issues.some(x=>x.includes("「资料完成」填的是"))) return "资料完成数超过资料分析题量";
+    if(issues.some(x=>x.includes("「数学运算完成」填的是"))) return "数学运算完成数超过数量关系题量";
     if(issues.some(x=>x.includes("「题量」合计"))) return "整卷题型题量与大模块明细合计不一致";
     if(issues.some(x=>x.includes("「做对」合计"))) return "整卷做对题数与大模块明细合计不一致";
     if(issues.some(x=>x.includes("「未做」合计"))) return "整卷未做题数与大模块明细合计不一致";
@@ -1404,7 +1482,7 @@ if ("serviceWorker" in navigator) {
           } else {
             stage.stage = "base"; stage.targetIndex = s.baseTargets.length - 1; stage.target = s.baseTargets[stage.targetIndex];
           }
-          const reason = rec.dataDone === 0 ? "本次资料整块放弃" : rec.blank > 15 ? `本次未做${rec.blank}题（>15）` : "连续2次掉线";
+          const reason = rec.dataDone === 0 ? "本次资料整块放弃" : rec.blank > 15 ? `本次未做${rec.blank}题（>15）` : "连续2次未达到当前阶段线";
           stage.streak = 0; stage.missStreak = 0;
           transition = {type:"rollback", from, to:`${stageName(stage.stage)}·${stage.target}分`, message:`${reason}，系统自动确认回退到“${stageName(stage.stage)}（阶段线${stage.target}分）”。`};
         }
@@ -1439,26 +1517,30 @@ if ("serviceWorker" in navigator) {
     const out=[];
     for(const m of SETTINGS.modules){
       const d=(rec.moduleDetails||[]).find(x=>x.name===m.name); if(!d) continue;
-      const hasPerf=d.correct!=null&&d.blank!=null&&d.total-d.blank>0;
-      const acc=hasPerf?d.correct/(d.total-d.blank)*100:null;
+      const attempted=d.blank!=null?Math.max(0,d.total-d.blank):null;
+      const skipped=d.blank!=null&&d.total>0&&d.blank>=d.total;
+      const hasPerf=d.correct!=null&&attempted!=null&&attempted>0;
+      const acc=skipped?0:(hasPerf?d.correct/attempted*100:null);
       const targetCount=(targetAtTime!=null?targetAtTime:rvState.target)===85?m.target85:m.target80, targetRate=targetCount/m.total*100;
       const time=d.time, budget=m.minutes*d.total/m.total;
       const accOK=acc==null?null:acc+1e-9>=targetRate, timeOK=time==null?null:time<=budget+1e-9;
       if(accOK==null&&timeOK==null) continue;
       let type;
-      if(accOK!=null&&timeOK!=null) type=!accOK&&!timeOK?"both":!accOK?"accuracy":!timeOK?"speed":"strong";
+      if(skipped) type="skipped";
+      else if(accOK!=null&&timeOK!=null) type=!accOK&&!timeOK?"both":!accOK?"accuracy":!timeOK?"speed":"strong";
       else if(accOK!=null) type=accOK?"strong-acc":"accuracy";
       else type=timeOK?"strong-time":"slow";
       const accGap=acc==null?0:Math.max(0,targetRate-acc), timeOver=time==null?0:Math.max(0,time-budget);
-      const isBad=["both","accuracy","speed","slow"].includes(type);
-      out.push({m,d,acc,targetRate,budget,time,accOK,timeOK,type,accGap,timeOver,isBad,severity:accGap+timeOver/Math.max(budget,1)*30+(type==="both"?20:0)});
+      const isBad=["both","accuracy","speed","slow","skipped"].includes(type);
+      out.push({m,d,acc,targetRate,budget,time,accOK,timeOK,type,accGap,timeOver,isBad,severity:accGap+timeOver/Math.max(budget,1)*30+(type==="both"?20:0)+(type==="skipped"?40:0)});
     }
     return out;
   }
   function moduleIssueConclusion(x){
     const n=x.m.name, rate=pct(x.acc,1), target=fmt(x.targetRate,1), budget=fmt(x.budget,1);
-    if(x.type==="both") return `最该先补${n}：正确率${rate}没到${target}%，用时${fmtDuration(x.time)}也超过${budget}分钟预算。先对照解析弄懂错题，再做限时练习。`;
-    if(x.type==="accuracy") return `最该先补${n}的准确率：只有${rate}，目标${target}%。${x.time!=null?"用时在预算内，时间够":""}，先对照解析弄懂错题是概念不熟、审题漏条件还是计算粗心，再做同类题验证。`;
+    if(x.type==="skipped") return `${n}整块未答：这次这${x.d.total}题没有作答，正确率按0%计。先保证这块留出时间做完，再谈正确率和用时。`;
+    if(x.type==="both") return `本轮优先练${n}：正确率${rate}没到${target}%，用时${fmtDuration(x.time)}也超过${budget}分钟预算。先对照解析弄懂错题，再做限时练习。`;
+    if(x.type==="accuracy") return `本轮优先练${n}的准确率：只有${rate}，目标${target}%。${x.time!=null?"用时在预算内，时间够":""}，先对照解析弄懂错题是概念不熟、审题漏条件还是计算粗心，再做同类题验证。`;
     if(x.type==="speed") return `${n}正确率${rate}已达标，但用时${fmtDuration(x.time)}超预算${fmtDuration(x.timeOver)}。问题是会做但慢：练习时给每题设截止时间，到点没思路就标记跳过。`;
     return `${n}用时${fmtDuration(x.time)}，超过${budget}分钟预算。先给每题设截止时间、到点就跳过；做对数没填，暂时不能判断准确率。`;
   }
@@ -1469,7 +1551,7 @@ if ("serviceWorker" in navigator) {
     const lowNames=lowAcc.map(x=>x.m.name).join("、"), slowNames=slow.map(x=>x.m.name).join("、");
     if(lowAcc.length&&slow.length){
       if(passed) return `整体看，这次已经达标；但${scope}有${lowAcc.length}个模块正确率未达目标（${lowNames}）、${slow.length}个模块用时超预算（${slowNames}），属于达标后的优化项。先补准确率，再练限时和取舍。`;
-      return `整体看，这次“做不对”和“做不快”同时存在：${lowAcc.length}个模块正确率没达标（${lowNames}），${slow.length}个模块超时（${slowNames}）。先补准确率，再练限时和取舍。`;
+      return `整体看，这次正确率和用时都有提升空间：${lowAcc.length}个模块正确率没达标（${lowNames}），${slow.length}个模块超时（${slowNames}）。先补准确率，再练限时和取舍。`;
     }
     if(lowAcc.length){
       if(passed) return `这次已经达标${knownTime.length===insights.length?"，时间也够用":""}；不过${scope}有${lowAcc.length}个模块正确率还低于目标：${lowNames}。这属于达标后的提升项，先对照解析补概念、审题和计算。`;
@@ -1493,20 +1575,29 @@ if ("serviceWorker" in navigator) {
     const judgeLoss=rec.judgeTotal>0?(rec.judgeTotal-rec.judgeCorrect)*SETTINGS.weights.judge*scale:0;
     const multiLoss=rec.multiTotal>0?(rec.multiTotal-rec.multiCorrect)*SETTINGS.weights.multi*scale:0;
     const details=rec.moduleDetails||[], withCorrect=details.filter(d=>d.correct!=null);
-    const losses=withCorrect.map(d=>{
+    const typeMissed=rec.judgeTotal+rec.multiTotal>0?(rec.judgeTotal-rec.judgeCorrect)+(rec.multiTotal-rec.multiCorrect):-1;
+    const common=withCorrect.find(d=>d.name==="常识应用");
+    const commonMatches=!!common&&rec.judgeTotal+rec.multiTotal>0&&common.total===rec.judgeTotal+rec.multiTotal&&Math.max(0,common.total-common.correct)===typeMissed;
+    const singleOnly=rec.judgeTotal===0&&rec.multiTotal===0;
+    const pointMode=singleOnly||commonMatches||(judgeLoss+multiLoss<=0.0001);
+    let losses=withCorrect.map(d=>{
       const missed=Math.max(0,d.total-d.correct);
-      const typeMissed=rec.judgeTotal+rec.multiTotal>0?(rec.judgeTotal-rec.judgeCorrect)+(rec.multiTotal-rec.multiCorrect):-1;
-      const common=d.name==="常识应用"&&d.total===rec.judgeTotal+rec.multiTotal&&missed===typeMissed;
-      return {name:d.name,pts:common?Math.max(0,judgeLoss+multiLoss):missed*scale,missed,blank:d.blank};
-    }).filter(x=>x.missed>0).sort((a,b)=>b.pts-a.pts||b.missed-a.missed);
-    return {hasDetails:withCorrect.length>0,losses};
+      return {name:d.name,pts:pointMode?(commonMatches&&d.name==="常识应用"?Math.max(0,judgeLoss+multiLoss):missed*scale):null,missed,blank:d.blank};
+    }).filter(x=>x.missed>0).sort((a,b)=>(b.pts??-1)-(a.pts??-1)||b.missed-a.missed);
+    let pointReliable=pointMode;
+    if(pointMode){
+      const attributed=losses.reduce((a,x)=>a+(x.pts||0),0), totalLost=Math.max(0,100-c.score);
+      if(Math.abs(attributed-totalLost)>0.08){ pointReliable=false; losses=losses.map(x=>Object.assign({},x,{pts:null})); }
+    }
+    return {hasDetails:withCorrect.length>0,losses,pointReliable};
   }
   function moduleReviewCard(x){
     const n=esc(x.m.name), rate=x.acc==null?"—":pct(x.acc,1), target=fmt(x.targetRate,1), budget=fmt(x.budget,1);
     let cls="warn", label="", advice="";
-    if(x.type==="both"){ cls="bad"; label="又慢又不准"; advice=`下一步：把这次错题对照解析找出卡点，写下正确做法；再按${budget}分钟限时重做同类题。`; }
+    if(x.type==="skipped"){ cls="bad"; label="整块未答"; advice=`下一步：先保证${n}做完，再谈正确率和用时。`; }
+    else if(x.type==="both"){ cls="bad"; label="两项都待提升"; advice=`下一步：把这次错题对照解析找出卡点，写下正确做法；再按${budget}分钟限时重做同类题。`; }
     else if(x.type==="accuracy"){ label="时间够，但没做对"; advice="下一步：对照解析逐题看错因，是概念不熟、审题漏条件，还是计算粗心；再做同类题验证。"; }
-    else if(x.type==="speed"){ label="会做，但太慢"; advice="下一步：每组严格限时，单题到截止时间还没思路就标记跳过，先练速度也练取舍。"; }
+    else if(x.type==="speed"){ label="正确率达标，用时偏高"; advice="下一步：每组严格限时，单题到截止时间还没思路就标记跳过，先练速度也练取舍。"; }
     else if(x.type==="slow"){ label="超时，正确率没填"; advice="下一步：先给每题设时间上限，到点就跳；下次补上做对数，才能分清是不会还是慢。"; }
     else if(x.type==="strong"){ cls="good"; label="相对稳"; advice="这次正确率达标，用时也在预算内，保持这个节奏。"; }
     else if(x.type==="strong-acc"){ cls="good"; label="正确率达标"; advice="用时没填，下次补上才能判断速度。"; }
@@ -1525,7 +1616,7 @@ if ("serviceWorker" in navigator) {
       ["阶段线", `折算分 ${st.target}分`, false],
       ["连续达标", `${shown}/3`, false]
     ];
-    if(st.stage!=="base"&&st.missStreak>0) cells.push(["连续掉线", `${Math.min(st.missStreak,2)}/2`, true]);
+    if(st.stage!=="base"&&st.missStreak>0) cells.push(["连续未达线", `${Math.min(st.missStreak,2)}/2`, true]);
     $r("rvStatus").innerHTML=cells.map(([k,v,brand])=>`<div class="rv-status-item"><span class="k">${k}</span><strong class="v${brand?" brand":""}">${v}</strong></div>`).join("");
   }
 
@@ -1582,7 +1673,7 @@ if ("serviceWorker" in navigator) {
           let auto="";
           if(ann.transition) auto=`<div class="rv-auto-note">已自动确认：${esc(ann.transition.to)}</div>`;
           else if(ann.overall==="pass") auto=`<div class="rv-auto-note">连续达标 ${Math.min(ann.rawStreak,3)}/3</div>`;
-          else if(ann.after.missStreak>0 && ann.after.stage!=="base") auto=`<div class="rv-auto-note">连续掉线 ${Math.min(ann.after.missStreak,2)}/2</div>`;
+          else if(ann.after.missStreak>0 && ann.after.stage!=="base") auto=`<div class="rv-auto-note">连续未达线 ${Math.min(ann.after.missStreak,2)}/2</div>`;
           // 优先级：先用时/未做是全局根因；这两项过线后，不再固定“资料永远第一”，
           // 而是按可追回的分数排：多选每题1.5分、资料/数学每题1分，缺口×分值高者先练；同分先多选，再资料、数学。
           const rootIssues=[];
@@ -1596,7 +1687,7 @@ if ("serviceWorker" in navigator) {
           const top=rootIssues[0]||gains[0]||(!ann.scoreOK?{key:"accuracy",hint:"先把正确率提上来，少做错"}:null);
           const topHint=top?top.hint:"";
           const lossInfo=detailAudit.lossUsable?moduleLossBreakdown(rec,c):{losses:[]}, worstLoss=lossInfo.losses[0]||null;
-          const lossHint=worstLoss?`丢分最多：${worstLoss.name} · 约${fmtScore(worstLoss.pts)}分`:"";
+          const lossHint=worstLoss?(lossInfo.pointReliable?`丢分最多：${worstLoss.name} · 约${fmtScore(worstLoss.pts)}分`:`错题最多：${worstLoss.name} · ${worstLoss.missed}题`):"";
           const scoreGap=ann.target-c.score;
           let conclusion="",detailHtml="";
           const insights=detailAudit.usable?moduleReviewInsights(rec,ann.target):[], badIns=insights.filter(x=>x.isBad).sort((a,b)=>b.severity-a.severity), goodIns=insights.filter(x=>!x.isBad);
@@ -1633,8 +1724,8 @@ if ("serviceWorker" in navigator) {
             };
             conclusion=byKey[top.key];
           }
-          // 只判断“复盘结论的内容”是否与上一轮相同；不再按模块诊断或最优先项猜测是否重复。
-          const recurrenceText=prevReport&&prevReport.baseConclusion===conclusion?"连续两轮复盘结论相同。":"";
+          // 不再比较整句结论：不同数据会改变数字，整句相同很难触发，容易变成噪音。
+          const recurrenceText="";
           if(insights.length){
             const cards=badIns.slice(0,3).map(moduleReviewCard);
             if(strongest) cards.push(moduleReviewCard(strongest));
@@ -1653,7 +1744,7 @@ if ("serviceWorker" in navigator) {
             if(unmet.length) lines.push("下次把「大模块明细」里的做对和用时填上，才能定位到具体模块。");
             detailHtml=`<div class="rv-review-notes">${lines.map(x=>`<div class="rv-review-note">• ${esc(x)}</div>`).join("")}</div>`;
           }
-          rvLastReport={recordId:rec.id,capturedAt:Date.now(),score:c.score,target:ann.target,overall:ann.overall,topHint,lossModule:worstLoss?worstLoss.name:"",lossPoints:worstLoss?worstLoss.pts:null,focusModule:focus?focus.m.name:"",topKey:top?top.key:"",focusType:focus?focus.type:"",recurrenceText,baseConclusion:conclusion,conclusion:recurrenceText+conclusion,time:rec.time,blank:rec.blank,correct:rec.correct};
+          rvLastReport={recordId:rec.id,capturedAt:Date.now(),score:c.score,target:ann.target,overall:ann.overall,topHint,lossModule:worstLoss?worstLoss.name:"",lossPoints:worstLoss&&lossInfo.pointReliable?worstLoss.pts:null,lossCount:worstLoss?worstLoss.missed:null,focusModule:focus?focus.m.name:"",topKey:top?top.key:"",focusType:focus?focus.type:"",recurrenceText,baseConclusion:conclusion,conclusion:recurrenceText+conclusion,time:rec.time,blank:rec.blank,correct:rec.correct};
           html=`<div class="rv-verdict ${overallClass}">
             <div class="rv-verdict-head"><span>${head}</span><span>判定线 ${ann.target}分</span></div>
             <div class="rv-score-row"><span class="rv-score">折算分 ${fmtScore(c.score)}</span></div>
@@ -1684,15 +1775,15 @@ if ("serviceWorker" in navigator) {
       host.innerHTML=`<div class="rv-verdict ${verdictClass}"><div class="rv-verdict-head"><span>${head}</span></div><div class="rv-score-row"><span class="rv-score">${pct(acc)}<small> 正确率（只展示）</small></span></div><div class="rv-overall">${badge(status,overall)}${badge(timeOK?"good":"bad",`配速 ${fmt(actualPace,2)}分钟/题 ${timeOK?"✅":"❌"}（目标≤${fmt(pace,2)}）`)}</div></div>`;
       return;
     }
-    const target=moduleAccuracyTarget(preset), targetRate=moduleTargetRate(preset), pace=modulePace(preset), allowed=rec.total*pace;
-    const targetLabel=rvState.stage==="sprint85"?"冲85目标":"80分目标";
+    const tier=moduleTierOf(rec), target=moduleAccuracyTarget(preset,tier), targetRate=moduleTargetRate(preset,tier), pace=modulePace(preset), allowed=rec.total*pace;
+    const targetLabel=tier===85?"冲85目标":"80分目标";
     const accOK=acc+1e-9>=targetRate, timeOK=actualPace<=pace+1e-9;
-    let streak=0; for(let i=sorted.length-1;i>=0;i--){ const r=sorted[i]; if((r.module||"未分类")!==name) continue; const p=modulePreset(name); if(r.correct/r.total*100+1e-9>=targetRate && r.time/r.total<=modulePace(p)+1e-9) streak++; else break; }
+    let streak=0; for(let i=sorted.length-1;i>=0;i--){ const r=sorted[i]; if((r.module||"未分类")!==name) continue; const p=modulePreset(name); if(r.correct/r.total*100+1e-9>=moduleTargetRate(p,moduleTierOf(r)) && r.time/r.total<=modulePace(p)+1e-9) streak++; else break; }
     let overall,status,verdictClass;
     if(accOK && timeOK){ status="good"; verdictClass="pass"; overall=streak>=2?"连续稳定达标 ✅":"单次达标 ✅"; }
     else if(accOK || timeOK){ status="warn"; verdictClass="partial"; overall="部分达标 ⚠️"; }
     else { status="bad"; verdictClass="fail"; overall="不达标 ❌"; }
-    host.innerHTML=`<div class="rv-verdict ${verdictClass}"><div class="rv-verdict-head"><span>${head}</span></div><div class="rv-score-row"><span class="rv-score">${pct(acc)}<small> 模块正确率</small></span></div><div class="rv-overall">${badge(status,overall)}${badge(accOK?"good":"bad",`正确率 ${pct(acc)} ${accOK?"✅":"❌"}（目标≥${fmt(targetRate,1)}%）`)}${badge(timeOK?"good":"bad",`配速 ${fmt(actualPace,2)}分钟/题 ${timeOK?"✅":"❌"}（目标≤${fmt(pace,2)}）`)}</div></div>`;
+    host.innerHTML=`<div class="rv-verdict ${verdictClass}"><div class="rv-verdict-head"><span>${head}</span></div><div class="rv-score-row"><span class="rv-score">${pct(acc)}<small> 模块正确率 · ${targetLabel}</small></span></div><div class="rv-overall">${badge(status,overall)}${badge(accOK?"good":"bad",`正确率 ${pct(acc)} ${accOK?"✅":"❌"}（目标≥${fmt(targetRate,1)}%）`)}${badge(timeOK?"good":"bad",`配速 ${fmt(actualPace,2)}分钟/题 ${timeOK?"✅":"❌"}（目标≤${fmt(pace,2)}）`)}</div></div>`;
   }
 
   function gapText(score){
@@ -1747,7 +1838,7 @@ if ("serviceWorker" in navigator) {
       }
     }
     html+=`<div class="rv-subhead">阶段自动确认记录</div>`;
-    if(!rvState.events.length){ html+=`<div class="rv-note">还没有晋级或回退。<br>起点：基础修复 / 专项限时，当前阶段线 ${rvState.target} 分，连续达标 ${Math.min(rvState.streak,3)}/3。${rvState.stage!=="base"?`当前连续掉线 ${Math.min(rvState.missStreak,2)}/2。`:""}</div>`; }
+    if(!rvState.events.length){ html+=`<div class="rv-note">还没有晋级或回退。<br>起点：基础修复 / 专项限时，当前阶段线 ${rvState.target} 分，连续达标 ${Math.min(rvState.streak,3)}/3。${rvState.stage!=="base"?`当前连续未达线 ${Math.min(rvState.missStreak,2)}/2。`:""}</div>`; }
     else html+=rvState.events.map(e=>`<div class="rv-module-row"><span class="rv-module-name">${esc(e.date)}</span><span>${esc(e.message)}</span></div>`).join("");
     $r("rvTrendBody").innerHTML=html;
 
@@ -1795,14 +1886,15 @@ if ("serviceWorker" in navigator) {
       const recent=formal.slice(-5), cs=recent.map(computeFull), m=recent.length, last=recent[m-1], lastCalc=cs[m-1];
       const meanScore=avg(cs.map(x=>x.score)), meanTime=avg(recent.map(r=>r.time)), meanBlank=avg(recent.map(r=>r.blank));
       const prev=m>=2?cs[m-2].score:null, delta=prev==null?null:lastCalc.score-prev;
-      const deltaText=delta==null?"首次记录":delta>0?`进步${fmtScore(delta)}分`:delta<0?`退步${fmtScore(-delta)}分`:"与上次持平";
+      const deltaText=delta==null?"首次记录":delta>0?`较上次高${fmtScore(delta)}分`:delta<0?`较上次低${fmtScore(-delta)}分`:"与上次持平";
       html+=`<div class="rv-subhead">最近${m}次整卷走势</div>
       <div class="rv-trend-grid">
         <div class="rv-stat"><span class="k">最新折算分 · ${deltaText}</span><span class="v brand">${fmtScore(lastCalc.score)}分</span></div>
         <div class="rv-stat"><span class="k">近${m}次平均</span><span class="v">${fmt(meanScore,2)}分</span></div>
         <div class="rv-stat"><span class="k">平均用时 / 未做</span><span class="v">${fmtDuration(meanTime)} / ${fmt(meanBlank,1)}题</span></div>
       </div>
-      <div class="rv-sequence">${recent.map((r,i)=>`<span class="rv-sequence-step">${i?'<i aria-hidden="true">→</i>':''}<span class="rv-sequence-chip${i===m-1?' latest':''}">${esc(r.date.slice(5))} <b>${fmtScore(cs[i].score)}</b></span></span>`).join('')}</div>`;
+      <div class="rv-sequence">${recent.map((r,i)=>`<span class="rv-sequence-step">${i?'<i aria-hidden="true">→</i>':''}<span class="rv-sequence-chip${i===m-1?' latest':''}">${esc(r.date.slice(5))} <b>${fmtScore(cs[i].score)}</b></span></span>`).join('')}</div>
+      <div class="rv-note">不同套卷的难度和结构不同，分差只作参考，不等于能力涨跌。</div>`;
     }
     if(n&&pendingCount) html+=`<div class="rv-data-warning">另有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前暂不计入阶段、均值和走势。</div>`;
     $r("rvTrendBody").innerHTML=html;
@@ -1835,15 +1927,15 @@ if ("serviceWorker" in navigator) {
       if(rep.needsFix){const issueLines=(rep.issueLines&&rep.issueLines.length?rep.issueLines:[rep.issueDetail]).filter(Boolean).map(x=>`<div class="rv-audit-line">• ${esc(x)}</div>`).join("");return `<div class="rv-history-card rv-history-pending"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge warn">待核对</span>${actions}</div><div class="rv-data-warning"><b>${esc(rep.issueTitle||"整卷与大模块明细合计不一致")}</b><div class="rv-audit-detail">${issueLines}</div><div class="rv-audit-action">请点“修改”核对并保存；保存前暂不生成判定、结论和复盘。</div></div></div>`;}
       const map={pass:["good","达标✅"],partial:["warn","部分达标⚠️"],fail:["bad","不达标❌"],incomplete:["neutral","信息不足"]}, st=map[rep.overall]||["neutral",rep.overall];
       const nums=[]; if(rep.correct!=null) nums.push(`答对 ${rep.correct} 题`); if(rep.blank!=null) nums.push(`未做 ${rep.blank} 题`); if(rep.time!=null) nums.push(`用时 ${fmtDuration(rep.time)}`);
-      return `<div class="rv-history-card"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge ${st[0]}">${st[1]}</span><span class="rv-history-score">折算 ${fmtScore(rep.score)} 分${rep.target!=null?` · 当时目标 ${rep.target} 分`:""}</span>${actions}</div>${rep.topHint?`<div class="rv-history-focus"><b>当时主攻：</b>${esc(rep.topHint)}</div>`:""}${rep.lossModule?`<div class="rv-history-focus"><b>丢分最多：</b>${esc(rep.lossModule)} · 约${fmtScore(rep.lossPoints)}分</div>`:""}<details class="rv-history-review"><summary>看当时复盘</summary><div class="rv-history-review-text">${esc(rep.conclusion)}</div>${rep.focusModule?`<div class="rv-history-small">下次只盯：${esc(rep.focusModule)}</div>`:""}${nums.length?`<div class="rv-history-small">当时关键数字：${nums.join(" ｜ ")}</div>`:""}</details></div>`;
+      return `<div class="rv-history-card"><div class="rv-history-top"><span class="rv-module-name">${esc(rec.date)}</span><span class="rv-badge ${st[0]}">${st[1]}</span><span class="rv-history-score">折算 ${fmtScore(rep.score)} 分${rep.target!=null?` · 当时目标 ${rep.target} 分`:""}</span>${actions}</div>${rep.topHint?`<div class="rv-history-focus"><b>当时主攻：</b>${esc(rep.topHint)}</div>`:""}${rep.lossModule?`<div class="rv-history-focus"><b>${rep.lossPoints!=null?"丢分最多":"错题最多"}：</b>${esc(rep.lossModule)} ${rep.lossPoints!=null?`· 约${fmtScore(rep.lossPoints)}分`:`· ${rep.lossCount}题`}</div>`:""}<details class="rv-history-review"><summary>看当时复盘</summary><div class="rv-history-review-text">${esc(rep.conclusion)}</div>${rep.focusModule?`<div class="rv-history-small">下次只盯：${esc(rep.focusModule)}</div>`:""}${nums.length?`<div class="rv-history-small">当时关键数字：${nums.join(" ｜ ")}</div>`:""}</details></div>`;
     }).join(""):'<div class="rv-note">暂无整卷历史。</div>';
     const mods=sortRecords(rvModules).reverse();
     $r("rvModuleHistory").innerHTML=mods.length?mods.map(rec=>{
       const name=rec.module||"未分类", acc=rec.correct/rec.total*100, preset=modulePreset(name);
       let result="仅记录",status="neutral";
       if(preset){
-        const targetRate=moduleTargetRate(preset), pace=modulePace(preset), accOK=acc+1e-9>=targetRate, timeOK=rec.time/rec.total<=pace+1e-9;
-        result=accOK&&timeOK?"模块达标✅":accOK||timeOK?"部分达标⚠️":"不达标❌"; status=accOK&&timeOK?"good":accOK||timeOK?"warn":"bad";
+        const tier=moduleTierOf(rec), targetRate=moduleTargetRate(preset,tier), pace=modulePace(preset), accOK=acc+1e-9>=targetRate, timeOK=rec.time/rec.total<=pace+1e-9;
+        result=accOK&&timeOK?`模块达标✅ · ${tier}档`:accOK||timeOK?`部分达标⚠️ · ${tier}档`:`不达标❌ · ${tier}档`; status=accOK&&timeOK?"good":accOK||timeOK?"warn":"bad";
       } else {
         const pace=SETTINGS.unclassifiedPace, timeOK=rec.time/rec.total<=pace+1e-9;
         result=timeOK?"配速达标✅":"超配速❌"; status=timeOK?"good":"bad";
@@ -1855,14 +1947,14 @@ if ("serviceWorker" in navigator) {
   function renderRules(){
     const moduleRules=SETTINGS.modules.map(p=>`${p.name}：整卷${p.total}题/${p.minutes}分钟（${fmt(modulePace(p),2)}分/题），80目标正确率≥${fmt(p.target80/p.total*100,1)}%`).join("；");
     $r("rvRules").innerHTML=
-      `<b>目标锚定：</b>2027上半年广东事业单位集中招聘《基本能力测试》。但所有完整事业编整卷都计入阶段：没有判断题/多选题的卷子把对应题型题量填0即可，不会当成做错，也不排除在阶段之外。<br>
+      `<b>口径与证据：</b>目标日期默认2027-03-28是备考预测、可在页面底部修改；截至本次检索未见2027统考正式公告。题型分值（判断0.75、多选1.5、单选1）来自第三方备考资料口径，不是官方公告原文；折算分只是估算，不代表官方成绩。<br>       <b>目标锚定：</b>2027上半年广东事业单位集中招聘《基本能力测试》。但所有完整事业编整卷都计入阶段：没有判断题/多选题的卷子把对应题型题量填0即可，不会当成做错，也不排除在阶段之外。<br>
        <b>整卷折算：</b>先按本卷题型题量算：原始加权＝判断正确×0.75＋多选正确×1.5＋单选正确×1；本卷加权满分＝判断题数×0.75＋多选题数×1.5＋单选题数×1；折算分＝原始加权÷本卷加权满分×100。广东统考标准结构（判断20/多选10/单选70）时加权满分正好100；其他结构按实际题型归一化到100分再和65/70/75/80/85线比较。整卷表单的“总题量”由三类题型题量相加自动得到。<br>
        <b>硬条件：</b>用时≤90分钟、未做≤10、资料完成≥8、无整块放弃、达到当前阶段线；本卷有多选题时，多选正确≥7（少于7道时需全对）；没有多选题就不设多选底线。未做=0时信息完整，不用填资料/数学完成情况；未做>0时两项都要填，资料完成按≥8、数学运算完成按≥6判，任一未填则信息不足、不参与阶段。<br>
        <b>综合三档：</b>分数和全部适用硬项都过＝达标✅；分数低于阶段线或资料整块放弃（完成0题）＝不达标❌；其余＝部分达标⚠️。作答正确率只展示。<br>
-       <b>自动阶段：</b>基础阶段小目标65→70→75，每个连续3次达标自动升一档；75分连续3次达标自动进入“稳定80训练”，稳定80连续3次≥80进入“冲85”，冲85连续3次≥85标为已达成。非基础阶段连续2次掉线，或一次未做>15／资料整块放弃，自动回退上一阶段。<br>
-       <b>模块训练：</b>只保留五大模块：常识应用、言语理解、数量关系、判断推理、资料分析。正确率＝做对÷实际总题量；按每题配速：本次允许用时＝实际题量×（考场用时÷整卷题量），实际配速≤目标配速算配速达标。五模块标准：${esc(moduleRules)}。模块名留空＝未分类，也判配速：按整卷平均90÷100＝0.90分钟/题，正确率只展示。冲85阶段比较档案85正确率目标，其余阶段用80目标；模块不触发阶段。<br>
+       <b>自动阶段：</b>基础阶段小目标65→70→75，每个连续3次达标自动升一档；75分连续3次达标自动进入“稳定80训练”，稳定80连续3次≥80进入“冲85”，冲85连续3次≥85标为已达成。非基础阶段连续2次未达当前阶段线，或一次未做>15／资料整块放弃，自动回退上一阶段。<br>
+       <b>模块训练：</b>只保留五大模块：常识应用、言语理解、数量关系、判断推理、资料分析。正确率＝做对÷实际总题量；按每题配速：本次允许用时＝实际题量×（考场用时÷整卷题量），实际配速≤目标配速算配速达标。五模块标准：${esc(moduleRules)}。模块名留空＝未分类，也判配速：按整卷平均90÷100＝0.90分钟/题，正确率只展示。模块目标是“用标准卷交接目标题数÷标准题量”换算出的固定正确率基准：80档（常识83.3%、言语85%、数量66.7%、判断80%、资料80%），85档（90%、85%、80%、92%、90%）。即使你按本卷实际模块题量填写明细，也沿用这同一组正确率基准，不按实际题量重算目标题数。每条模块训练记录保存当时的80/85档目标，历史按当时的档位判定；旧记录没有字段的按80档处理。模块不触发阶段。<br>
        <b>数据：</b>整卷/模块用复盘本地键保存并随新版JSON导出；番茄钟仍用原键。顶部统计、连续学习天数、正确率曲线现在由新版整卷＋模块记录自动派生，旧版遗留快速记录作为历史一并计入。阶段状态由复盘记录自动派生，删除或导入后自动重算。<br>
-        <b>大模块明细与周复盘：</b>整卷里的“大模块明细”完全可选，只填部分有把握的模块也可以；明细本身不改变分数权重。题量、未做已按标准预填且可改。五个大模块的做对全填时，总做对自动等于五项之和。只要大模块明细里至少填了一个有效用时，整卷用时就直接等于已填模块用时之和并锁定；五个都填时是整卷总用时，只填部分时会标明“按已填X/5个模块合计”并在保存前提示确认，全部清空后才恢复手填。五个大模块都填了明细时，题量、做对、未做、用时各自合计必须与整卷对应数值一致，否则不保存。旧记录或新记录若整卷题型题量与大模块明细合计不一致（或其他对应合计不一致），只显示“整卷题型题量与大模块明细合计不一致”等待核对项，暂不生成判定、结论、模块卡、丢分最多，也不计入阶段、趋势、顶部统计和周复盘；在“整卷复盘档案”点“修改”纠正并保存后，最近整卷、趋势和阶段会一起重算恢复。单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35）或时:分:秒，也兼容直接填分钟数；周复盘固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在周复盘里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多、要盯的模块、结论）。结论会直接点名哪些模块正确率未达目标、哪些模块用时超预算，历史“看当时复盘”不展开详细卡片也能知道具体模块。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
+        <b>大模块明细与5套小结：</b>整卷里的“大模块明细”完全可选，只填部分有把握的模块也可以；明细本身不改变分数权重。题量、未做已按标准预填且可改。五个大模块的做对全填时，总做对自动等于五项之和。只有五个大模块的用时都填写有效时，整卷用时才自动等于五项之和并锁定；只填部分时只提示“明细已填X/5，尚不能代替整卷用时”，绝不把部分和当成整卷用时，整卷用时仍需手填；全部清空后才恢复手填。修改旧记录如自动合计与原先手填不同，预览和保存前都会明确提示将如何改变判定。五个大模块都填了明细时，题量、做对、未做、用时各自合计必须与整卷对应数值一致，否则不保存。旧记录或新记录若整卷题型题量与大模块明细合计不一致（或其他对应合计不一致），只显示“整卷题型题量与大模块明细合计不一致”等待核对项，暂不生成判定、结论、模块卡、丢分最多，也不计入阶段、趋势、顶部统计和5套小结；在“整卷复盘档案”点“修改”纠正并保存后，最近整卷、趋势和阶段会一起重算恢复。单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35）或时:分:秒，也支持整数分钟（如18）；不接受小数点分钟，输入18.35会按18:35理解；5套小结固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在5套小结里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多或错题最多、要盯的模块、结论）。结论会直接点名哪些模块正确率未达目标、哪些模块用时超预算，历史“看当时复盘”不展开详细卡片也能知道具体模块。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
   }
 
   /* ---------- 顶部统计/曲线：现在由新版整卷＋模块记录自动派生（旧快速记录只作历史并入） ---------- */
@@ -1879,7 +1971,7 @@ if ("serviceWorker" in navigator) {
         for(const e of day.entries){ const total=Number(e.total), rate=Number(e.rate); if(Number.isFinite(total)&&total>0&&Number.isFinite(rate)) add(date,total,total*rate/100); }
       }
     }
-    for(const rec of rvFull){ const c=computeFull(rec); if(c.eligible&&c.actual>0) add(rec.date,c.actual,rec.correct); } // 待核对的整卷不计入统计/曲线，修改为一致后自动恢复
+    for(const rec of rvFull){ const c=computeFull(rec); if(c.eligible&&rec.total>0) add(rec.date,rec.total,rec.correct); } // 统一按做对÷题量（含未做）；待核对的整卷不计入，修改一致后恢复
     for(const rec of rvModules) add(rec.date,rec.total,rec.correct); // 模块总题量含未做/放弃，按实际总题量计
     return map;
   }
@@ -1903,29 +1995,30 @@ if ("serviceWorker" in navigator) {
     $r("s-q").textContent=String(today?today.total:0);
   }
   function renderUnifiedChart(){
-    const box=$r("chart"), map=rvUiMap||new Map();
-    const ks=[...map.keys()].sort().filter(k=>map.get(k).total>0).slice(-30);
-    const rateAt=k=>{const x=map.get(k);return x&&x.total>0?Math.round(x.correct/x.total*100):null;};
-    if(!ks.length){ box.innerHTML='<span class="muted" style="font-size:13px">先记一次整卷、模块或历史做题记录，这里会出现你的曲线。</span>'; return; }
+    const box=$r("chart");
+    const formal=sortRecords(rvFull).filter(r=>computeFull(r).eligible).slice(-30);
+    const points=formal.map(r=>({date:r.date,score:computeFull(r).score}));
+    const target=rvState&&rvState.target!=null?rvState.target:65;
     const W=Math.max(280,Math.round(box.clientWidth||320));
     const H=Math.round(Math.max(150,Math.min(200,W*0.22)));
-    const P=14,plotH=H-P*2,n=ks.length;
+    const P=24,plotH=H-P*2,n=points.length;
     const xAt=i=>n===1?W-P:P+i*(W-2*P)/(n-1);
-    const pts=ks.map((k,i)=>({x:xAt(i),y:P+(100-rateAt(k))/100*plotH}));
+    const pts=points.map((x,i)=>({x:xAt(i),y:P+(100-x.score)/100*plotH}));
     const line=pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-    const area=n===1?"":`M ${pts[0].x.toFixed(1)} ${H-P} L ${line.replace(/ /g," L ")} L ${pts[pts.length-1].x.toFixed(1)} ${H-P} Z`;
-    const targetY=P+(100-72)/100*plotH;
-    let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="正确率曲线">`;
+    const area=n<=1?"":`M ${pts[0].x.toFixed(1)} ${H-P} L ${line.replace(/ /g," L ")} L ${pts[pts.length-1].x.toFixed(1)} ${H-P} Z`;
+    const targetY=P+(100-target)/100*plotH;
+    let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="折算分曲线，当前阶段目标${target}分">`;
     svg+=`<defs><linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0"><stop class="stop1" offset="0"/><stop class="stop2" offset="1"/></linearGradient><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop class="stopA" offset="0"/><stop class="stopB" offset="1"/></linearGradient></defs>`;
-    svg+=`<line class="grid-line" x1="${P}" y1="${P}" x2="${P}" y2="${H-P}"/><line class="grid-line" x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}"/><line class="tline" x1="${P}" y1="${targetY}" x2="${W-P}" y2="${targetY}"/>`;
+    svg+=`<line class="grid-line" x1="${P}" y1="${P}" x2="${P}" y2="${H-P}"/><line class="grid-line" x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}"/>`;
+    svg+=`<line class="tline" data-target="${target}" x1="${P}" y1="${targetY.toFixed(1)}" x2="${W-P}" y2="${targetY.toFixed(1)}"/><text class="tlabel" x="${P+4}" y="12">当前阶段目标 ${target}分</text>`;
     if(area)svg+=`<path class="area" d="${area}"/>`; if(pts.length>1)svg+=`<polyline class="path" points="${line}"/>`;
     pts.forEach(p=>svg+=`<circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"/>`);
     svg+="</svg>";
-    const last=ks[ks.length-1];
-    box.innerHTML=svg+`<div class="chart-cap">最新：<b style="color:var(--brand)">${rateAt(last)}%</b>（${last}）· 虚线=目标 72</div>`;
+    const cap=n?`最新：<b style="color:var(--brand)">${fmtScore(points[n-1].score)}分</b>（${esc(points[n-1].date)}）· 虚线=当前阶段目标${target}分`:`还没有有效的完整整卷折算分 · 虚线=当前阶段目标${target}分`;
+    box.innerHTML=svg+`<div class="chart-cap">${cap}<br>目标虚线只在有效整卷上判定；连续达标3次后，自动切到下一档：65→70→75→80→85。</div>`;
   }
 
-  /* ---------- 周复盘：最近5套有效整卷滚动小结 + 可保存错因标签 ---------- */
+  /* ---------- 5套小结：最近5套有效整卷滚动小结 + 可保存错因标签 ---------- */
   function currentWeekWindow(){
     const formal=sortRecords(rvFull).filter(r=>computeFull(r).eligible);
     const recent=formal.slice(-5);
@@ -1934,7 +2027,7 @@ if ("serviceWorker" in navigator) {
   function renderWeekHistory(){
     const box=$r("rvWeekHistory"); if(!box) return;
     const list=rvWeeklies.slice().sort((a,b)=>b.createdAt-a.createdAt);
-    box.innerHTML=list.length?list.map(w=>`<div class="rv-week-saved"><button type="button" class="rv-del" data-rv-del="weekly" data-id="${esc(w.id)}" aria-label="删除这次周复盘">✕</button><span>${localDate(new Date(w.createdAt))} 保存 · ${w.windowIds.length}套整卷</span><div class="rv-week-tags">${w.tags.length?w.tags.map(esc).join("、"):"未选错因标签"}</div>${w.note?`<div class="rv-week-note">下次只改一件事：${esc(w.note)}</div>`:""}</div>`).join(""):'<div class="rv-note">还没有保存过周复盘。</div>';
+    box.innerHTML=list.length?list.map(w=>`<div class="rv-week-saved"><button type="button" class="rv-del" data-rv-del="weekly" data-id="${esc(w.id)}" aria-label="删除这次5套小结">✕</button><span>${localDate(new Date(w.createdAt))} 保存 · ${w.windowIds.length}套整卷</span><div class="rv-week-tags">${w.tags.length?w.tags.map(esc).join("、"):"未选错因标签"}</div>${w.note?`<div class="rv-week-note">下次只改一件事：${esc(w.note)}</div>`:""}</div>`).join(""):'<div class="rv-note">还没有保存过5套小结。</div>';
   }
   function renderWeekly(){
     const body=$r("rvWeeklyBody"); if(!body) return;
@@ -1942,7 +2035,7 @@ if ("serviceWorker" in navigator) {
     const pendingCount=sortRecords(rvFull).filter(r=>moduleDetailAudit(r).issues.length).length;
     let html="";
     if(!recent.length){
-      html=pendingCount?`<div class="rv-note">有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前暂不计入周复盘。</div>`:'<div class="rv-note">还没有有效整卷。先记完整套卷，每满5套生成一次小复盘。明细未填不会算0，只标样本不足。</div>';
+      html=pendingCount?`<div class="rv-note">有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前暂不计入5套小结。</div>`:'<div class="rv-note">还没有有效整卷。先记完整套卷，每满5套生成一次小复盘。明细未填不会算0，只标样本不足。</div>';
     } else {
       const n=recent.length, scores=recent.map(r=>computeFull(r).score), meanScore=avg(scores), meanTime=avg(recent.map(r=>r.time)), totalBlank=recent.reduce((a,r)=>a+r.blank,0);
       const detailValid=recent.filter(r=>moduleDetailAudit(r).usable);
@@ -1970,7 +2063,7 @@ if ("serviceWorker" in navigator) {
         const blankSamples=detailValid.filter(rec=>(rec.moduleDetails||[]).some(d=>d.blank!=null)).length;
         html+=`<div class="rv-note">按整卷里的大模块明细汇总。用时 ${timeSamples}/${n} 套有数据；正确率 ${accSamples}/${n} 套；未做 ${blankSamples}/${n} 套。正确率＝做对÷实际作答；没填的模块显示“—”，不算0。${timeSamples===0?"<br>记录整卷时展开「大模块明细」，只填有把握的部分即可。":""}</div>`;
       }
-      if(pendingCount) html+=`<div class="rv-data-warning">另有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前未计入周复盘。</div>`;
+      if(pendingCount) html+=`<div class="rv-data-warning">另有${pendingCount}套整卷的整卷与大模块明细合计待核对，核对前未计入5套小结。</div>`;
     }
     body.innerHTML=html;
     const key=recent.map(r=>r.id).join("|");
@@ -1988,14 +2081,15 @@ if ("serviceWorker" in navigator) {
     const note=$r("rvWeekNote").value.trim().slice(0,240);
     if(!tags.length&&!note){ showMsg("rvWeekMsg","至少选一个错因，或写下一次只改的一件事。"); return; }
     let existing=rvWeeklies.find(w=>w.windowIds.join("|")===key), rollback=null, item=null;
-    if(existing){ rollback={tags:existing.tags.slice(),note:existing.note,createdAt:existing.createdAt}; existing.tags=tags; existing.note=note; existing.createdAt=Date.now(); }
-    else { item={id:newId("weekly"),createdAt:Date.now(),windowIds,tags,note}; rvWeeklies.push(item); }
+    const now=Date.now();
+    if(existing){ rollback={tags:existing.tags.slice(),note:existing.note,createdAt:existing.createdAt,updatedAt:existing.updatedAt}; existing.tags=tags; existing.note=note; existing.createdAt=now; existing.updatedAt=now; }
+    else { item={id:newId("weekly"),createdAt:now,updatedAt:now,windowIds,tags,note}; rvWeeklies.push(item); }
     if(!writeJSON(KEY_WEEKLY,rvWeeklies)){
       if(existing&&rollback) Object.assign(existing,rollback); else if(item&&rvWeeklies[rvWeeklies.length-1]===item) rvWeeklies.pop();
       showMsg("rvWeekMsg","本机保存失败，请检查浏览器存储空间。"); return;
     }
-    renderWeekly(); showMsg("rvWeekMsg",existing?"已更新这次周复盘。":"已保存这次周复盘。","info");
-    if(typeof toast==="function") toast("周复盘已保存");
+    renderWeekly(); showMsg("rvWeekMsg",existing?"已更新这次5套小结。":"已保存这次5套小结。","info");
+    if(typeof toast==="function") toast("5套小结已保存");
   }
 
   function renderReviewUI(){
@@ -2039,10 +2133,10 @@ if ("serviceWorker" in navigator) {
       if(value==null){ timeInvalid=true; break; }
       timeSum+=value;
     }
-    if(timeCount>0&&!timeInvalid){
+    if(timeCount===SETTINGS.modules.length&&!timeInvalid){
       time.value=fmtTimeInput(timeSum); time.readOnly=true; time.classList.add("rv-auto");
-      time.title=timeCount===SETTINGS.modules.length?"已由五个大模块的用时自动合计":`已按填写的${timeCount}个大模块用时合计，还有${SETTINGS.modules.length-timeCount}个模块未填用时`;
-      rvTimeWasAuto=true; rvTimeAutoInfo={active:true,count:timeCount,sum:timeSum};
+      time.title="已由五个大模块的用时自动合计"; rvTimeWasAuto=true;
+      rvTimeAutoInfo={active:true,count:timeCount,sum:timeSum,invalid:false};
     } else {
       if(rvTimeWasAuto) time.value="";
       rvTimeWasAuto=false; time.readOnly=false; time.classList.remove("rv-auto"); time.title="";
@@ -2082,6 +2176,7 @@ if ("serviceWorker" in navigator) {
     updateFullPreview();
   }
   let rvCompletionWasNeeded=false, rvTimeWasAuto=false, rvTimeAutoInfo={active:false,count:0,sum:null,invalid:false};
+  let rvFormTouched=false, rvDateAutoValue=localDate(), rvModuleFormTouched=false, rvModuleDateAuto=localDate();
   function updateCompletionVisibility(){
     const fold=$r("rvCompletionFold"); if(!fold) return;
     const blank=intOf($r("rvFullBlank").value), need=blank!=null&&blank>0;
@@ -2097,7 +2192,8 @@ if ("serviceWorker" in navigator) {
     const a=readPaperStructure(), f=SETTINGS.full, w=SETTINGS.weights;
     const total=a.ok?a.jt+a.mt+a.st:null, correct=intOf($r("rvFullCorrect").value), blank=intOf($r("rvFullBlank").value);
     if(a.ok&&correct!=null&&blank!=null){
-      const detailCheck=readFullModuleDetails(), liveAudit=moduleDetailAudit({moduleDetails:detailCheck.items,total,correct,blank,time:parseTimeInput($r("rvFullTime").value)});
+      const liveJudge=a.jt>0?intOf($r("rvFullJudge").value):0, liveMulti=a.mt>0?intOf($r("rvFullMulti").value):0, liveSingle=intOf($r("rvFullSingle").value);
+      const detailCheck=readFullModuleDetails(), liveAudit=moduleDetailAudit({moduleDetails:detailCheck.items,total,correct,blank,time:parseTimeInput($r("rvFullTime").value),judgeTotal:a.jt,multiTotal:a.mt,singleTotal:a.st,judgeCorrect:liveJudge,multiCorrect:liveMulti,singleCorrect:liveSingle});
       if(!detailCheck.errs.length&&!detailCheck.hard.length&&liveAudit.issues.length){
         const issueTitle=moduleDetailIssueTitle(liveAudit);
         host.classList.add("rv-preview-invalid");
@@ -2114,9 +2210,13 @@ if ("serviceWorker" in navigator) {
     const raw=(j!=null&&m!=null&&s!=null)?j*w.judge+m*w.multi+s*w.single:null, max=a.ok?a.jt*w.judge+a.mt*w.multi+a.st*w.single:null;
     const score=raw!=null&&max>0?raw/max*100:null;
     html+=fmtPreviewItem("折算分",score!=null?fmtScore(score):"—");
-    if(rvTimeAutoInfo.active&&rvTimeAutoInfo.count<SETTINGS.modules.length){
-      const timeSource=`已填 ${rvTimeAutoInfo.count}/${SETTINGS.modules.length} 个模块，用时自动合计 ${fmtTimeInput(rvTimeAutoInfo.sum)}；还有 ${SETTINGS.modules.length-rvTimeAutoInfo.count} 个模块未填用时`;
-      html+=fmtPreviewItem("用时来源",timeSource);
+    if(!rvTimeAutoInfo.active&&rvTimeAutoInfo.count>0){
+      const hint=rvTimeAutoInfo.invalid?`明细用时格式有误，整卷用时仍需手填`:`明细用时已填 ${rvTimeAutoInfo.count}/${SETTINGS.modules.length} 个模块，尚不能代替整卷用时；请补齐5项或手填整卷用时`;
+      html+=fmtPreviewItem("明细用时",hint);
+    }
+    if(rvTimeAutoInfo.active&&rvEditingFullId){
+      const orig=rvFull.find(r=>r.id===rvEditingFullId);
+      if(orig&&Math.abs(rvTimeAutoInfo.sum-orig.time)>0.0001) html+=fmtPreviewItem("注意",`整卷用时将由原 ${fmtDuration(orig.time)} 改为明细合计 ${fmtDuration(rvTimeAutoInfo.sum)}，保存后判定与阶段会按新用时重算`);
     }
     host.innerHTML=html+fmtPreviewItem("作答正确率",pct(answered))+fmtPreviewItem("题量正确率",pct(quantity));
   }
@@ -2147,15 +2247,25 @@ if ("serviceWorker" in navigator) {
   function resetFullForm(){
     const f=SETTINGS.full;
     $r("rvFullJudgeTotal").value=String(f.judgeDefault); $r("rvFullMultiTotal").value=String(f.multiDefault); $r("rvFullSingleTotal").value=String(f.singleDefault);
-    $r("rvFullDate").value=localDate();
+    rvDateAutoValue=localDate(); rvFormTouched=false;
+    $r("rvFullDate").value=rvDateAutoValue;
     for(const id of ["rvFullCorrect","rvFullBlank","rvFullTime","rvFullJudge","rvFullMulti","rvFullSingle","rvFullDataDone","rvFullMathDone"]) $r(id).value="";
     SETTINGS.modules.forEach((m,i)=>{ $r(`rvDet${i}Total`).value=String(m.total); $r(`rvDet${i}Correct`).value=""; $r(`rvDet${i}Blank`).value="0"; $r(`rvDet${i}Time`).value=""; });
     rvTimeWasAuto=false;
     rvTimeAutoInfo={active:false,count:0,sum:null,invalid:false};
     updateStructureUI();
   }
+  function refreshDefaultDates(){
+    const today=localDate();
+    if(!rvEditingFullId&&!rvFormTouched&&rvDateAutoValue!==today){
+      rvDateAutoValue=today; $r("rvFullDate").value=today;
+    }
+    if(!rvModuleFormTouched&&rvModuleDateAuto!==today){
+      rvModuleDateAuto=today; $r("rvModDate").value=today;
+    }
+  }
   function resetModuleForm(){
-    $r("rvModDate").value=localDate(); $r("rvModName").value=""; for(const id of ["rvModTotal","rvModCorrect","rvModTime"]) $r(id).value=""; updateModulePreview();
+    rvModuleDateAuto=localDate(); rvModuleFormTouched=false; $r("rvModDate").value=rvModuleDateAuto; $r("rvModName").value=""; for(const id of ["rvModTotal","rvModCorrect","rvModTime"]) $r(id).value=""; updateModulePreview();
   }
   function updateFullFormMode(){
     $r("rvSaveFull").textContent=rvEditingFullId?"保存修改":"保存并判定";
@@ -2184,7 +2294,7 @@ if ("serviceWorker" in navigator) {
     if(rec.blank>0) $r("rvCompletionFold").open=true;
     updateFullPreview();
     switchTab("full");
-    showMsg("rvFullMsg",`正在修改 ${rec.date} 的整卷。保存修改后，最近整卷、趋势、阶段和周复盘会一起重算。`,"info");
+    showMsg("rvFullMsg",`正在修改 ${rec.date} 的整卷。保存修改后，最近整卷、趋势、阶段和5套小结会一起重算。`,"info");
     const form=$r("rvFullForm"); if(form&&form.scrollIntoView) requestAnimationFrame(()=>form.scrollIntoView({block:"start",behavior:"smooth"}));
   }
   function clearFullFormAction(){
@@ -2195,12 +2305,13 @@ if ("serviceWorker" in navigator) {
 
   function saveFull(){
     hideMsg("rvFullMsg"); closeRvKeypad();
-    const date=$r("rvFullDate").value; if(!validDate(date)){ showMsg("rvFullMsg","请先选择有效的考试日期。"); return; }
+    const date=$r("rvFullDate").value; if(!validDate(date)){ showMsg("rvFullMsg","考试日期无效，请刷新页面后重试。"); return; }
     const f=SETTINGS.full, errs=[], hard=[], warnings=[];
+    const original=rvEditingFullId?rvFull.find(r=>r.id===rvEditingFullId):null;
     const a=readPaperStructure(); if(!a.ok) errs.push("判断、多选、单选三类题量都要填非负整数（没有的题型填0）");
     syncAutoCorrectFields();
     const correct=intOf($r("rvFullCorrect").value), blank=intOf($r("rvFullBlank").value), time=parseTimeInput($r("rvFullTime").value);
-    if(correct==null) errs.push("做对题数未填或不是非负整数"); if(blank==null) errs.push("未做题数未填或不是非负整数"); if(time==null) errs.push("用时格式应为分:秒（如18:35）或分钟数");
+    if(correct==null) errs.push("做对题数未填或不是非负整数"); if(blank==null) errs.push("未做题数未填或不是非负整数"); if(time==null) errs.push("用时格式应为分:秒（如18:35）或整数分钟");
     if(errs.length){ showMsg("rvFullMsg","没有保存："+errs.join("；")+"。"); return; }
     let total=a.jt+a.mt+a.st;
     if(total<=0) hard.push("判断＋多选＋单选的总题量必须大于0");
@@ -2215,6 +2326,11 @@ if ("serviceWorker" in navigator) {
         if(single<0){ single=null; hard.push("判断正确＋多选正确不能超过做对总数，无法算出单选正确"); }
       }
     }
+    const sumCorrect=(judge||0)+(multi||0)+(single||0);
+    if(sumCorrect!==correct) hard.push(`判断＋多选＋单选正确数合计${sumCorrect}，与整卷做对${correct}不一致`);
+    if(a.jt>0&&judge!=null&&judge>a.jt) hard.push(`判断正确${judge}>判断题量${a.jt}`);
+    if(a.mt>0&&multi!=null&&multi>a.mt) hard.push(`多选正确${multi}>多选题量${a.mt}`);
+    if(a.st>0&&single!=null&&single>a.st) hard.push(`单选正确${single}>单选题量${a.st}`);
     const dataRaw=$r("rvFullDataDone").value.trim(), mathRaw=$r("rvFullMathDone").value.trim();
     let dataDone=null,mathDone=null;
     if(blank>0){
@@ -2229,19 +2345,13 @@ if ("serviceWorker" in navigator) {
     if(hard.length){ showMsg("rvFullMsg","没有保存："+hard.join("；")+"。"); return; }
     const detailAudit=moduleDetailAudit({moduleDetails:detailResult.items,total,correct,blank,time});
     if(detailAudit.issues.length){ showMsg("rvFullMsg","没有保存："+detailAudit.issues.join("；")+"。请把两边改成一致后再保存；也可以只填写部分大模块，留空其余项。"); return; }
-    const sumCorrect=(judge||0)+(multi||0)+(single||0);
-    if(sumCorrect!==correct) warnings.push(`判断＋多选＋单选正确数＝${sumCorrect}，与做对${correct}不一致`);
-    if(a.jt>0&&judge>a.jt) warnings.push(`判断正确${judge}>判断题量${a.jt}`);
-    if(a.mt>0&&multi>a.mt) warnings.push(`多选正确${multi}>多选题量${a.mt}`);
-    if(a.st>0&&single>a.st) warnings.push(`单选正确${single}>单选题量${a.st}`);
-    const timeDetailCount=detailResult.items.filter(d=>d.time!=null).length;
-    if(timeDetailCount>0&&timeDetailCount<SETTINGS.modules.length) warnings.push(`大模块明细只填了${timeDetailCount}/${SETTINGS.modules.length}个模块的用时；整卷用时按已填模块自动合计为${fmtDuration(time)}`);
+    if(original&&rvTimeAutoInfo.active&&Math.abs(time-original.time)>0.0001) warnings.push(`整卷用时原为 ${fmtDuration(original.time)}，保存后将改为五个模块用时合计 ${fmtDuration(time)}；判定与阶段会按新用时重算`);
     if(warnings.length){
       const ok=window.confirm(`请核对，数据不一致：\n• ${warnings.join("\n• ")}\n\n确认这些数字无误并仍要保存吗？`);
       if(!ok){ showMsg("rvFullMsg","已取消保存，请先核对上面的数字。","info"); return; }
     }
-    const original=rvEditingFullId?rvFull.find(r=>r.id===rvEditingFullId):null;
-    const rec={id:original?original.id:newId("full"),kind:"full",date,createdAt:original?original.createdAt:Date.now(),total,correct,blank,time,judgeTotal:a.jt,multiTotal:a.mt,singleTotal:a.st,judgeCorrect:judge,multiCorrect:multi,singleCorrect:single,dataDone,mathDone,moduleDetails:detailResult.items,warnings};
+    const enteredDate=original?(original.enteredDate||original.date):date;
+    const rec={id:original?original.id:newId("full"),kind:"full",date:enteredDate,enteredDate,createdAt:original?original.createdAt:Date.now(),updatedAt:Date.now(),total,correct,blank,time,judgeTotal:a.jt,multiTotal:a.mt,singleTotal:a.st,judgeCorrect:judge,multiCorrect:multi,singleCorrect:single,dataDone,mathDone,moduleDetails:detailResult.items,warnings};
     if(original){
       const idx=rvFull.findIndex(r=>r.id===original.id), old=rvFull[idx]; rvFull[idx]=rec;
       if(!writeJSON(KEY_FULL,rvFull)){ rvFull[idx]=old; showMsg("rvFullMsg","本机保存失败，请检查浏览器存储空间。"); return; }
@@ -2249,7 +2359,7 @@ if ("serviceWorker" in navigator) {
       rvFull.push(rec); if(!writeJSON(KEY_FULL,rvFull)){ rvFull.pop(); showMsg("rvFullMsg","本机保存失败，请检查浏览器存储空间。"); return; }
     }
     rvEditingFullId=null; updateFullFormMode(); resetFullForm(); renderReviewUI();
-    showMsg("rvFullMsg",original?(warnings.length?"已保存修改（含人工确认项），最近整卷、趋势和周复盘已更新。":"已保存修改，最近整卷、趋势和周复盘已更新。"):(warnings.length?"已保存整卷（含人工确认项），本次判定已更新。":"已保存整卷，本次判定已更新。"),"info");
+    showMsg("rvFullMsg",original?(warnings.length?"已保存修改（含人工确认项），最近整卷、趋势和5套小结已更新。":"已保存修改，最近整卷、趋势和5套小结已更新。"):(warnings.length?"已保存整卷（含人工确认项），本次判定已更新。":"已保存整卷，本次判定已更新。"),"info");
     if(typeof toast==="function") toast(original?"修改已保存，复盘已更新":"已保存整卷，判定已更新");
     const verdict=$r("rvLatestVerdict"); if(verdict&&verdict.scrollIntoView) setTimeout(()=>verdict.scrollIntoView({block:"nearest",behavior:"smooth"}),120);
   }
@@ -2261,12 +2371,12 @@ if ("serviceWorker" in navigator) {
     const total=intOf($r("rvModTotal").value), correct=intOf($r("rvModCorrect").value), time=parseTimeInput($r("rvModTime").value);
     if(total==null) errs.push("总题量未填或不是非负整数"); else vals.total=total;
     if(correct==null) errs.push("做对数未填或不是非负整数"); else vals.correct=correct;
-    if(time==null) errs.push("用时格式应为分:秒（如18:35）或分钟数"); else vals.time=time;
+    if(time==null) errs.push("用时格式应为分:秒（如18:35）或整数分钟"); else vals.time=time;
     if(errs.length){ showMsg("rvModMsg","没有保存："+errs.join("；")+"。"); return; }
     if(vals.total<=0) errs.push("总题量必须大于0");
     if(vals.correct>vals.total) errs.push("做对题数不能超过总题量");
     if(errs.length){ showMsg("rvModMsg","没有保存："+errs.join("；")+"。"); return; }
-    const rec={id:newId("mod"),kind:"module",date,createdAt:Date.now(),module,total:vals.total,correct:vals.correct,time:vals.time};
+    const now=Date.now(), rec={id:newId("mod"),kind:"module",date,createdAt:now,updatedAt:now,targetTier:rvState&&rvState.stage==="sprint85"?85:80,module,total:vals.total,correct:vals.correct,time:vals.time};
     rvModules.push(rec); if(!writeJSON(KEY_MODULE,rvModules)){ rvModules.pop(); showMsg("rvModMsg","本机保存失败，请检查浏览器存储空间。"); return; }
     resetModuleForm(); renderReviewUI(); showMsg("rvModMsg",module?"已保存模块记录，本次配速反馈已更新。":"已保存未分类记录：按全场平均配速0.90分钟/题判定。","info");
     if(typeof toast==="function") toast("已保存模块训练");
@@ -2339,28 +2449,45 @@ if ("serviceWorker" in navigator) {
   /* ---------- JSON 导入导出（保留原 records/tomatoes，新增 review） ---------- */
   function buildWorkbenchExportData(){
     replay();
-    return {format:"haibara-workbench", version:2, exportedAt:new Date().toISOString(), records, tomatoes, review:{version:4, full:rvFull, modules:rvModules, weeklies:rvWeeklies, settings:SETTINGS, baseline:BASELINE, state:Object.assign({updatedAt:new Date().toISOString(),autoConfirmed:true},rvState)}};
+    return {format:"haibara-workbench", version:2, exportedAt:new Date().toISOString(), records, tomatoes, review:{version:5, full:rvFull, modules:rvModules, weeklies:rvWeeklies, deleted:rvDeleted, settings:SETTINGS, baseline:BASELINE, state:Object.assign({updatedAt:new Date().toISOString(),autoConfirmed:true},rvState)}};
   }
   window.buildWorkbenchExportData=buildWorkbenchExportData;
 
-  function importReviewData(review){
-    if(!review||typeof review!=="object") return;
-    if(Array.isArray(review.full)){
-      const map=new Map(rvFull.map(r=>[r.id,r]));
-      for(const raw of review.full){ const r=sanitizeFull(raw); if(r) map.set(r.id,r); }
-      rvFull=[...map.values()]; writeJSON(KEY_FULL,rvFull);
+  function importReviewData(review,opts={}){
+    const report={added:0,updated:0,keptNewer:0,same:0,skippedDeleted:0,removedByDelete:0,equalConflicts:0,deletedCandidates:[]};
+    const restoreIds=opts.restoreIds instanceof Set?opts.restoreIds:null;
+    if(!review||typeof review!=="object") return report;
+    const stamp=r=>Number.isFinite(r.updatedAt)&&r.updatedAt>0?r.updatedAt:(Number.isFinite(r.createdAt)?r.createdAt:0);
+    const tombMap=new Map(rvDeleted.map(x=>[x.kind+"|"+x.id,x]));
+    for(const x of sanitizeDeleted(review.deleted)){ const k=x.kind+"|"+x.id, old=tombMap.get(k); if(!old||x.deletedAt>old.deletedAt) tombMap.set(k,x); }
+    // 同步删除：较新的删除标记先移除本机旧副本；之后导入的旧记录若早于删除时间也不会复活。
+    function prune(kind,list){ return list.filter(r=>{ const t=tombMap.get(kind+"|"+r.id); if(t&&t.deletedAt>=stamp(r)){ report.removedByDelete++; return false; } return true; }); }
+    rvFull=prune("full",rvFull); rvModules=prune("module",rvModules); rvWeeklies=prune("weekly",rvWeeklies);
+    function mergeList(kind,list,rawList,sanitize){
+      const map=new Map(list.map(r=>[r.id,r]));
+      for(const raw of rawList||[]){
+        const r=sanitize(raw); if(!r) continue;
+        const key=kind+"|"+r.id, t=stamp(r), tomb=tombMap.get(key), old=map.get(r.id);
+        if(tomb&&tomb.deletedAt>=t){
+          if(restoreIds&&restoreIds.has(key)){ tombMap.delete(key); }
+          else { report.skippedDeleted++; report.deletedCandidates.push({kind,id:r.id}); continue; }
+        }
+        if(tomb&&t>tomb.deletedAt) tombMap.delete(key);
+        if(!old){ map.set(r.id,r); report.added++; }
+        else if(JSON.stringify(old)===JSON.stringify(r)) report.same++;
+        else if(t>stamp(old)){ map.set(r.id,r); report.updated++; }
+        else if(t<stamp(old)) report.keptNewer++;
+        else report.equalConflicts++;
+      }
+      return [...map.values()];
     }
-    if(Array.isArray(review.modules)){
-      const map=new Map(rvModules.map(r=>[r.id,r]));
-      for(const raw of review.modules){ const r=sanitizeModule(raw); if(r) map.set(r.id,r); }
-      rvModules=[...map.values()]; writeJSON(KEY_MODULE,rvModules);
-    }
-    if(Array.isArray(review.weeklies)){
-      const map=new Map(rvWeeklies.map(w=>[w.id,w]));
-      for(const raw of review.weeklies){ const w=sanitizeWeekly(raw); if(w) map.set(w.id,w); }
-      rvWeeklies=[...map.values()]; writeJSON(KEY_WEEKLY,rvWeeklies);
-    }
+    if(Array.isArray(review.full)) rvFull=mergeList("full",rvFull,review.full,sanitizeFull);
+    if(Array.isArray(review.modules)) rvModules=mergeList("module",rvModules,review.modules,sanitizeModule);
+    if(Array.isArray(review.weeklies)) rvWeeklies=mergeList("weekly",rvWeeklies,review.weeklies,sanitizeWeekly);
+    rvDeleted=[...tombMap.values()];
+    writeJSON(KEY_FULL,rvFull); writeJSON(KEY_MODULE,rvModules); writeJSON(KEY_WEEKLY,rvWeeklies); writeJSON(KEY_DELETED,rvDeleted);
     replay();
+    return report;
   }
   window.importReviewData=importReviewData;
   window.renderReviewUI=renderReviewUI;
@@ -2368,7 +2495,7 @@ if ("serviceWorker" in navigator) {
   /* ---------- 事件绑定与启动 ---------- */
   function initReview(){
     writeJSON(KEY_SETTINGS,SETTINGS);
-    writeJSON(KEY_FULL,rvFull); writeJSON(KEY_MODULE,rvModules); writeJSON(KEY_WEEKLY,rvWeeklies);
+    writeJSON(KEY_FULL,rvFull); writeJSON(KEY_MODULE,rvModules); writeJSON(KEY_WEEKLY,rvWeeklies); writeJSON(KEY_DELETED,rvDeleted);
     resetFullForm(); resetModuleForm(); updateFullFormMode(); hideMsg("rvFullMsg"); hideMsg("rvModMsg");
     document.querySelectorAll("[data-rv-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.rvTab)));
     const review=$r("reviewCard");
@@ -2379,6 +2506,7 @@ if ("serviceWorker" in navigator) {
       const kind=del.dataset.rvDel, id=del.dataset.id;
       if(!window.confirm("确定删除这条记录吗？删除后连续达标、阶段和趋势会重新计算。")) return;
       closeRvKeypad();
+      rvDeleted=rvDeleted.filter(x=>!(x.kind===kind&&x.id===id)); rvDeleted.push({kind,id,deletedAt:Date.now()}); writeJSON(KEY_DELETED,rvDeleted);
       if(kind==="full"&&rvEditingFullId===id){ rvEditingFullId=null; updateFullFormMode(); resetFullForm(); }
       if(kind==="full"){ rvFull=rvFull.filter(r=>r.id!==id); writeJSON(KEY_FULL,rvFull); }
       else if(kind==="module"){ rvModules=rvModules.filter(r=>r.id!==id); writeJSON(KEY_MODULE,rvModules); }
@@ -2389,7 +2517,7 @@ if ("serviceWorker" in navigator) {
     document.querySelectorAll(".rv-num").forEach(inp=>{
       inp.addEventListener("input",()=>{
         const isTime=inp.dataset.kpTime==="1", allowDecimal=inp.dataset.kpDecimal==="1";
-        let filtered=isTime?inp.value.replace(/：/g,":").replace(/[^\d:.]/g,""):allowDecimal?inp.value.replace(/[^\d.]/g,""):inp.value.replace(/[^\d]/g,"");
+        let filtered=isTime?inp.value.replace(/[：．]/g,":").replace(/\./g,":").replace(/[^\d:]/g,""):allowDecimal?inp.value.replace(/[^\d.]/g,""):inp.value.replace(/[^\d]/g,"");
         if(allowDecimal&&!isTime){
           const parts=filtered.split("."); filtered=parts.length>1?parts[0]+"."+parts.slice(1).join(""):filtered;
           if(filtered.startsWith(".")) filtered="0"+filtered;
@@ -2398,8 +2526,16 @@ if ("serviceWorker" in navigator) {
         if(inp.closest("#rvFullForm")) updateFullPreview(); else updateModulePreview();
       });
     });
-    $r("rvFullForm").addEventListener("input",()=>hideMsg("rvFullMsg"));
-    $r("rvFullForm").addEventListener("change",()=>hideMsg("rvFullMsg"));
+    $r("rvFullForm").addEventListener("input",()=>{rvFormTouched=true;hideMsg("rvFullMsg");});
+    $r("rvFullForm").addEventListener("change",()=>{rvFormTouched=true;hideMsg("rvFullMsg");});
+    $r("rvFullForm").addEventListener("focusin",refreshDefaultDates);
+    $r("rvModuleForm").addEventListener("input",()=>{rvModuleFormTouched=true;refreshDefaultDates();hideMsg("rvModMsg");});
+    $r("rvModuleForm").addEventListener("change",()=>{rvModuleFormTouched=true;refreshDefaultDates();hideMsg("rvModMsg");});
+    $r("rvModuleForm").addEventListener("focusin",refreshDefaultDates);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshDefaultDates();});
+    window.addEventListener("focus",refreshDefaultDates);
+    window.addEventListener("pageshow",refreshDefaultDates);
+    setInterval(refreshDefaultDates,60000);
     for(const id of ["rvFullTotal","rvFullCorrect","rvFullBlank","rvFullTime","rvFullJudge","rvFullMulti","rvFullSingle","rvFullDataDone","rvFullMathDone"]) $r(id).addEventListener("input",updateFullPreview);
     for(const id of ["rvFullJudgeTotal","rvFullMultiTotal","rvFullSingleTotal"]) $r(id).addEventListener("input",updateStructureUI);
     $r("rvModName").addEventListener("change",updateModulePreview);
