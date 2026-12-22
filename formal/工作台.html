@@ -134,7 +134,7 @@ button{touch-action:manipulation; -webkit-tap-highlight-color:transparent}
 .hero-art img{display:block; width:100%; height:auto; border-radius:16px; border:1px solid var(--line); box-shadow:0 12px 28px rgba(80,50,20,.2); background:var(--panel2)}
 [data-mode="dark"] .hero-art img{box-shadow:0 14px 32px rgba(0,0,0,.5)}
 
-.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,1.5vw,12px); margin-bottom:14px}
+.stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.5vw,12px); margin-bottom:14px}
 .stat{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:clamp(12px,1.8vw,16px); box-shadow:var(--shadow); min-width:0}
 .stat .ic{font-size:17px}
 .stat .num{font-size:clamp(21px,2.8vw,26px); font-weight:800; margin-top:4px; letter-spacing:.3px}
@@ -226,7 +226,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .hero-art{width:150px; flex-basis:150px}
 }
 @media(max-width:720px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:620px){
   .hero{flex-direction:column; align-items:center; text-align:center; padding:18px 16px}
@@ -237,7 +237,7 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
   .panel{border-radius:18px}
 }
 @media(max-width:560px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
   .stat{padding:12px 13px}
   .fgrid{grid-template-columns:1fr 1fr}
   .add-btn{grid-column:1/-1}
@@ -497,6 +497,87 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
   .rv-detail-row input{padding-left:1px; padding-right:1px; font-size:14px}
 }
 
+/* ===== 今日刷题启动卡（v36） ===== */
+.sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+.brush-card{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:clamp(14px,2vw,20px); margin-bottom:14px; box-shadow:var(--shadow); overflow:hidden}
+.brush-card::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--grad); opacity:.85}
+.brush-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.brush-eyebrow{font-size:11px; font-weight:700; color:var(--brand); letter-spacing:.08em; margin-bottom:2px}
+.brush-title{font-size:clamp(19px,2.8vw,24px); font-weight:800; line-height:1.35; color:var(--ink); letter-spacing:.2px}
+.brush-date{color:var(--muted); font-size:12px; white-space:nowrap; padding-top:18px}
+.brush-start{margin-top:12px; padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:var(--focus-bg)}
+.brush-next-label{font-size:12px; font-weight:700; color:var(--brand); margin-bottom:5px}
+.brush-anchor-line{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:15px; font-weight:700; line-height:1.5; color:var(--ink)}
+.brush-slot{display:inline-flex; align-items:center; font-size:11px; color:var(--brand); background:var(--pill-bg); border:1px solid var(--pill-border); border-radius:999px; padding:1px 8px; font-weight:700; line-height:1.6}
+.brush-down{font-size:12px; color:var(--brand); font-weight:700; margin:5px 0 2px}
+.brush-action-text{font-size:clamp(21px,3.4vw,27px); font-weight:800; line-height:1.4; color:var(--ink); letter-spacing:.2px}
+.brush-hint{font-size:12px; color:var(--muted); margin-top:5px; line-height:1.6}
+.brush-primary{margin-top:10px; min-height:46px; padding:10px 18px; border:0; border-radius:12px; background:var(--grad); color:#fff; font:inherit; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 6px 16px rgba(120,70,20,.15); touch-action:manipulation}
+.brush-primary:hover{filter:brightness(1.04)}
+.brush-primary:focus-visible,.brush-actionbtn:focus-visible,.brush-chip:focus-visible,.brush-done-tag:focus-visible,.brush-template:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+.brush-primary:active{transform:translateY(1px)}
+.brush-done-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; font-size:12px; color:var(--muted)}
+.brush-done-tag{padding:4px 9px; border:1px solid var(--good-line); border-radius:999px; background:var(--good-bg); color:var(--good-ink); font:inherit; font-size:11px; font-weight:700; cursor:pointer; min-height:30px}
+.brush-all-done{margin-top:10px; padding:9px 11px; border:1px solid var(--good-line); border-radius:12px; background:var(--good-bg); color:var(--good-ink); font-size:13px; font-weight:700}
+.brush-empty{margin-top:11px; font-size:12px; color:var(--muted)}
+.brush-volume{margin-top:13px; padding-top:12px; border-top:1px dashed var(--line)}
+.brush-volume-row{display:flex; flex-wrap:wrap; align-items:baseline; gap:7px 10px}
+.brush-total{font-size:clamp(28px,4vw,34px); font-weight:800; line-height:1.15; color:var(--brand); letter-spacing:.2px}
+.brush-total small{font-size:13px; font-weight:700; color:var(--muted); margin-left:3px}
+.brush-volume-meta{font-size:12px; color:var(--muted)}
+.brush-zero{font-size:12px; color:var(--muted); line-height:1.7}
+.brush-groups{display:flex; flex-wrap:wrap; gap:5px; margin-top:8px}
+.brush-group{display:inline-flex; align-items:center; justify-content:center; width:19px; height:19px; border-radius:6px; border:1px solid var(--line); background:var(--panel2); box-sizing:border-box; font-size:12px; font-weight:800; line-height:1}
+.brush-group.on{background:var(--good-bg); border-color:var(--good-line); color:var(--good-ink)}
+.brush-group.on::after{content:"✓"}
+.brush-peak{margin-top:11px; padding:10px 11px; border:1px solid var(--warn-line); border-radius:12px; background:var(--warn-bg)}
+.brush-peak-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 8px; font-size:12px; color:var(--ink); font-weight:700}
+.brush-peak-note{font-size:12px; color:var(--muted); margin-top:6px; line-height:1.65}
+.brush-peak .brush-groups{margin-top:7px}
+.brush-actions{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
+.brush-actionbtn{padding:7px 10px; min-height:38px; border:1px solid var(--line); border-radius:9px; background:transparent; color:var(--muted); font:inherit; font-size:12px; font-weight:600; cursor:pointer; touch-action:manipulation}
+.brush-actionbtn:hover,.brush-actionbtn[aria-expanded="true"]{border-color:var(--brand); color:var(--brand); background:var(--pill-bg)}
+.brush-edit,.brush-recent{margin-top:11px; padding:11px; border:1px dashed var(--line); border-radius:13px; background:var(--panel2)}
+.brush-edit-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px; margin-bottom:4px}
+.brush-edit-head b{font-size:13px; color:var(--ink)}
+.brush-edit-head span{font-size:11px; color:var(--muted)}
+.brush-edit-note{font-size:12px; color:var(--muted); line-height:1.65; margin-bottom:7px}
+.brush-edit-row{padding:9px; margin-top:7px; border:1px solid var(--line); border-radius:11px; background:var(--panel)}
+.brush-edit-fields{display:grid; grid-template-columns:minmax(70px,auto) minmax(0,1fr) minmax(0,1fr); gap:6px; align-items:center}
+.brush-input,.brush-select{width:100%; min-width:0; padding:8px 8px; border:1px solid var(--line); border-radius:8px; background:var(--panel2); color:var(--ink); font:inherit; font-size:13px; line-height:1.4}
+.brush-edit-meta{display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:6px; font-size:11px; color:var(--muted)}
+.brush-edit-meta label{display:inline-flex; align-items:center; gap:4px; color:var(--ink); font-size:12px}
+.brush-edit-meta input{accent-color:var(--brand)}
+.brush-edit-meta button{margin-left:auto}
+.brush-template-title{font-size:11px; color:var(--muted); margin-top:10px; margin-bottom:5px}
+.brush-template-list{display:flex; flex-wrap:wrap; gap:5px}
+.brush-chip,.brush-template,.brush-done-tag{padding:5px 8px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink); font:inherit; font-size:11px; font-weight:600; cursor:pointer; min-height:34px}
+.brush-chip:hover,.brush-template:hover{border-color:var(--brand); color:var(--brand)}
+.brush-chip:disabled,.brush-template:disabled{opacity:.45; cursor:not-allowed}
+.brush-edit-actions{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.brush-save{border-color:var(--brand); color:var(--brand); background:var(--pill-bg); font-weight:800}
+.brush-recent-title{font-size:13px; font-weight:700; color:var(--ink)}
+.brush-days{display:grid; grid-template-columns:repeat(14,minmax(0,1fr)); gap:4px; margin-top:8px}
+.brush-day{height:14px; border-radius:999px; border:1px solid var(--line); background:var(--panel); min-width:0}
+.brush-day.active{background:var(--good-bg); border-color:var(--good-line)}
+.brush-recent-summary{font-size:12px; color:var(--ink); margin-top:8px; line-height:1.65}
+.brush-recent-note{font-size:11px; color:var(--muted); margin-top:3px}
+.brush-card.celebrate{animation:brushGlow .62s ease-out}
+@keyframes brushGlow{0%{box-shadow:0 0 0 0 var(--good-line),var(--shadow)}100%{box-shadow:0 0 0 9px transparent,var(--shadow)}}
+@media(prefers-reduced-motion:reduce){.brush-card.celebrate{animation:none}.brush-primary:active{transform:none}}
+@media(max-width:620px){
+  .brush-date{padding-top:20px; font-size:11px}
+  .brush-edit-fields{grid-template-columns:1fr}
+  .brush-edit-fields .brush-to{display:none}
+  .brush-input,.brush-select{font-size:16px}
+}
+@media(max-width:380px){
+  .brush-card{padding:14px; border-radius:18px}
+  .brush-start{padding:10px}
+  .brush-primary{width:100%}
+  .brush-day{height:12px}
+}
+
 </style>
 </head>
 <body>
@@ -528,13 +609,17 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
 
   <div class="sleep" id="sleep">🛏️ 红线：21:30 停笔 · 22:00 手机放客厅 · 22:30 上床</div>
 
+  <section class="brush-card" id="brushCard">
+    <div id="brushInner"></div>
+    <div id="brushLive" class="sr-only" aria-live="polite"></div>
+  </section>
+
   <div class="stats">
     <div class="stat clickable" id="rateCard" title="点击切换：近 7 天正确率 / 总正确率">
       <div class="ic">📈</div><div class="num b" id="s-rate">--</div><div class="lbl" id="s-rate-label">近 7 天正确率 ⇄</div>
     </div>
     <div class="stat"><div class="ic">🔥</div><div class="num g" id="s-streak">0</div><div class="lbl">连续学习天数</div></div>
     <div class="stat"><div class="ic">📚</div><div class="num a" id="s-totalq">0</div><div class="lbl">累计题量</div></div>
-    <div class="stat"><div class="ic">✍️</div><div class="num r" id="s-q">0</div><div class="lbl">今日题量</div></div>
   </div>
 
   <div class="panel">
@@ -872,7 +957,7 @@ function renderStats(){
   $("#s-rate-label").textContent = (rateView === "all" ? "总正确率" : "近 7 天正确率") + " ⇄";
   $("#s-streak").textContent = computeStreak();
   $("#s-totalq").textContent = totalQuestions();
-  $("#s-q").textContent = entriesOf(todayKey()).reduce((a,e)=>a+e.total,0);
+  const legacyToday = $("#s-q"); if(legacyToday) legacyToday.textContent = entriesOf(todayKey()).reduce((a,e)=>a+e.total,0);
 }
 $("#rateCard").addEventListener("click", ()=>{
   rateView = rateView === "all" ? "7d" : "all";
@@ -1092,6 +1177,7 @@ reader.onload = ()=>{
       renderStats(); renderChart(); renderEntries(); renderFocus();
       if(window.renderReviewUI) window.renderReviewUI();
       const lines=[`复盘记录：新增 ${report.added} 条，采用导入的较新版本 ${report.updated} 条，保留本机较新 ${report.keptNewer} 条，相同 ${report.same} 条。`];
+      if(report.brushPlanUpdated||report.brushDaysMerged) lines.push(`刷题启动记录：${report.brushPlanUpdated?"采用导入的较新锚点设置":"锚点设置保留本机"}${report.brushDaysMerged?`，合并 ${report.brushDaysMerged} 天启动标记`:""}。`);
       if(report.skippedDeleted||report.removedByDelete) lines.push(`已删除保护：跳过旧备份里的已删除记录 ${report.skippedDeleted} 条，按删除标记移除本机旧副本 ${report.removedByDelete} 条。`);
       if(report.equalConflicts) lines.push(`有 ${report.equalConflicts} 条修改时间相同但内容不同，已保留本机版本。`);
       if(legacyAdded||legacyKept||legacyUpdated) lines.push(`旧快速记录：补入 ${legacyAdded} 个日期，保留本机 ${legacyKept} 个，按确认覆盖 ${legacyUpdated} 个。`);
@@ -1141,13 +1227,13 @@ function scheduleMidnightRender(){
     const t=new Date(now.getFullYear(),now.getMonth(),now.getDate(),hh,mm,0,0).getTime();
     if(t>now.getTime()&&t<next) next=t;
   }
-  midnightTimer=setTimeout(()=>{ renderMeta(); scheduleMidnightRender(); }, Math.max(100,next-now.getTime()+100));
+  midnightTimer=setTimeout(()=>{ renderMeta(); if(window.renderBrushCard) window.renderBrushCard(); scheduleMidnightRender(); }, Math.max(100,next-now.getTime()+100));
 }
 document.addEventListener("visibilitychange", ()=>{
-  if(!document.hidden){ renderMeta(); scheduleMidnightRender(); }
+  if(!document.hidden){ renderMeta(); if(window.renderBrushCard) window.renderBrushCard(); scheduleMidnightRender(); }
 });
-window.addEventListener("focus", ()=>{ renderMeta(); scheduleMidnightRender(); });
-window.addEventListener("pageshow", ()=>{ renderMeta(); scheduleMidnightRender(); });
+window.addEventListener("focus", ()=>{ renderMeta(); if(window.renderBrushCard) window.renderBrushCard(); scheduleMidnightRender(); });
+window.addEventListener("pageshow", ()=>{ renderMeta(); if(window.renderBrushCard) window.renderBrushCard(); scheduleMidnightRender(); });
 
 function renderArch(){
   const tb=$("#arch"); let rows="<tr><th>项目</th><th>收入</th></tr>";
@@ -2001,7 +2087,7 @@ window.addEventListener("resize", ()=>{
        <b>自动阶段：</b>基础阶段小目标65→70→75，每个连续3次达标自动升一档；75分连续3次达标自动进入“稳定80训练”，稳定80连续3次≥80进入“冲85”，冲85连续3次≥85标为已达成。非基础阶段连续2次未达当前阶段线，或一次未做>15／资料整块放弃，自动回退上一阶段。<br>
        <b>模块训练：</b>只保留五大模块：常识应用、言语理解、数量关系、判断推理、资料分析。正确率＝做对÷实际总题量；按每题配速：本次允许用时＝实际题量×（考场用时÷整卷题量），实际配速≤目标配速算配速达标。五模块标准：${esc(moduleRules)}。模块名留空＝未分类，也判配速：按整卷平均90÷100＝0.90分钟/题，正确率只展示。模块目标是“用标准卷交接目标题数÷标准题量”换算出的固定正确率基准：80档（常识83.3%、言语85%、数量66.7%、判断80%、资料80%），85档（90%、85%、80%、92%、90%）。即使你按本卷实际模块题量填写明细，也沿用这同一组正确率基准，不按实际题量重算目标题数。每条模块训练记录保存当时的80/85档目标，历史按当时的档位判定；旧记录没有字段的按80档处理。模块不触发阶段。<br>
        <b>数据：</b>整卷/模块用复盘本地键保存并随新版JSON导出；番茄钟仍用原键。顶部统计、连续学习天数、正确率曲线现在由新版整卷＋模块记录自动派生，旧版遗留快速记录作为历史一并计入。阶段状态由复盘记录自动派生，删除或导入后自动重算。<br>
-        <b>大模块明细与5套小结：</b>整卷里的“大模块明细”完全可选，只填部分有把握的模块也可以；明细本身不改变分数权重。题量、未做已按标准预填且可改。五个大模块的做对全填时，总做对自动等于五项之和。只有五个大模块的用时都填写有效时，整卷用时才自动等于五项之和并锁定；只填部分时只提示“明细已填X/5，尚不能代替整卷用时”，绝不把部分和当成整卷用时，整卷用时仍需手填；全部清空后才恢复手填。修改旧记录如自动合计与原先手填不同，预览和保存前都会明确提示将如何改变判定。五个大模块都填了明细时，题量、做对、未做、用时各自合计必须与整卷对应数值一致，否则不保存。旧记录或新记录若整卷题型题量与大模块明细合计不一致（或其他对应合计不一致），只显示“整卷题型题量与大模块明细合计不一致”等待核对项，暂不生成判定、结论、模块卡、丢分最多，也不计入阶段、趋势、顶部统计和5套小结；在“整卷复盘档案”点“修改”纠正并保存后，最近整卷、趋势和阶段会一起重算恢复。单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35）或时:分:秒，也支持整数分钟（如18）；不接受小数点分钟，输入18.35会按18:35理解；5套小结固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在5套小结里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>上次目标验证：</b>每套有效整卷复盘后，系统自动为下一套定一个可检查的目标：整套达标时是“继续保持整套达标”；否则按本轮第一优先项定“总用时≤90分钟／未做≤10题／资料完成≥8题／多选正确≥7题／数学运算完成≥6题／折算分达到本套阶段线”。下次录入有效整卷后，最近判定卡直接显示“上次目标→已达成/未达成/不适用”，并给出本次实际值；目标验证只反馈上一轮行动，不改变本次达标、阶段或趋势。缺失类型数据的旧记录会跳过；不把待核对或信息不足的整卷当“本次验证”。历史“看当时复盘”同时保留该套给下一套定的目标与它收到的上次验证。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多或错题最多、要盯的模块、结论）。结论会直接点名哪些模块正确率未达目标、哪些模块用时超预算，历史“看当时复盘”不展开详细卡片也能知道具体模块。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
+        <b>大模块明细与5套小结：</b>整卷里的“大模块明细”完全可选，只填部分有把握的模块也可以；明细本身不改变分数权重。题量、未做已按标准预填且可改。五个大模块的做对全填时，总做对自动等于五项之和。只有五个大模块的用时都填写有效时，整卷用时才自动等于五项之和并锁定；只填部分时只提示“明细已填X/5，尚不能代替整卷用时”，绝不把部分和当成整卷用时，整卷用时仍需手填；全部清空后才恢复手填。修改旧记录如自动合计与原先手填不同，预览和保存前都会明确提示将如何改变判定。五个大模块都填了明细时，题量、做对、未做、用时各自合计必须与整卷对应数值一致，否则不保存。旧记录或新记录若整卷题型题量与大模块明细合计不一致（或其他对应合计不一致），只显示“整卷题型题量与大模块明细合计不一致”等待核对项，暂不生成判定、结论、模块卡、丢分最多，也不计入阶段、趋势、顶部统计和5套小结；在“整卷复盘档案”点“修改”纠正并保存后，最近整卷、趋势和阶段会一起重算恢复。单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35）或时:分:秒，也支持整数分钟（如18）；不接受小数点分钟，输入18.35会按18:35理解；5套小结固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在5套小结里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>上次目标验证：</b>每套有效整卷复盘后，系统自动为下一套定一个可检查的目标：整套达标时是“继续保持整套达标”；否则按本轮第一优先项定“总用时≤90分钟／未做≤10题／资料完成≥8题／多选正确≥7题／数学运算完成≥6题／折算分达到本套阶段线”。下次录入有效整卷后，最近判定卡直接显示“上次目标→已达成/未达成/不适用”，并给出本次实际值；目标验证只反馈上一轮行动，不改变本次达标、阶段或趋势。缺失类型数据的旧记录会跳过；不把待核对或信息不足的整卷当“本次验证”。历史“看当时复盘”同时保留该套给下一套定的目标与它收到的上次验证。<br><b>今日刷题启动卡：</b>首屏先显示一个启用的具体锚点（最多3条，可改/可停用）；点“这一步我做了”只记这个锚点今天做过、给轻反馈，不增加题量，也不影响判定。真实题量只从下面全卷/模块自动汇总：今日已做＝当天有效整卷的实际作答（总题量−未做）＋当天模块训练的总题量，不读旧快速记录，不展示来源拆解，待核对整卷修正后才计入。每满50题显示一个已完成组；到1000题只显示“高峰日”，不是每日目标；“今天想多做一点”仅为可选冲刺显示；“今天先不提醒”只隐藏当天提示，次日恢复。最近14天只是自动只读回顾，只记实际启动与题量，空白就是留白。锚点配置、启动标记在localStorage并随新版备份导出导入，不联网。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多或错题最多、要盯的模块、结论）。结论会直接点名哪些模块正确率未达目标、哪些模块用时超预算，历史“看当时复盘”不展开详细卡片也能知道具体模块。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
   }
 
   /* ---------- 顶部统计/曲线：现在由新版整卷＋模块记录自动派生（旧快速记录只作历史并入） ---------- */
@@ -2039,7 +2125,7 @@ window.addEventListener("resize", ()=>{
     $r("s-streak").textContent=String(streak);
     $r("s-totalq").textContent=String(allTotal);
     const today=map.get(localDate(new Date()));
-    $r("s-q").textContent=String(today?today.total:0);
+    const todayStat=$r("s-q"); if(todayStat)todayStat.textContent=String(today?today.total:0);
   }
   function renderUnifiedChart(){
     const box=$r("chart");
@@ -2063,6 +2149,195 @@ window.addEventListener("resize", ()=>{
     svg+="</svg>";
     const cap=n?`最新：<b style="color:var(--brand)">${fmtScore(points[n-1].score)}分</b>（${esc(points[n-1].date)}）· 虚线=当前阶段目标${target}分`:`还没有有效的完整整卷折算分 · 虚线=当前阶段目标${target}分`;
     box.innerHTML=svg+`<div class="chart-cap">${cap}<br>目标虚线只在有效整卷上判定；连续达标3次后，自动切到下一档：65→70→75→80→85。</div>`;
+  }
+
+  /* ---------- 今日刷题启动卡（v36）：提示、仪式标记、只读题量 ---------- */
+  const KEY_BRUSH_PLAN="wb_brush_plan_v1", KEY_BRUSH_DAYS="wb_brush_days_v1";
+  const BRUSH_SLOTS=["早上","中午","晚上","随时"];
+  const BRUSH_DEFAULT_ANCHORS=[
+    {id:"morning",slot:"早上",after:"喝下今天第一口水之后",action:"打开题库，做1题",enabled:true},
+    {id:"noon",slot:"中午",after:"把吃完的碗放进水池之后",action:"做5题",enabled:true},
+    {id:"evening",slot:"晚上",after:"洗完澡、擦干头发之后",action:"做1题",enabled:true}
+  ];
+  const BRUSH_TEMPLATES=[
+    {label:"刷牙后",slot:"早上",after:"刷完牙、把牙刷放回杯子里之后",action:"做1题"},
+    {label:"冲水后",slot:"随时",after:"上完厕所、冲完水之后",action:"做1题"},
+    {label:"第一口水后",slot:"早上",after:"倒完一杯水、喝下第一口之后",action:"做1题"},
+    {label:"开台灯后",slot:"随时",after:"坐到书桌前、打开台灯之后",action:"做1题"},
+    {label:"手机充电后",slot:"随时",after:"把手机放到充电器上之后",action:"做1题"},
+    {label:"锁屏后",slot:"随时",after:"关掉视频、锁屏之后",action:"做1题"},
+    {label:"退出游戏后",slot:"晚上",after:"游戏打完一局、退出之后",action:"做1题"},
+    {label:"碗进水槽后",slot:"中午",after:"把外卖盒或碗放进水槽之后",action:"做5题"}
+  ];
+  const brushUi={editOpen:false,recentOpen:false};
+  function brushCleanText(v,max){ if(typeof v!=="string")return ""; return v.replace(/\s+/g," ").trim().slice(0,max); }
+  function defaultBrushPlan(){ return {version:1,updatedAt:0,anchors:BRUSH_DEFAULT_ANCHORS.map(a=>Object.assign({},a))}; }
+  function sanitizeBrushPlan(raw){
+    if(!raw||typeof raw!=="object"||!Array.isArray(raw.anchors))return null;
+    const anchors=[],seen=new Set();
+    for(const a of raw.anchors){
+      if(!a||typeof a!=="object")continue;
+      const after=brushCleanText(a.after,40),action=brushCleanText(a.action,40); if(!after||!action)continue;
+      let id=(typeof a.id==="string"&&/^[A-Za-z0-9_-]{1,100}$/.test(a.id))?a.id:newId("anchor"); if(seen.has(id))id=newId("anchor");
+      const slot=BRUSH_SLOTS.includes(a.slot)?a.slot:"随时";
+      anchors.push({id,slot,after,action,enabled:a.enabled!==false}); seen.add(id); if(anchors.length>=3)break;
+    }
+    return {version:1,updatedAt:Number.isFinite(raw.updatedAt)?raw.updatedAt:0,anchors};
+  }
+  function loadBrushPlan(){ const raw=readJSON(KEY_BRUSH_PLAN,null); return sanitizeBrushPlan(raw)||defaultBrushPlan(); }
+  function sanitizeBrushDays(raw){
+    const out={}; if(!raw||typeof raw!=="object"||Array.isArray(raw))return out;
+    for(const [date,v] of Object.entries(raw)){
+      if(!validDate(date)||!v||typeof v!=="object")continue;
+      const done=Array.isArray(v.doneAnchorIds)?[...new Set(v.doneAnchorIds.filter(x=>typeof x==="string"&&x.length<=100))].slice(0,20):[];
+      const item={doneAnchorIds:done,peakStarted:v.peakStarted===true,hidePrompt:v.hidePrompt===true};
+      if(done.length||item.peakStarted||item.hidePrompt)out[date]=item;
+    }
+    return out;
+  }
+  let rvBrushPlan=loadBrushPlan();
+  let rvBrushDays=sanitizeBrushDays(readJSON(KEY_BRUSH_DAYS,{}));
+  function getBrushDay(date){ const d=rvBrushDays[date]; return d?{doneAnchorIds:Array.isArray(d.doneAnchorIds)?d.doneAnchorIds.slice():[],peakStarted:!!d.peakStarted,hidePrompt:!!d.hidePrompt}:{doneAnchorIds:[],peakStarted:false,hidePrompt:false}; }
+  function saveBrushDay(date,obj){
+    const clean={doneAnchorIds:[...new Set((obj.doneAnchorIds||[]).filter(x=>typeof x==="string"&&x.length<=100))].slice(0,20),peakStarted:!!obj.peakStarted,hidePrompt:!!obj.hidePrompt};
+    if(clean.doneAnchorIds.length||clean.peakStarted||clean.hidePrompt)rvBrushDays[date]=clean; else delete rvBrushDays[date];
+    return writeJSON(KEY_BRUSH_DAYS,rvBrushDays);
+  }
+  function brushVolumeFor(date){
+    let total=0;
+    for(const r of rvFull){ if(r.date!==date)continue; const c=computeFull(r); if(c.eligible)total+=Math.max(0,r.total-r.blank); }
+    for(const r of rvModules){ if(r.date===date)total+=r.total; }
+    return total;
+  }
+  function brushDayLabel(date){
+    const d=new Date(date+"T00:00:00"); const wd="日一二三四五六"[d.getDay()];
+    return `${d.getMonth()+1}月${d.getDate()}日 周${wd}`;
+  }
+  function brushRecentDates(n=14){
+    const now=new Date(),out=[]; for(let i=n-1;i>=0;i--)out.push(localDate(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i))); return out;
+  }
+  function brushAnchorDoneCount(id){ return brushRecentDates().filter(d=>{const v=rvBrushDays[d];return v&&v.doneAnchorIds.includes(id);}).length; }
+  function brushEditHtml(){
+    if(!brushUi.editOpen)return "";
+    const anchors=rvBrushPlan.anchors;
+    const rows=anchors.map(a=>`<div class="brush-edit-row" data-anchor-id="${esc(a.id)}">
+      <div class="brush-edit-fields">
+        <select class="brush-select" data-brush-field="slot" aria-label="时段">${BRUSH_SLOTS.map(s=>`<option value="${s}" ${s===a.slot?"selected":""}>${s}</option>`).join("")}</select>
+        <input class="brush-input" data-brush-field="after" aria-label="在什么之后" placeholder="在什么之后" maxlength="40" value="${esc(a.after)}">
+        <input class="brush-input" data-brush-field="action" aria-label="立刻做什么" placeholder="立刻做什么" maxlength="40" value="${esc(a.action)}">
+      </div>
+      <div class="brush-edit-meta"><label><input type="checkbox" data-brush-field="enabled" ${a.enabled?"checked":""}>启用</label><span>过去14天点过 ${brushAnchorDoneCount(a.id)} 次</span><button type="button" class="brush-actionbtn" data-brush-action="delete-anchor">删除</button></div>
+    </div>`).join("");
+    const full=anchors.length>=3;
+    return `<div class="brush-edit">
+      <div class="brush-edit-head"><b>我的锚点</b><span>最多3条；先留2–3个最稳的</span></div>
+      <div class="brush-edit-note">写成“在什么具体动作之后 → 立刻做什么”。动作要小；不常发生的可以换掉。点“这一步我做了”只记启动，不计题量。</div>
+      ${rows||'<div class="brush-empty">现在没有锚点。可以从下方添加一条，也可以只记录题量。</div>'}
+      <div class="brush-template-title">添加/换成这些：</div>
+      <div class="brush-template-list">
+        ${BRUSH_TEMPLATES.map((t,i)=>`<button type="button" class="brush-template" data-brush-action="add-template" data-template-index="${i}" ${full?"disabled":""} title="${esc(t.after)} → ${esc(t.action)}">${esc(t.label)}</button>`).join("")}
+        <button type="button" class="brush-chip" data-brush-action="add-custom" ${full?"disabled":""}>＋ 自己写一条</button>
+      </div>
+      <div class="brush-edit-actions"><button type="button" class="brush-actionbtn brush-save" data-brush-action="save-anchors">保存锚点</button><button type="button" class="brush-actionbtn" data-brush-action="cancel-edit">取消</button><button type="button" class="brush-actionbtn" data-brush-action="reset-anchors">恢复默认三条</button></div>
+    </div>`;
+  }
+  function brushRecentHtml(){
+    if(!brushUi.recentOpen)return "";
+    const dates=brushRecentDates(), items=dates.map(date=>{ const vol=brushVolumeFor(date),done=(rvBrushDays[date]?.doneAnchorIds||[]).length,active=vol>0||done>0; return {date,vol,done,active}; });
+    let total=0,max=0,activeDays=0; for(const x of items){total+=x.vol;max=Math.max(max,x.vol);if(x.active)activeDays++;}
+    const days=items.map(x=>{ const label=`${brushDayLabel(x.date)}：${x.active?`有启动${x.done?`（点过${x.done}次）`:""}${x.vol>0?`，已做${x.vol}题`:""}`:"空白"} `; return `<span class="brush-day ${x.active?"active":""}" role="img" aria-label="${esc(label)}" title="${esc(label)}"></span>`; }).join("");
+    return `<div class="brush-recent"><div class="brush-recent-title">最近14天（只读回顾）</div><div class="brush-days">${days}</div><div class="brush-recent-summary">有启动 <b>${activeDays}/14天</b> · 共做 <b>${total}</b> 题 · 最高单日 <b>${max}</b> 题</div><div class="brush-recent-note">空白日就是留白，我们只是记录日常~ 下一次启动，累计接着往前走。</div></div>`;
+  }
+  function renderBrushCard(){
+    const host=$r("brushInner"); if(!host)return;
+    const date=localDate(), day=getBrushDay(date), vol=brushVolumeFor(date), groups=Math.floor(vol/50);
+    const active=rvBrushPlan.anchors.filter(a=>a.enabled), pending=active.filter(a=>!day.doneAnchorIds.includes(a.id)), doneActive=active.filter(a=>day.doneAnchorIds.includes(a.id));
+    const started=day.doneAnchorIds.length>0||vol>0;
+    const title=started?"今天已启动 ✓":((!day.hidePrompt&&pending.length)?"现在先做这一小步":"今日刷题");
+    let prompt="";
+    if(!day.hidePrompt){
+      if(pending.length){
+        const a=pending[0];
+        prompt=`<div class="brush-start">${started?'<div class="brush-next-label">下一个启动点</div>':""}<div class="brush-anchor-line"><span class="brush-slot">${esc(a.slot)}</span><span>${esc(a.after)}</span></div><div class="brush-down">↓ 立刻</div><div class="brush-action-text">${esc(a.action)}</div><div class="brush-hint">${started?"接下来这一小步，也拿下。继续或收手，我们看看怎么搞。":"先拿下第一题，接着按节奏来"}</div>${brushUi.editOpen?"":`<button type="button" class="brush-primary" data-brush-action="done-anchor" data-anchor-id="${esc(a.id)}">✓ 这一步我做了</button>`}</div>`;
+      } else if(active.length){
+        prompt=`<div class="brush-all-done">今天 ${active.length} 个启动点，全部拿下 ✓</div>`;
+      } else {
+        prompt='<div class="brush-empty">还没有启用锚点。可以只记录题量，或在“改我的锚点”里添加一小步。</div>';
+      }
+    }
+    const doneRow=(!day.hidePrompt&&!brushUi.editOpen&&doneActive.length)?`<div class="brush-done-row">今天点过：${doneActive.map(a=>`<button type="button" class="brush-done-tag" data-brush-action="undo-anchor" data-anchor-id="${esc(a.id)}" title="点错了？点这里撤销这一步">${esc(a.slot)} ✓</button>`).join(" ")}</div>`:"";
+    let volHtml="", dots="";
+    if(vol>0){
+      if(!day.peakStarted&&groups>0){
+        const shown=Math.min(groups,20); for(let i=0;i<shown;i++)dots+='<span class="brush-group on" aria-hidden="true"></span>';
+        if(groups>20)dots+=`<span class="brush-volume-meta">共${groups}组</span>`;
+      }
+      volHtml=`<div class="brush-volume"><div class="brush-volume-row"><div class="brush-total">${vol}<small>题</small></div><div class="brush-volume-meta">今天已做${groups>0?` · 已完成${groups}组`:""}${vol>=1000?" · 到1000题高峰日":""}</div></div>${dots?`<div class="brush-groups" aria-label="今天已完成${groups}组，每50题一组">${dots}</div>`:""}</div>`;
+    } else {
+      volHtml='<div class="brush-volume"><div class="brush-zero">今天还没有训练记录。做完后，在下面记整卷或模块训练，这里会自动汇总已做题数。</div></div>';
+    }
+    let peak="";
+    if(day.peakStarted){
+      const filled=Math.min(groups,20); let cells=""; for(let i=0;i<20;i++)cells+=`<span class="brush-group ${i<filled?"on":""}" aria-hidden="true"></span>`;
+      peak=`<div class="brush-peak"><div class="brush-peak-head"><span>今天想多做一点 · 20组×50题</span><span>${filled}/20组 · ${vol}题</span></div><div class="brush-groups" aria-label="冲刺显示：已完成${filled}组，共20组">${cells}</div><div class="brush-peak-note">${vol>=1000?"1000题高峰日，拿下。今天到此为止。":"按50题一组推进。做到哪，今天的记录就到哪里；继续或收手，我们看看怎么搞。"}</div></div>`;
+    }
+    const actions=brushUi.editOpen?`<div class="brush-actions"><button type="button" class="brush-actionbtn" data-brush-action="toggle-edit" aria-expanded="true">收起锚点设置</button></div>`:`<div class="brush-actions"><button type="button" class="brush-actionbtn" data-brush-action="toggle-edit" aria-expanded="false">改我的锚点</button>${day.hidePrompt?'<button type="button" class="brush-actionbtn" data-brush-action="toggle-hide">恢复提醒</button>':(active.length?'<button type="button" class="brush-actionbtn" data-brush-action="toggle-hide">今天先不提醒</button>':"")}<button type="button" class="brush-actionbtn" data-brush-action="toggle-peak">${day.peakStarted?"收起冲刺显示":"今天想多做一点"}</button><button type="button" class="brush-actionbtn" data-brush-action="toggle-recent" aria-expanded="${brushUi.recentOpen}">最近14天 ${brushUi.recentOpen?"▴":"▾"}</button></div>`;
+    host.innerHTML=`<div class="brush-head"><div><div class="brush-eyebrow">今日刷题</div><h3 class="brush-title" id="brushTitle">${title}</h3></div><div class="brush-date">${brushDayLabel(date)}</div></div>${prompt}${doneRow}${volHtml}${peak}${actions}${brushEditHtml()}${brushRecentHtml()}`;
+  }
+  function setBrushLive(msg){ const el=$r("brushLive"); if(el)el.textContent=msg; }
+  function readBrushEditor(){
+    const anchors=[...$r("brushInner").querySelectorAll(".brush-edit-row")].map(row=>({id:row.dataset.anchorId,slot:row.querySelector('[data-brush-field="slot"]').value,after:brushCleanText(row.querySelector('[data-brush-field="after"]').value,40),action:brushCleanText(row.querySelector('[data-brush-field="action"]').value,40),enabled:row.querySelector('[data-brush-field="enabled"]').checked}));
+    if(anchors.some(a=>!a.after||!a.action))return {ok:false,anchors,message:"请把每条锚点的“在什么之后”和“立刻做什么”都填完整。"};
+    return {ok:true,anchors};
+  }
+  function persistBrushPlan(anchors){
+    rvBrushPlan={version:1,updatedAt:Date.now(),anchors}; return writeJSON(KEY_BRUSH_PLAN,rvBrushPlan);
+  }
+  function addBrushAnchorFromEditor(anchor){
+    const r=readBrushEditor(); if(!r.ok){toast(r.message);return;}
+    if(r.anchors.length>=3){toast("最多留3条。先删除一条，再加新的。");return;}
+    r.anchors.push(anchor); if(!persistBrushPlan(r.anchors))return; brushUi.editOpen=true; renderBrushCard(); setBrushLive("已添加一条锚点。");
+  }
+  function initBrushEvents(){
+    const host=$r("brushCard"); if(!host)return;
+    host.addEventListener("click",e=>{
+      const btn=e.target.closest("[data-brush-action]"); if(!btn||!host.contains(btn))return;
+      const action=btn.dataset.brushAction, date=localDate(), day=getBrushDay(date), active=rvBrushPlan.anchors.filter(a=>a.enabled);
+      if(action==="done-anchor"||action==="undo-anchor"){
+        const id=btn.dataset.anchorId; if(!id)return; const i=day.doneAnchorIds.indexOf(id); let added=false;
+        if(i>=0)day.doneAnchorIds.splice(i,1); else {day.doneAnchorIds.push(id);added=true;}
+        if(!saveBrushDay(date,day))return; renderBrushCard();
+        if(added){ const a=rvBrushPlan.anchors.find(x=>x.id===id); setBrushLive(`${a?a.slot:""}这一步，拿下。`); const c=$r("brushCard"); if(c){c.classList.remove("celebrate");void c.offsetWidth;c.classList.add("celebrate");setTimeout(()=>c.classList.remove("celebrate"),700);} } else setBrushLive("已撤销这一步。");
+        return;
+      }
+      if(action==="toggle-edit"){brushUi.editOpen=!brushUi.editOpen;renderBrushCard();return;}
+      if(action==="cancel-edit"){brushUi.editOpen=false;renderBrushCard();return;}
+      if(action==="toggle-recent"){brushUi.recentOpen=!brushUi.recentOpen;renderBrushCard();return;}
+      if(action==="toggle-hide"){day.hidePrompt=!day.hidePrompt;if(!saveBrushDay(date,day))return;renderBrushCard();toast(day.hidePrompt?"今天先不提醒，明天会自动恢复":"恢复启动提醒");setBrushLive(day.hidePrompt?"今天先不显示启动提示。":"已恢复启动提示。");return;}
+      if(action==="toggle-peak"){day.peakStarted=!day.peakStarted;if(!saveBrushDay(date,day))return;renderBrushCard();setBrushLive(day.peakStarted?"已打开今天想多做一点的冲刺显示。":"已收起冲刺显示。");return;}
+      if(action==="save-anchors"){
+        const r=readBrushEditor();if(!r.ok){toast(r.message);return;}
+        if(r.anchors.some(a=>/有空|晚上|心情|刷完手机|学习/.test(a.after))){
+          if(!window.confirm("这个锚点可能不够具体：写每天都会发生的动作，比如“喝完水之后”“刷完牙后”。仍然保存吗？"))return;
+        }
+        if(!persistBrushPlan(r.anchors))return; brushUi.editOpen=false; renderBrushCard(); toast("锚点已保存"); setBrushLive("锚点已保存。"); return;
+      }
+      if(action==="reset-anchors"){
+        if(!window.confirm("恢复默认三条锚点会替换当前内容，确定吗？"))return;
+        if(!persistBrushPlan(BRUSH_DEFAULT_ANCHORS.map(a=>Object.assign({},a))))return; brushUi.editOpen=true;renderBrushCard();toast("已恢复默认三条");setBrushLive("已恢复默认三条锚点。");return;
+      }
+      if(action==="delete-anchor"){
+        const row=btn.closest(".brush-edit-row"); if(!row)return; row.remove();
+        host.querySelectorAll('[data-brush-action="add-template"],[data-brush-action="add-custom"]').forEach(b=>b.disabled=false); return;
+      }
+      if(action==="add-template"){
+        const t=BRUSH_TEMPLATES[Number(btn.dataset.templateIndex)]; if(!t)return;
+        addBrushAnchorFromEditor({id:newId("anchor"),slot:t.slot,after:t.after,action:t.action,enabled:true}); return;
+      }
+      if(action==="add-custom"){
+        addBrushAnchorFromEditor({id:newId("anchor"),slot:"随时",after:"",action:"",enabled:true}); return;
+      }
+    });
   }
 
   /* ---------- 5套小结：最近5套有效整卷滚动小结 + 可保存错因标签 ---------- */
@@ -2143,7 +2418,7 @@ window.addEventListener("resize", ()=>{
     replay(); rvReportCache=new Map();
     for(const rec of sortRecords(rvFull)) renderLatestVerdict(rec.id);
     renderStatus(); renderLatestVerdict(); renderModuleLatest(); renderWeekly(); renderTrend(); renderHistories(); renderRules(); updateFullPreview(); updateModulePreview();
-    rvUiMap=buildUnifiedLedger(); renderUnifiedStats(); renderUnifiedChart();
+    rvUiMap=buildUnifiedLedger(); renderUnifiedStats(); renderUnifiedChart(); renderBrushCard();
   }
 
   /* ---------- 表单：读取、校验、保存 ---------- */
@@ -2496,12 +2771,12 @@ window.addEventListener("resize", ()=>{
   /* ---------- JSON 导入导出（保留原 records/tomatoes，新增 review） ---------- */
   function buildWorkbenchExportData(){
     replay();
-    return {format:"haibara-workbench", version:2, exportedAt:new Date().toISOString(), records, tomatoes, review:{version:5, full:rvFull, modules:rvModules, weeklies:rvWeeklies, deleted:rvDeleted, settings:SETTINGS, baseline:BASELINE, state:Object.assign({updatedAt:new Date().toISOString(),autoConfirmed:true},rvState)}};
+    return {format:"haibara-workbench", version:2, exportedAt:new Date().toISOString(), records, tomatoes, review:{version:6, full:rvFull, modules:rvModules, weeklies:rvWeeklies, deleted:rvDeleted, brush:{plan:rvBrushPlan, days:rvBrushDays}, settings:SETTINGS, baseline:BASELINE, state:Object.assign({updatedAt:new Date().toISOString(),autoConfirmed:true},rvState)}};
   }
   window.buildWorkbenchExportData=buildWorkbenchExportData;
 
   function importReviewData(review,opts={}){
-    const report={added:0,updated:0,keptNewer:0,same:0,skippedDeleted:0,removedByDelete:0,equalConflicts:0,deletedCandidates:[]};
+    const report={added:0,updated:0,keptNewer:0,same:0,skippedDeleted:0,removedByDelete:0,equalConflicts:0,deletedCandidates:[],brushPlanUpdated:false,brushDaysMerged:0};
     const restoreIds=opts.restoreIds instanceof Set?opts.restoreIds:null;
     if(!review||typeof review!=="object") return report;
     const stamp=r=>Number.isFinite(r.updatedAt)&&r.updatedAt>0?r.updatedAt:(Number.isFinite(r.createdAt)?r.createdAt:0);
@@ -2531,6 +2806,17 @@ window.addEventListener("resize", ()=>{
     if(Array.isArray(review.full)) rvFull=mergeList("full",rvFull,review.full,sanitizeFull);
     if(Array.isArray(review.modules)) rvModules=mergeList("module",rvModules,review.modules,sanitizeModule);
     if(Array.isArray(review.weeklies)) rvWeeklies=mergeList("weekly",rvWeeklies,review.weeklies,sanitizeWeekly);
+    if(review.brush&&typeof review.brush==="object"){
+      const incomingPlan=sanitizeBrushPlan(review.brush.plan);
+      if(incomingPlan&&incomingPlan.updatedAt>rvBrushPlan.updatedAt){rvBrushPlan=incomingPlan;report.brushPlanUpdated=true;}
+      const incomingDays=sanitizeBrushDays(review.brush.days);
+      for(const [date,d] of Object.entries(incomingDays)){
+        const local=getBrushDay(date);
+        const next={doneAnchorIds:[...new Set(local.doneAnchorIds.concat(d.doneAnchorIds))].slice(0,20),peakStarted:local.peakStarted||d.peakStarted,hidePrompt:local.hidePrompt||d.hidePrompt};
+        if(JSON.stringify(next)!==JSON.stringify(local)){rvBrushDays[date]=next;report.brushDaysMerged++;}
+      }
+      writeJSON(KEY_BRUSH_PLAN,rvBrushPlan);writeJSON(KEY_BRUSH_DAYS,rvBrushDays);
+    }
     rvDeleted=[...tombMap.values()];
     writeJSON(KEY_FULL,rvFull); writeJSON(KEY_MODULE,rvModules); writeJSON(KEY_WEEKLY,rvWeeklies); writeJSON(KEY_DELETED,rvDeleted);
     replay();
@@ -2538,11 +2824,14 @@ window.addEventListener("resize", ()=>{
   }
   window.importReviewData=importReviewData;
   window.renderReviewUI=renderReviewUI;
+  window.renderBrushCard=renderBrushCard;
 
   /* ---------- 事件绑定与启动 ---------- */
   function initReview(){
     writeJSON(KEY_SETTINGS,SETTINGS);
     writeJSON(KEY_FULL,rvFull); writeJSON(KEY_MODULE,rvModules); writeJSON(KEY_WEEKLY,rvWeeklies); writeJSON(KEY_DELETED,rvDeleted);
+    writeJSON(KEY_BRUSH_PLAN,rvBrushPlan); writeJSON(KEY_BRUSH_DAYS,rvBrushDays);
+    initBrushEvents();
     resetFullForm(); resetModuleForm(); updateFullFormMode(); hideMsg("rvFullMsg"); hideMsg("rvModMsg");
     document.querySelectorAll("[data-rv-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.rvTab)));
     const review=$r("reviewCard");
