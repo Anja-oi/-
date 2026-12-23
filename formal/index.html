@@ -809,7 +809,7 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
       <button class="sync-btn" id="import">⬆ 导入数据</button>
       <input type="file" id="file" accept=".json" style="display:none">
     </div>
-    <p class="muted" style="font-size:12px;margin-top:9px">电脑导出 .json → 传到手机 → 手机打开本页点「导入」。导入会按修改时间安全合并：较新版本生效，旧备份不覆盖本机较新内容，已删除记录会单独询问是否恢复。</p>
+    <p class="muted" style="font-size:12px;margin-top:9px">电脑导出 .json → 传到手机 → 手机打开本页点「导入」。导入只补本机没有的数据：本机已有的记录、旧快速记录、番茄计数、启动标记和锚点设置都保留，不会被导入文件覆盖或删除；本机没有的才加入。本机已删除的记录不会自动恢复。</p>
     <details style="margin-top:10px">
       <summary>目标日期与口径（预计日期可修改）</summary>
       <div class="sync-row" style="margin-top:9px;align-items:end">
@@ -1151,35 +1151,36 @@ $("#file").addEventListener("change",()=>{
 reader.onload = ()=>{
     try{
       const d = JSON.parse(reader.result);
-      let report=(d.review && window.importReviewData) ? window.importReviewData(d.review) : {added:0,updated:0,keptNewer:0,same:0,skippedDeleted:0,removedByDelete:0,equalConflicts:0,deletedCandidates:[]};
-      if(report.deletedCandidates&&report.deletedCandidates.length){
-        const restore=window.confirm(`导入文件里有 ${report.deletedCandidates.length} 条记录曾在本机删除。\n\n“确定”：恢复这些旧记录。\n“取消”：保持删除，不让旧备份复活它们。`);
-        if(restore){
-          const ids=new Set(report.deletedCandidates.map(x=>x.kind+"|"+x.id)), restored=window.importReviewData(d.review,{restoreIds:ids});
-          report=Object.assign({},report,{added:report.added+restored.added,updated:report.updated+restored.updated,skippedDeleted:report.skippedDeleted-restored.added,deletedCandidates:restored.deletedCandidates});
-        }
-      }
-      let legacyAdded=0, legacyKept=0, legacyUpdated=0;
-      if(d.records && typeof d.records==="object"){
-        const conflicts=Object.keys(d.records).filter(k=>records[k]&&JSON.stringify(records[k])!==JSON.stringify(d.records[k]));
-        const overwrite=conflicts.length>0 && window.confirm(`导入文件里的旧快速记录有 ${conflicts.length} 个日期与本机不同。\n\n“确定”：用导入文件覆盖这些日期的旧快速记录。\n“取消”：保留本机旧记录，只补本机没有的日期。`);
+      let report=(d.review && window.importReviewData) ? window.importReviewData(d.review) : {added:0,keptLocal:0,conflicts:0,same:0,skippedDeleted:0,ignoredIncomingDeletes:0,brushPlanKept:false,brushDaysAdded:0,brushDaysKept:0};
+      // 导入只补缺：设备已有的日期原样保留，不询问、不覆盖。
+      let legacyAdded=0, legacyKept=0;
+      if(d.records && typeof d.records==="object" && !Array.isArray(d.records)){
         Object.keys(d.records).forEach(k=>{
-          if(!records[k]){ records[k]=d.records[k]; legacyAdded++; }
-          else if(overwrite && conflicts.includes(k)){ records[k]=d.records[k]; legacyUpdated++; }
-          else if(conflicts.includes(k)) legacyKept++;
+          if(Object.prototype.hasOwnProperty.call(records,k)){ legacyKept++; return; }
+          records[k]=d.records[k]; legacyAdded++;
         });
       }
-      if(d.tomatoes && typeof d.tomatoes==="object") Object.keys(d.tomatoes).forEach(k=>{ tomatoes[k]=Math.max(Number(tomatoes[k])||0,Number(d.tomatoes[k])||0); });
+      let tomatoAdded=0, tomatoKept=0;
+      if(d.tomatoes && typeof d.tomatoes==="object" && !Array.isArray(d.tomatoes)){
+        Object.keys(d.tomatoes).forEach(k=>{
+          if(Object.prototype.hasOwnProperty.call(tomatoes,k)){ tomatoKept++; return; }
+          const n=Number(d.tomatoes[k]);
+          if(Number.isFinite(n)&&n>0){ tomatoes[k]=n; tomatoAdded++; }
+        });
+      }
       store.set("wb3_records", records); store.set("wb3_tomatoes", tomatoes);
       renderStats(); renderChart(); renderEntries(); renderFocus();
       if(window.renderReviewUI) window.renderReviewUI();
-      const lines=[`复盘记录：新增 ${report.added} 条，采用导入的较新版本 ${report.updated} 条，保留本机较新 ${report.keptNewer} 条，相同 ${report.same} 条。`];
-      if(report.brushPlanUpdated||report.brushDaysMerged) lines.push(`刷题启动记录：${report.brushPlanUpdated?"采用导入的较新锚点设置":"锚点设置保留本机"}${report.brushDaysMerged?`，合并 ${report.brushDaysMerged} 天启动标记`:""}。`);
-      if(report.skippedDeleted||report.removedByDelete) lines.push(`已删除保护：跳过旧备份里的已删除记录 ${report.skippedDeleted} 条，按删除标记移除本机旧副本 ${report.removedByDelete} 条。`);
-      if(report.equalConflicts) lines.push(`有 ${report.equalConflicts} 条修改时间相同但内容不同，已保留本机版本。`);
-      if(legacyAdded||legacyKept||legacyUpdated) lines.push(`旧快速记录：补入 ${legacyAdded} 个日期，保留本机 ${legacyKept} 个，按确认覆盖 ${legacyUpdated} 个。`);
-      window.alert("导入完成，数据已安全合并\n\n"+lines.join("\n"));
-      toast(report.updated||legacyUpdated?"导入完成，已合并较新版本":"导入完成，数据已合并");
+      const lines=[`复盘记录：补入 ${report.added} 条，保留本机已有 ${report.keptLocal} 条（内容相同 ${report.same} 条，不同 ${report.conflicts} 条）。`];
+      if(report.brushPlanKept) lines.push("刷题锚点：保留本机设置，没有采用导入文件的设置。");
+      if(report.brushDaysAdded||report.brushDaysKept) lines.push(`刷题启动标记：补入 ${report.brushDaysAdded} 个日期，保留本机已有 ${report.brushDaysKept} 个日期。`);
+      if(report.skippedDeleted) lines.push(`已删除保护：有 ${report.skippedDeleted} 条导入记录曾在本机删除，本次未恢复。`);
+      if(report.ignoredIncomingDeletes) lines.push(`导入文件里的 ${report.ignoredIncomingDeletes} 条删除标记已忽略；本机已有内容不会被删除。`);
+      if(legacyAdded||legacyKept) lines.push(`旧快速记录：补入 ${legacyAdded} 个日期，保留本机已有 ${legacyKept} 个日期。`);
+      if(tomatoAdded||tomatoKept) lines.push(`番茄记录：补入 ${tomatoAdded} 个日期，保留本机已有 ${tomatoKept} 个日期。`);
+      const supplemented=report.added||report.brushDaysAdded||legacyAdded||tomatoAdded;
+      window.alert("导入完成，只补入本机没有的数据；本机已有内容不会被覆盖或删除。\n\n"+lines.join("\n"));
+      toast(supplemented?"导入完成，已补入本机没有的数据":"导入完成，本机已有数据保持不变");
     }catch(e){ toast("导入失败：文件不是有效数据"); }
   };
   reader.readAsText(f);
@@ -2079,7 +2080,7 @@ if ("serviceWorker" in navigator) {
        <b>综合三档：</b>分数和全部适用硬项都过＝达标✅；分数低于阶段线或资料整块放弃（完成0题）＝不达标❌；其余＝部分达标⚠️。作答正确率只展示。<br>
        <b>自动阶段：</b>基础阶段小目标65→70→75，每个连续3次达标自动升一档；75分连续3次达标自动进入“稳定80训练”，稳定80连续3次≥80进入“冲85”，冲85连续3次≥85标为已达成。非基础阶段连续2次未达当前阶段线，或一次未做>15／资料整块放弃，自动回退上一阶段。<br>
        <b>模块训练：</b>只保留五大模块：常识应用、言语理解、数量关系、判断推理、资料分析。正确率＝做对÷实际总题量；按每题配速：本次允许用时＝实际题量×（考场用时÷整卷题量），实际配速≤目标配速算配速达标。五模块标准：${esc(moduleRules)}。模块名留空＝未分类，也判配速：按整卷平均90÷100＝0.90分钟/题，正确率只展示。模块目标是“用标准卷交接目标题数÷标准题量”换算出的固定正确率基准：80档（常识83.3%、言语85%、数量66.7%、判断80%、资料80%），85档（90%、85%、80%、92%、90%）。即使你按本卷实际模块题量填写明细，也沿用这同一组正确率基准，不按实际题量重算目标题数。每条模块训练记录保存当时的80/85档目标，历史按当时的档位判定；旧记录没有字段的按80档处理。模块不触发阶段。<br>
-       <b>数据：</b>整卷/模块用复盘本地键保存并随新版JSON导出；番茄钟仍用原键。顶部统计、连续学习天数、正确率曲线现在由新版整卷＋模块记录自动派生，旧版遗留快速记录作为历史一并计入。阶段状态由复盘记录自动派生，删除或导入后自动重算。<br>
+       <b>数据：</b>整卷/模块用复盘本地键保存并随新版JSON导出；番茄钟仍用原键。顶部统计、连续学习天数、正确率曲线现在由新版整卷＋模块记录自动派生，旧版遗留快速记录作为历史一并计入。阶段状态由复盘记录自动派生，删除或导入后自动重算。导入只做加法：本机已有的记录和设置原样保留，即使导入文件的修改时间更晚也不覆盖；只补入本机没有的日期或记录，导入文件里的删除标记不会删除本机数据。<br>
         <b>大模块明细与5套小结：</b>整卷里的“大模块明细”完全可选，只填部分有把握的模块也可以；明细本身不改变分数权重。题量、未做已按标准预填且可改。五个大模块的做对全填时，总做对自动等于五项之和。只有五个大模块的用时都填写有效时，整卷用时才自动等于五项之和并锁定；只填部分时只提示“明细已填X/5，尚不能代替整卷用时”，绝不把部分和当成整卷用时，整卷用时仍需手填；全部清空后才恢复手填。修改旧记录如自动合计与原先手填不同，预览和保存前都会明确提示将如何改变判定。五个大模块都填了明细时，题量、做对、未做、用时各自合计必须与整卷对应数值一致，否则不保存。旧记录或新记录若整卷题型题量与大模块明细合计不一致（或其他对应合计不一致），只显示“整卷题型题量与大模块明细合计不一致”等待核对项，暂不生成判定、结论、模块卡、丢分最多，也不计入阶段、趋势、顶部统计和5套小结；在“整卷复盘档案”点“修改”纠正并保存后，最近整卷、趋势和阶段会一起重算恢复。单选正确始终自动＝做对−判断正确−多选正确。用时支持秒表读数分:秒（如18:35）或时:分:秒，也支持整数分钟（如18）；不接受小数点分钟，输入18.35会按18:35理解；5套小结固定取最近5套有效整卷，按大模块汇总平均用时、正确率（做对÷实际作答）和未做合计；没填的显示“—”，不当0。错因标签只在5套小结里选，是给下一轮复盘用的，不改变分数和阶段。<br><b>上次目标验证：</b>每套有效整卷复盘后，系统自动为下一套定一个可检查的目标：整套达标时是“继续保持整套达标”；否则按本轮第一优先项定“总用时≤90分钟／未做≤10题／资料完成≥8题／多选正确≥7题／数学运算完成≥6题／折算分达到本套阶段线”。下次录入有效整卷后，最近判定卡直接显示“上次目标→已达成/未达成/不适用”，并给出本次实际值；目标验证只反馈上一轮行动，不改变本次达标、阶段或趋势。缺失类型数据的旧记录会跳过；不把待核对或信息不足的整卷当“本次验证”。历史“看当时复盘”同时保留该套给下一套定的目标与它收到的上次验证。<br><b>今日刷题启动卡：</b>首屏先显示一个启用的具体锚点（最多3条，可改/可停用）；点“这一步我做了”只记这个锚点今天做过、给轻反馈，不增加题量，也不影响判定。真实题量只从下面全卷/模块自动汇总：今日已做＝当天有效整卷的实际作答（总题量−未做）＋当天模块训练的总题量，不读旧快速记录，不展示来源拆解，待核对整卷修正后才计入。每满50题显示一个已完成组；到1000题只显示“高峰日”，不是每日目标；“今天想多做一点”仅为可选冲刺显示；“今天先不提醒”只隐藏当天提示，次日恢复。最近14天只是自动只读回顾，只记实际启动与题量，空白就是留白。锚点配置、启动标记在localStorage并随新版备份导出导入，不联网。<br><b>历史复盘档案：</b>不为历史另存副本；每套原始记录保存后，历史里会根据当时这条记录、当时的阶段线和当时的大模块明细实时生成同一套重点（折算分、目标、判定、最优先项、丢分最多或错题最多、要盯的模块、结论）。结论会直接点名哪些模块正确率未达目标、哪些模块用时超预算，历史“看当时复盘”不展开详细卡片也能知道具体模块。后来再记新卷不会覆盖原记录，旧记录也无需补快照，一样能看当时复盘。<br><b>初始基线（仅作起点参考，不计入阶段）：</b>${BASELINE.map(esc).join("<br>")}`;
   }
 
@@ -2768,50 +2769,44 @@ if ("serviceWorker" in navigator) {
   }
   window.buildWorkbenchExportData=buildWorkbenchExportData;
 
-  function importReviewData(review,opts={}){
-    const report={added:0,updated:0,keptNewer:0,same:0,skippedDeleted:0,removedByDelete:0,equalConflicts:0,deletedCandidates:[],brushPlanUpdated:false,brushDaysMerged:0};
-    const restoreIds=opts.restoreIds instanceof Set?opts.restoreIds:null;
+  function importReviewData(review){
+    const report={added:0,keptLocal:0,conflicts:0,same:0,skippedDeleted:0,ignoredIncomingDeletes:0,brushPlanKept:false,brushDaysAdded:0,brushDaysKept:0};
     if(!review||typeof review!=="object") return report;
-    const stamp=r=>Number.isFinite(r.updatedAt)&&r.updatedAt>0?r.updatedAt:(Number.isFinite(r.createdAt)?r.createdAt:0);
-    const tombMap=new Map(rvDeleted.map(x=>[x.kind+"|"+x.id,x]));
-    for(const x of sanitizeDeleted(review.deleted)){ const k=x.kind+"|"+x.id, old=tombMap.get(k); if(!old||x.deletedAt>old.deletedAt) tombMap.set(k,x); }
-    // 同步删除：较新的删除标记先移除本机旧副本；之后导入的旧记录若早于删除时间也不会复活。
-    function prune(kind,list){ return list.filter(r=>{ const t=tombMap.get(kind+"|"+r.id); if(t&&t.deletedAt>=stamp(r)){ report.removedByDelete++; return false; } return true; }); }
-    rvFull=prune("full",rvFull); rvModules=prune("module",rvModules); rvWeeklies=prune("weekly",rvWeeklies);
+    // v40 导入只做加法：本机已有记录一律保留（不看修改时间，也不覆盖字段）；
+    // 本机没有的记录才加入。删除标记只保护本机已删除的条目，不拿导入文件的标记删本机数据。
+    const localDeleted=new Set(rvDeleted.map(x=>x.kind+"|"+x.id));
     function mergeList(kind,list,rawList,sanitize){
       const map=new Map(list.map(r=>[r.id,r]));
       for(const raw of rawList||[]){
         const r=sanitize(raw); if(!r) continue;
-        const key=kind+"|"+r.id, t=stamp(r), tomb=tombMap.get(key), old=map.get(r.id);
-        if(tomb&&tomb.deletedAt>=t){
-          if(restoreIds&&restoreIds.has(key)){ tombMap.delete(key); }
-          else { report.skippedDeleted++; report.deletedCandidates.push({kind,id:r.id}); continue; }
+        const old=map.get(r.id);
+        if(old){
+          report.keptLocal++;
+          if(JSON.stringify(old)===JSON.stringify(r)) report.same++;
+          else report.conflicts++;
+          continue;
         }
-        if(tomb&&t>tomb.deletedAt) tombMap.delete(key);
-        if(!old){ map.set(r.id,r); report.added++; }
-        else if(JSON.stringify(old)===JSON.stringify(r)) report.same++;
-        else if(t>stamp(old)){ map.set(r.id,r); report.updated++; }
-        else if(t<stamp(old)) report.keptNewer++;
-        else report.equalConflicts++;
+        if(localDeleted.has(kind+"|"+r.id)){ report.skippedDeleted++; continue; }
+        map.set(r.id,r); report.added++;
       }
       return [...map.values()];
     }
     if(Array.isArray(review.full)) rvFull=mergeList("full",rvFull,review.full,sanitizeFull);
     if(Array.isArray(review.modules)) rvModules=mergeList("module",rvModules,review.modules,sanitizeModule);
     if(Array.isArray(review.weeklies)) rvWeeklies=mergeList("weekly",rvWeeklies,review.weeklies,sanitizeWeekly);
+    const incomingDeleted=sanitizeDeleted(review.deleted);
+    report.ignoredIncomingDeletes=incomingDeleted.length;
     if(review.brush&&typeof review.brush==="object"){
       const incomingPlan=sanitizeBrushPlan(review.brush.plan);
-      if(incomingPlan&&incomingPlan.updatedAt>rvBrushPlan.updatedAt){rvBrushPlan=incomingPlan;report.brushPlanUpdated=true;}
+      if(incomingPlan&&JSON.stringify(incomingPlan)!==JSON.stringify(rvBrushPlan)) report.brushPlanKept=true;
       const incomingDays=sanitizeBrushDays(review.brush.days);
       for(const [date,d] of Object.entries(incomingDays)){
-        const local=getBrushDay(date);
-        const next={doneAnchorIds:[...new Set(local.doneAnchorIds.concat(d.doneAnchorIds))].slice(0,20),peakStarted:local.peakStarted||d.peakStarted,hidePrompt:local.hidePrompt||d.hidePrompt};
-        if(JSON.stringify(next)!==JSON.stringify(local)){rvBrushDays[date]=next;report.brushDaysMerged++;}
+        if(Object.prototype.hasOwnProperty.call(rvBrushDays,date)){ report.brushDaysKept++; continue; }
+        rvBrushDays[date]=d; report.brushDaysAdded++;
       }
-      writeJSON(KEY_BRUSH_PLAN,rvBrushPlan);writeJSON(KEY_BRUSH_DAYS,rvBrushDays);
+      if(report.brushDaysAdded) writeJSON(KEY_BRUSH_DAYS,rvBrushDays);
     }
-    rvDeleted=[...tombMap.values()];
-    writeJSON(KEY_FULL,rvFull); writeJSON(KEY_MODULE,rvModules); writeJSON(KEY_WEEKLY,rvWeeklies); writeJSON(KEY_DELETED,rvDeleted);
+    writeJSON(KEY_FULL,rvFull); writeJSON(KEY_MODULE,rvModules); writeJSON(KEY_WEEKLY,rvWeeklies);
     replay();
     return report;
   }
