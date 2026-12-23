@@ -1633,39 +1633,63 @@ if ("serviceWorker" in navigator) {
     }
     return out;
   }
-  function moduleIssueConclusion(x){
-    const n=x.m.name, rate=pct(x.acc,1), target=fmt(x.targetRate,1), budget=fmt(x.budget,1);
-    if(x.type==="skipped") return `${n}整块未答：这次这${x.d.total}题没有作答，正确率按0%计。先保证这块留出时间做完，再谈正确率和用时。`;
-    if(x.type==="both") return `本轮优先练${n}：正确率${rate}没到${target}%，用时${fmtDuration(x.time)}也超过${budget}分钟预算。先对照解析弄懂错题，再做限时练习。`;
-    if(x.type==="accuracy") return `本轮优先练${n}的准确率：只有${rate}，目标${target}%。${x.time!=null?"用时在预算内，时间够":""}，先对照解析弄懂错题是概念不熟、审题漏条件还是计算粗心，再做同类题验证。`;
-    if(x.type==="speed") return `${n}正确率${rate}已达标，但用时${fmtDuration(x.time)}超预算${fmtDuration(x.timeOver)}。问题是会做但慢：练习时给每题设截止时间，到点没思路就标记跳过。`;
-    return `${n}用时${fmtDuration(x.time)}，超过${budget}分钟预算。先给每题设截止时间、到点就跳过；做对数没填，暂时不能判断准确率。`;
+  // 只给对应模块、对应问题的下一步；都是通用复盘方向，不把未证实的错因或弱项说成事实。
+  const MODULE_REVIEW_TIPS={
+    "常识应用":{
+      accuracy:"先对照错题补清知识点、分开易混点，再做同类题，别只靠猜。",
+      speed:"限时先做有把握的题，不确定的先标记，别在一题上反复纠结。",
+      skipped:"先给这块留出作答时间，先做有把握的题，别整块留空。"
+    },
+    "言语理解":{
+      accuracy:"先看错题是词句理解有偏差，还是没抓住文段重点；回原文找出依据，再做同类题。",
+      speed:"先读题目要求，再回原文找关键句；选项拿不准先标记，别反复改。",
+      skipped:"先给言语留出作答时间；先做能回原文找到依据的题，别整块留空。"
+    },
+    "数量关系":{
+      accuracy:"先查是题意没读清、方法不会还是计算失误，再挑同类基础题重做。",
+      speed:"先做有思路的题，单题设时间上限；到点没思路就标记跳过。",
+      skipped:"这组先别整块放掉：挑题意熟悉、能列式的题先做，单题设上限。"
+    },
+    "判断推理":{
+      accuracy:"按图形推理、类比推理、逻辑判断等题型复盘，写清错在哪一步，再做同类题核对选项。",
+      speed:"先做规律明显的题；找不到规律或条件绕的题先标记跳过，别在单题耗太久。",
+      skipped:"先给判断推理留出作答时间；先从能快速找到规律的题做起，别整块留空。"
+    },
+    "资料分析":{
+      accuracy:"先查是找错数据、用错公式、算错，还是漏看时间或单位；按正确步骤重算。",
+      speed:"按篇限时：先看题干关键词再定位材料，列式后先看能否估算；卡住先标记跳过。",
+      skipped:"先给资料分析留出作答时间；先从容易定位数据的题做起，别整块留空。"
+    }
+  };
+  function moduleReviewTip(name,type){
+    const t=MODULE_REVIEW_TIPS[name];
+    if(!t) return "先对照解析核对错因，再做同类题。";
+    if(type==="skipped") return t.skipped;
+    const a=["accuracy","both"].includes(type)?t.accuracy:"";
+    const b=["speed","slow","both"].includes(type)?t.speed:"";
+    return [a,b].filter(Boolean).join("");
   }
   function aggregateReviewConclusion(insights,passed){
-    const lowAcc=insights.filter(x=>x.accOK===false), slow=insights.filter(x=>x.timeOK===false);
-    const knownAcc=insights.filter(x=>x.accOK!=null), knownTime=insights.filter(x=>x.timeOK!=null);
-    const scope=insights.length<5?`已填明细的${insights.length}个模块中，`:`已填明细里，`;
-    const lowNames=lowAcc.map(x=>x.m.name).join("、"), slowNames=slow.map(x=>x.m.name).join("、");
-    if(lowAcc.length&&slow.length){
-      if(passed) return `整体看，这次已经达标；但${scope}有${lowAcc.length}个模块正确率未达目标（${lowNames}）、${slow.length}个模块用时超预算（${slowNames}），属于达标后的优化项。先补准确率，再练限时和取舍。`;
-      return `整体看，这次正确率和用时都有提升空间：${lowAcc.length}个模块正确率没达标（${lowNames}），${slow.length}个模块超时（${slowNames}）。先补准确率，再练限时和取舍。`;
+    const skipped=insights.filter(x=>x.type==="skipped"), lowAcc=insights.filter(x=>x.type!=="skipped"&&x.accOK===false), slow=insights.filter(x=>x.timeOK===false);
+    const missingAcc=insights.filter(x=>x.accOK==null), missingTime=insights.filter(x=>x.timeOK==null);
+    const names=list=>list.map(x=>x.m.name).join("、");
+    const problems=[];
+    if(skipped.length) problems.push(`整块未答：${names(skipped)}`);
+    if(lowAcc.length) problems.push(`正确率低于目标：${names(lowAcc)}`);
+    if(slow.length) problems.push(`用时超预算：${names(slow)}`);
+    const unknown=[];
+    if(missingAcc.length) unknown.push(`没填做对、看不出准确率：${names(missingAcc)}`);
+    if(missingTime.length) unknown.push(`没填用时、看不出速度：${names(missingTime)}`);
+    const scope=`已填明细的${insights.length}个模块里`;
+    if(problems.length){
+      let text=`${passed?"这次整套已达标；但":""}${scope}，${problems.join("；")}。`;
+      if(unknown.length) text+=`另外，${unknown.join("；")}。`;
+      return text+"先处理已列出的弱项，下一次整套再看变化。";
     }
-    if(lowAcc.length){
-      if(passed) return `这次已经达标${knownTime.length===insights.length?"，时间也够用":""}；不过${scope}有${lowAcc.length}个模块正确率还低于目标：${lowNames}。这属于达标后的提升项，先对照解析补概念、审题和计算。`;
-      return `整体看，这次时间基本够用，主要问题是准确率：${lowNames}这${lowAcc.length}个模块没做对。先对照解析补概念、审题和计算。`;
+    if(unknown.length){
+      return `${passed?"这次整套已达标；":""}${scope}，已填的项目没有低于各自目标的；但${unknown.join("；")}。先补齐这些项，再判断对应模块。`;
     }
-    if(slow.length){
-      const accKnown=knownAcc.length===insights.length, accOK=accKnown?(insights.length<5?`已填明细的${insights.length}个模块正确率都达标`:"正确率整体表现可以"):"";
-      if(passed) return accKnown?`这次已经达标，${accOK}；但${scope}有${slow.length}个模块用时超预算：${slowNames}。这属于效率提升项，接下来练限时和果断跳题。`:`这次已经达标；${scope}有${slow.length}个模块用时超预算：${slowNames}。${knownAcc.length?"部分模块没填做对，准确率暂不下结论；":"做对没填，准确率暂不下结论；"}先练限时和果断跳题。`;
-      if(accKnown) return `整体看，${accOK}，主要问题是速度：${slowNames}这${slow.length}个模块超时。接下来练限时和果断跳题。`;
-      return `整体看，主要问题是时间：${slowNames}这${slow.length}个模块超时。${knownAcc.length?"部分模块的正确率还没填，先别急着下准确率结论；":"这次没填做对，准确率还不能下结论；"}先练限时。`;
-    }
-    const missingAcc=insights.length-knownAcc.length, missingTime=insights.length-knownTime.length;
-    if(missingAcc||missingTime){
-      const miss=[missingAcc?`${missingAcc}个模块没填做对`:null,missingTime?`${missingTime}个模块没填用时`:null].filter(Boolean).join("、");
-      return `目前填的明细里没有发现正确率或超时问题，但${miss}，先保持、下次补齐${passed?"":"；分没到线先看上方优先项"}。`;
-    }
-    return passed?`整体看，这次填了明细的${insights.length}个模块都在目标内，正确率和用时比较均衡，保持当前节奏。`:`已填明细的${insights.length}个模块都在目标内，没发现准确率或速度短板；先解决上方那一个硬缺口。`;
+    return passed?`这次整套已达标；${scope}，正确率和用时也都达到各自目标。`:`${scope}，正确率和用时都达到各自目标。这套的综合判定和最优先项以上方为准。`;
   }
   function moduleLossBreakdown(rec,calc){
     const c=calc||computeFull(rec), scale=100/c.maxWeighted;
@@ -1689,16 +1713,20 @@ if ("serviceWorker" in navigator) {
     return {hasDetails:withCorrect.length>0,losses,pointReliable};
   }
   function moduleReviewCard(x){
-    const n=esc(x.m.name), rate=x.acc==null?"—":pct(x.acc,1), target=fmt(x.targetRate,1), budget=fmt(x.budget,1);
+    const name=x.m.name, n=esc(name), rate=x.acc==null?"—":pct(x.acc,1), target=fmt(x.targetRate,1), budget=fmt(x.budget,1);
     let cls="warn", label="", advice="";
-    if(x.type==="skipped"){ cls="bad"; label="整块未答"; advice=`下一步：先保证${n}做完，再谈正确率和用时。`; }
-    else if(x.type==="both"){ cls="bad"; label="两项都待提升"; advice=`下一步：把这次错题对照解析找出卡点，写下正确做法；再按${budget}分钟限时重做同类题。`; }
-    else if(x.type==="accuracy"){ label="时间够，但没做对"; advice="下一步：对照解析逐题看错因，是概念不熟、审题漏条件，还是计算粗心；再做同类题验证。"; }
-    else if(x.type==="speed"){ label="正确率达标，用时偏高"; advice="下一步：每组严格限时，单题到截止时间还没思路就标记跳过，先练速度也练取舍。"; }
-    else if(x.type==="slow"){ label="超时，正确率没填"; advice="下一步：先给每题设时间上限，到点就跳；下次补上做对数，才能分清是不会还是慢。"; }
-    else if(x.type==="strong"){ cls="good"; label="相对稳"; advice="这次正确率达标，用时也在预算内，保持这个节奏。"; }
-    else if(x.type==="strong-acc"){ cls="good"; label="正确率达标"; advice="用时没填，下次补上才能判断速度。"; }
-    else { cls="good"; label="用时达标"; advice="做对数没填，正确率暂时未知；下次补上。"; }
+    if(["skipped","both","accuracy","speed","slow"].includes(x.type)){
+      cls=x.type==="skipped"||x.type==="both"?"bad":"warn";
+      if(x.type==="skipped") label="整块未答";
+      else if(x.type==="both") label="正确率、用时均未达标";
+      else if(x.type==="accuracy") label=x.timeOK===true?"用时未超，正确率低于目标":"正确率低于目标，用时未填";
+      else if(x.type==="speed") label="正确率达标，用时超预算";
+      else label="用时超预算，正确率未填";
+      advice=`下一步：${moduleReviewTip(name,x.type)}`;
+    }
+    else if(x.type==="strong"){ cls="good"; label="两项都达标"; advice="这次正确率和用时都达到目标；下一次用新记录再验证。"; }
+    else if(x.type==="strong-acc"){ cls="good"; label="正确率达标，用时未填"; advice="这次只能确认正确率；下次补上用时才能判断速度。"; }
+    else { cls="good"; label="用时达标，做对未填"; advice="这次只能确认速度；下次补上做对数才能判断准确率。"; }
     const accHtml=x.acc!=null?`正确率 <b>${rate}</b> <small>目标≥${target}%</small>`:`正确率 <b>—</b> <small>做对数没填</small>`;
     const timeHtml=x.time!=null?`用时 <b>${fmtDuration(x.time)}</b> <small>预算${budget}分钟</small>`:`用时 <b>—</b> <small>用时没填</small>`;
     return `<div class="rv-module-review ${cls}"><div class="rv-module-review-head"><strong>${n}</strong><span class="rv-review-tag ${cls}">${label}</span></div><div class="rv-module-review-metrics">${accHtml}<span>${timeHtml}</span></div><div class="rv-module-review-advice">${advice}</div></div>`;
@@ -1815,38 +1843,40 @@ if ("serviceWorker" in navigator) {
           const scoreGap=ann.target-c.score;
           let conclusion="",detailHtml="";
           const insights=detailAudit.usable?moduleReviewInsights(rec,ann.target):[], badIns=insights.filter(x=>x.isBad).sort((a,b)=>b.severity-a.severity), goodIns=insights.filter(x=>!x.isBad);
+          const lowAcc=insights.filter(x=>x.type!=="skipped"&&x.accOK===false).sort((a,b)=>b.accGap-a.accGap||b.severity-a.severity);
           const strongest=goodIns.find(x=>x.type==="strong")||goodIns[0]||null;
           let focus=null;
           if(top&&top.key==="time") focus=insights.filter(x=>x.timeOver>0).sort((a,b)=>b.timeOver-a.timeOver)[0]||null;
           else if(top&&top.key==="data") focus=insights.find(x=>x.m.name==="资料分析"&&x.isBad)||null;
           else if(top&&top.key==="math") focus=insights.find(x=>x.m.name==="数量关系"&&x.isBad)||null;
-          else if(top&&top.key==="multi") focus=insights.find(x=>x.m.name==="常识应用"&&x.isBad)||null;
-          else if(!top||top.key==="accuracy") focus=badIns[0]||null;
+          else if(!top||top.key==="accuracy") focus=lowAcc[0]||null;
           if(insights.length){
-            conclusion=aggregateReviewConclusion(insights,ann.overall==="pass");
-          } else if(top&&top.key==="time"){
-            if(focus) conclusion=`先把总用时压回90分钟：这次用了${fmtDuration(rec.time)}，超${fmtDuration(rec.time-f.timeLimit)}。时间主要多花在${focus.m.name}：${fmtDuration(focus.time)}，比${fmt(focus.budget,1)}分钟预算多${fmtDuration(focus.timeOver)}。先设单题上限，到点就跳。`;
-            else conclusion=`先把总用时压回90分钟：这次用了${fmtDuration(rec.time)}，超${fmtDuration(rec.time-f.timeLimit)}。大模块明细里没有超预算的模块，先检查是否在难题上停太久。`;
-          } else if(top&&top.key==="blank"){
-            const bi=insights.filter(x=>x.d.blank!=null&&x.d.blank>0).sort((a,b)=>b.d.blank-a.d.blank)[0];
-            conclusion=bi?`先把题做完：还有${rec.blank}题没做，其中${bi.m.name}就空了${bi.d.blank}题。先做完会做的，再回头攻难题。`:`先把题做完：还有${rec.blank}题没做，超过10题上限${rec.blank-f.maxBlank}题。先做完会做的，再回头攻难题。`;
-          } else if(focus){
+            // 先说的整卷硬项只报已记录的事实；各模块的强弱只按已填明细判断，不再把未填项或推测写成原因。
             let lead="";
-            if(top&&top.key==="data") lead=`这次资料分析只完成${rec.dataDone}题，是硬缺口；`;
-            else if(top&&top.key==="multi") lead=`多选题只对${rec.multiCorrect}题，离${ann.multiNeed}题还差${ann.multiNeed-rec.multiCorrect}题，每题1.5分；`;
-            else if(top&&top.key==="math") lead=`数学运算只完成${rec.mathDone}题，离${f.minMathDone}题还差${f.minMathDone-rec.mathDone}题；`;
-            conclusion=(ann.overall==="pass"?"这次整套达标；想更稳，":lead)+moduleIssueConclusion(focus);
+            if(top&&top.key==="time") lead=`总用时${fmtDuration(rec.time)}，超过${f.timeLimit}分钟上限${fmtDuration(rec.time-f.timeLimit)}。`;
+            else if(top&&top.key==="blank"){
+              const bi=insights.filter(x=>x.d.blank!=null&&x.d.blank>0).sort((a,b)=>b.d.blank-a.d.blank)[0];
+              lead=`还有${rec.blank}题没做，比${f.maxBlank}题上限多${rec.blank-f.maxBlank}题。${bi?`已填明细里${bi.m.name}空题最多，为${bi.d.blank}题。`:""}`;
+            }
+            else if(top&&top.key==="data") lead=`资料完成${rec.dataDone}题，低于${f.minDataDone}题目标。`;
+            else if(top&&top.key==="multi") lead=`多选正确${rec.multiCorrect}题，低于${ann.multiNeed}题目标。`;
+            else if(top&&top.key==="math") lead=`数学运算完成${rec.mathDone}题，低于${f.minMathDone}题目标。`;
+            else if(top&&top.key==="accuracy") lead=`折算分${fmtScore(c.score)}，低于本套阶段线${ann.target}分。`;
+            conclusion=lead+aggregateReviewConclusion(insights,ann.overall==="pass");
+          } else if(top&&top.key==="time"){
+            conclusion=`总用时${fmtDuration(rec.time)}，超过${f.timeLimit}分钟上限${fmtDuration(rec.time-f.timeLimit)}。没有可核对的大模块用时，不能判断时间花在哪个模块；先给单题设上限，卡住先标记跳过。`;
+          } else if(top&&top.key==="blank"){
+            conclusion=`还有${rec.blank}题没做，比${f.maxBlank}题上限多${rec.blank-f.maxBlank}题。没有可核对的大模块明细，不能判断空题集中在哪个模块；先做完会做的，再回头处理难题。`;
+          } else if(top&&top.key==="data"){
+            conclusion=rec.dataDone===0?"资料完成0题，整块未做。先给资料分析留出独立作答时间，下一次至少先完成会做的题。":`资料完成${rec.dataDone}题，低于${f.minDataDone}题目标。先给资料分析留出独立作答时间，下一次至少完成${f.minDataDone}题。`;
+          } else if(top&&top.key==="multi"){
+            conclusion=`多选正确${rec.multiCorrect}题，低于${ann.multiNeed}题目标。先对照解析分清是知识点不清还是没看清选项，再做同类多选检验。`;
+          } else if(top&&top.key==="math"){
+            conclusion=`数学运算完成${rec.mathDone}题，低于${f.minMathDone}题目标。先做题意熟悉、能列式的题，单题设上限，卡住先标记跳过。`;
           } else if(ann.overall==="pass"){
-            conclusion="这次整套达标，说明当前节奏可行，继续保持。";
-          } else if(!top||top.key==="accuracy"){
-            conclusion=`过程硬项都过了，但折算分还差${fmtScore(scoreGap)}分。先提正确率：从最近一套的错题里找重复错因，下一次只改一个。`;
+            conclusion="这次整套达标。没有可核对的大模块明细，暂不判断各模块的强弱；下一次可以补上明细，继续按同样口径记整卷。";
           } else {
-            const byKey={
-              data:rec.dataDone===0?"这次资料分析整块没做，是最大的失分点。先按模块顺序把资料放前面，保证做完8题。":`这次资料分析只完成${rec.dataDone}题，离8题底线还差${f.minDataDone-rec.dataDone}题。先给资料留足时间，别把它留到最后。`,
-              multi:`多选题只对${rec.multiCorrect}题，离${ann.multiNeed}题还差${ann.multiNeed-rec.multiCorrect}题，每题1.5分，是当前最划算的提分点。先回看固定表述、法律主体、时政会议的多选错法。`,
-              math:`数学运算只完成${rec.mathDone}题，离6题目标还差${f.minMathDone-rec.mathDone}题。先挑会做的，单题超过90秒没思路就标记跳过，把能拿的分先拿到。`
-            };
-            conclusion=byKey[top.key];
+            conclusion=`折算分${fmtScore(c.score)}，低于本套阶段线${ann.target}分（差${fmtScore(scoreGap)}分）。过程硬项都过了，没有可核对的大模块明细，不能定位是哪个模块拖分；先对照最近一套错题核对错因，再用同类题检验。`;
           }
           // 不再比较整句结论：不同数据会改变数字，整句相同很难触发，容易变成噪音。
           const recurrenceText="";
@@ -1854,7 +1884,8 @@ if ("serviceWorker" in navigator) {
             const cards=badIns.slice(0,3).map(moduleReviewCard);
             if(strongest) cards.push(moduleReviewCard(strongest));
             const notes=[];
-            if(insights.length<5) notes.push(`还有${5-insights.length}个大模块没填明细，暂时不能判断。`);
+            if(insights.length<5) notes.push(`还有${5-insights.length}个大模块没填明细，不判断这些模块的强弱。`);
+            notes.push("以上只按已填明细比较；没填的项不推断。下一步是通用复盘方向，具体错因还要对照题目解析。");
             detailHtml=`<div class="rv-review-list">${cards.join("")}</div>`+(notes.length?`<div class="rv-review-notes">${notes.map(x=>`<div class="rv-review-note">${esc(x)}</div>`).join("")}</div>`:"");
           } else {
             const unmet=[];
@@ -1865,7 +1896,7 @@ if ("serviceWorker" in navigator) {
             if(ann.mathOK===false) unmet.push(`数学运算完成${rec.mathDone}题，离6题还差${f.minMathDone-rec.mathDone}题`);
             if(!ann.scoreOK) unmet.push(`折算分${fmtScore(c.score)}，离${ann.target}分还差${fmtScore(scoreGap)}分`);
             const lines=unmet.length?unmet.map(x=>x+"。"):["这次各项都达标。下次继续按90分钟整套练。"];
-            if(unmet.length) lines.push("下次把「大模块明细」里的做对和用时填上，才能定位到具体模块。");
+            if(unmet.length) lines.push("下次把「大模块明细」里的做对和用时填上，才能按模块看准确率和速度。");
             detailHtml=`<div class="rv-review-notes">${lines.map(x=>`<div class="rv-review-note">• ${esc(x)}</div>`).join("")}</div>`;
           }
           const goalCheck=prevReport&&prevReport.nextGoal?verifyGoal(prevReport.nextGoal,rec,c,ann):null;
