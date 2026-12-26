@@ -1,4 +1,4 @@
-const CACHE = "haibara-wb-review-v41";
+const CACHE = "haibara-wb-review-v42";
 const ASSETS = [
   "./",
   "./index.html",

@@ -283,6 +283,9 @@ footer{margin-top:16px; color:var(--muted); font-size:12px; text-align:center}
 .rv-help b{color:var(--ink); font-weight:700}
 .rv-mode-note{margin-top:8px; padding:9px 11px; border-radius:10px; background:var(--panel); border:1px dashed var(--line); color:var(--muted); font-size:12px; line-height:1.6}
 .rv-form input.rv-locked{opacity:.72; cursor:not-allowed; background:var(--panel)}
+.rv-date-help{display:flex; flex-wrap:wrap; align-items:center; gap:5px 9px; margin:8px 0 0; color:var(--muted); font-size:12px; line-height:1.6}
+.rv-date-yesterday{min-height:38px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel2); color:var(--brand); font:inherit; font-size:12px; font-weight:700; cursor:pointer; touch-action:manipulation}
+.rv-date-yesterday:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
 #rvLegacyQuick{display:none!important}
 .rv-redirect{font-size:12px;color:var(--muted);text-align:center;margin-top:7px}
 .rv-section-label{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.2px; margin:14px 0 7px}
@@ -657,12 +660,13 @@ html.keypad-dock-open body{padding-bottom:calc(var(--keypad-dock-height,340px) +
           </div>
           <div class="rv-section-label">基本结果</div>
           <div class="rv-grid rv-grid-5 rv-grid-results">
-            <div class="field"><label for="rvFullDate">考试日期 <span class="rv-req">*</span></label><input class="rv-date" type="text" id="rvFullDate" readonly aria-label="考试日期（首次录入时自动确定）" title="这套卷子第一次录入时的日期；之后修改内容不会改变这个日期"></div>
+            <div class="field"><label for="rvFullDate">试卷日期 <span class="rv-req">*</span></label><input class="rv-date" type="date" id="rvFullDate" aria-label="试卷日期（实际做题日期）" aria-describedby="rvFullDateHelp" title="这套卷子实际做题的日期，默认今天，可以补录或修改"></div>
             <div class="field"><label for="rvFullTime">用时 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="text" id="rvFullTime" placeholder="分:秒" maxlength="8" autocomplete="off" data-kp-label="整卷用时（分:秒）" data-kp-time="1"></div>
             <div class="field"><label for="rvFullTotal">总题量</label><input class="rv-num rv-locked" type="text" inputmode="numeric" id="rvFullTotal" value="100" readonly tabindex="-1" data-kp-label="整卷总题量"></div>
             <div class="field"><label for="rvFullCorrect">做对 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullCorrect" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷做对题数"></div>
             <div class="field"><label for="rvFullBlank">未做 <span class="rv-req">*</span></label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullBlank" placeholder="题" maxlength="4" autocomplete="off" data-kp-label="整卷未做题数"></div>
           </div>
+          <p class="rv-date-help" id="rvFullDateHelp">默认今天；昨天或更早做的卷子可以补录，选实际做题那天（不能晚于今天）。<button type="button" class="rv-date-yesterday" id="rvFullDateYesterday">改为昨天</button></p>
           <details class="rv-fold rv-completion-fold" id="rvCompletionFold" hidden><summary>整卷模块完成情况</summary>
             <div class="rv-grid rv-grid-2 rv-grid-completion">
               <div class="field"><label for="rvFullDataDone">资料完成</label><input class="rv-num" type="text" inputmode="numeric" pattern="[0-9]*" id="rvFullDataDone" placeholder="题数" maxlength="3" autocomplete="off" data-kp-label="资料完成题数"></div>
@@ -2595,6 +2599,7 @@ if ("serviceWorker" in navigator) {
     const f=SETTINGS.full;
     $r("rvFullJudgeTotal").value=String(f.judgeDefault); $r("rvFullMultiTotal").value=String(f.multiDefault); $r("rvFullSingleTotal").value=String(f.singleDefault);
     rvDateAutoValue=localDate(); rvFormTouched=false;
+    $r("rvFullDate").max=rvDateAutoValue;
     $r("rvFullDate").value=rvDateAutoValue;
     for(const id of ["rvFullCorrect","rvFullBlank","rvFullTime","rvFullJudge","rvFullMulti","rvFullSingle","rvFullDataDone","rvFullMathDone"]) $r(id).value="";
     SETTINGS.modules.forEach((m,i)=>{ $r(`rvDet${i}Total`).value=String(m.total); $r(`rvDet${i}Correct`).value=""; $r(`rvDet${i}Blank`).value="0"; $r(`rvDet${i}Time`).value=""; });
@@ -2604,6 +2609,7 @@ if ("serviceWorker" in navigator) {
   }
   function refreshDefaultDates(){
     const today=localDate();
+    $r("rvFullDate").max=today;
     if(!rvEditingFullId&&!rvFormTouched&&rvDateAutoValue!==today){
       rvDateAutoValue=today; $r("rvFullDate").value=today;
     }
@@ -2641,7 +2647,7 @@ if ("serviceWorker" in navigator) {
     if(rec.blank>0) $r("rvCompletionFold").open=true;
     updateFullPreview();
     switchTab("full");
-    showMsg("rvFullMsg",`正在修改 ${rec.date} 的整卷。保存修改后，最近整卷、趋势、阶段和5套小结会一起重算。`,"info");
+    showMsg("rvFullMsg",`正在修改 ${rec.date} 的整卷；试卷日期也可以改，保存后会按新日期重排最近整卷、趋势、阶段和5套小结。`,"info");
     const form=$r("rvFullForm"); if(form&&form.scrollIntoView) requestAnimationFrame(()=>form.scrollIntoView({block:"start",behavior:"smooth"}));
   }
   function clearFullFormAction(){
@@ -2652,9 +2658,12 @@ if ("serviceWorker" in navigator) {
 
   function saveFull(){
     hideMsg("rvFullMsg"); closeRvKeypad();
-    const date=$r("rvFullDate").value; if(!validDate(date)){ showMsg("rvFullMsg","考试日期无效，请刷新页面后重试。"); return; }
+    const date=$r("rvFullDate").value, today=localDate();
+    if(!validDate(date)){ showMsg("rvFullMsg","请选择有效的试卷日期（实际做题那天，不能晚于今天）。"); return; }
+    if(date>today){ showMsg("rvFullMsg",`试卷日期不能晚于今天（${today}）。请选实际做题那天。`); return; }
     const f=SETTINGS.full, errs=[], hard=[], warnings=[];
     const original=rvEditingFullId?rvFull.find(r=>r.id===rvEditingFullId):null;
+    const dateChanged=!!original&&date!==original.date;
     const a=readPaperStructure(); if(!a.ok) errs.push("判断、多选、单选三类题量都要填非负整数（没有的题型填0）");
     syncAutoCorrectFields();
     const correct=intOf($r("rvFullCorrect").value), blank=intOf($r("rvFullBlank").value), time=parseTimeInput($r("rvFullTime").value);
@@ -2698,7 +2707,7 @@ if ("serviceWorker" in navigator) {
       if(!ok){ showMsg("rvFullMsg","已取消保存，请先核对上面的数字。","info"); return; }
     }
     const enteredDate=original?(original.enteredDate||original.date):date;
-    const rec={id:original?original.id:newId("full"),kind:"full",date:enteredDate,enteredDate,createdAt:original?original.createdAt:Date.now(),updatedAt:Date.now(),total,correct,blank,time,judgeTotal:a.jt,multiTotal:a.mt,singleTotal:a.st,judgeCorrect:judge,multiCorrect:multi,singleCorrect:single,dataDone,mathDone,moduleDetails:detailResult.items,warnings};
+    const rec={id:original?original.id:newId("full"),kind:"full",date,enteredDate:date,createdAt:original?original.createdAt:Date.now(),updatedAt:Date.now(),total,correct,blank,time,judgeTotal:a.jt,multiTotal:a.mt,singleTotal:a.st,judgeCorrect:judge,multiCorrect:multi,singleCorrect:single,dataDone,mathDone,moduleDetails:detailResult.items,warnings};
     if(original){
       const idx=rvFull.findIndex(r=>r.id===original.id), old=rvFull[idx]; rvFull[idx]=rec;
       if(!writeJSON(KEY_FULL,rvFull)){ rvFull[idx]=old; showMsg("rvFullMsg","本机保存失败，请检查浏览器存储空间。"); return; }
@@ -2706,8 +2715,8 @@ if ("serviceWorker" in navigator) {
       rvFull.push(rec); if(!writeJSON(KEY_FULL,rvFull)){ rvFull.pop(); showMsg("rvFullMsg","本机保存失败，请检查浏览器存储空间。"); return; }
     }
     rvEditingFullId=null; updateFullFormMode(); resetFullForm(); renderReviewUI();
-    showMsg("rvFullMsg",original?(warnings.length?"已保存修改（含人工确认项），最近整卷、趋势和5套小结已更新。":"已保存修改，最近整卷、趋势和5套小结已更新。"):(warnings.length?"已保存整卷（含人工确认项），本次判定已更新。":"已保存整卷，本次判定已更新。"),"info");
-    if(typeof toast==="function") toast(original?"修改已保存，复盘已更新":"已保存整卷，判定已更新");
+    showMsg("rvFullMsg",original?(dateChanged?`已保存修改；试卷日期已改为 ${date}，最近整卷、趋势、阶段和5套小结已按新日期重排。`:(warnings.length?"已保存修改（含人工确认项），最近整卷、趋势和5套小结已更新。":"已保存修改，最近整卷、趋势和5套小结已更新。")):(date!==today?`已补录 ${date} 的整卷，最近判定、趋势与阶段已更新。`:(warnings.length?"已保存整卷（含人工确认项），本次判定已更新。":"已保存整卷，本次判定已更新。")),"info");
+    if(typeof toast==="function") toast(original?(dateChanged?"已修改试卷日期，复盘已重排":"修改已保存，复盘已更新"):(date!==today?"已补录本卷，判定已更新":"已保存整卷，判定已更新"));
     const verdict=$r("rvLatestVerdict"); if(verdict&&verdict.scrollIntoView) setTimeout(()=>verdict.scrollIntoView({block:"nearest",behavior:"smooth"}),120);
   }
 
@@ -2902,6 +2911,12 @@ if ("serviceWorker" in navigator) {
     rvKp.addEventListener("mousedown",e=>{ if(e.target.closest("button[data-rkey]")) e.preventDefault(); });
     rvKp.addEventListener("click",e=>{ const b=e.target.closest("button[data-rkey]"); if(b&&!b.disabled) pressRvKey(b.dataset.rkey); });
     $r("rvSaveFull").addEventListener("click",saveFull);
+    $r("rvFullDateYesterday").addEventListener("click",()=>{
+      const d=new Date(); d.setDate(d.getDate()-1);
+      rvDateAutoValue=localDate(d); rvFormTouched=true;
+      $r("rvFullDate").value=rvDateAutoValue;
+      hideMsg("rvFullMsg");
+    });
     $r("rvClearFull").addEventListener("click",clearFullFormAction);
     $r("rvSaveModule").addEventListener("click",saveModule);
     $r("rvClearModule").addEventListener("click",()=>{ closeRvKeypad(); resetModuleForm(); hideMsg("rvModMsg"); });
